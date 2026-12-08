@@ -26,6 +26,25 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import scienceplots  # noqa: E402, F401
+
+plt.style.use(["science", "no-latex"])
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.size": 10,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": True,
+    "axes.axisbelow": True,
+    "grid.alpha": 0.15,
+    "grid.linewidth": 0.5,
+    "legend.frameon": False,
+    "xtick.top": False,
+    "ytick.right": False,
+    "savefig.dpi": 300,
+    "pdf.fonttype": 42,
+    "axes.formatter.use_mathtext": False,
+})
 
 plt.rcParams["font.sans-serif"] = ["PingFang SC", "Hiragino Sans GB",
                                     "Arial Unicode MS", "sans-serif"]
@@ -34,8 +53,9 @@ plt.rcParams["axes.unicode_minus"] = False
 EXP = Path(__file__).resolve().parents[1]
 OUT = EXP / "figures"
 IV_START, IV_END = 7, 18
-COLORS = {"none": "#4C72B0", "casework": "#DD5C42", "timebank": "#2E9E6B",
-          "platform": "#DBA400"}
+COLORS = {"none": "#666666", "casework": "#0072B2", "timebank": "#009E73",
+          "platform": "#D55E00"}
+LINESTYLES = {"none": "--", "casework": "-", "timebank": "-.", "platform": ":"}
 CONDS = ["none", "casework", "timebank", "platform"]
 
 # 全部呈现文案集中于此；新增图表请两种语言同时补全
@@ -73,7 +93,7 @@ TEXTS = {
         "panel_iv": "Paired diff.: in-window isolation",
         "panel_reb": "Paired diff.: withdrawal rebound (H4, exploratory)",
         "pairs_n": "(pairs n={n})",
-        "paired_ylabel": "Difference (condition − same-seed baseline)",
+        "paired_ylabel": "Difference (condition - same-seed baseline)",
         "paired_suptitle": "Same-seed paired contrasts · {tag}",
         "tag": "valid runs n={n}", "tag_draft": " (not frozen)",
         "legend_n": " (n={n})",
@@ -116,6 +136,7 @@ def traj_fig(comp: dict, metric: str, ylabel_key: str, fname: str,
                         if sv["seed"] == sd), None) for r in rows]
             ax.plot(months, ys, color=COLORS[cond], alpha=0.25, lw=0.8)
         ax.plot(months, [r["mean"] for r in rows], color=COLORS[cond], lw=2,
+                linestyle=LINESTYLES[cond],
                 label=t["labels"][cond] + t["legend_n"].format(n=rows[0]["n"]))
         for r in rows:
             csv_rows.append({"condition": cond, "month": r["month"],
@@ -130,6 +151,7 @@ def traj_fig(comp: dict, metric: str, ylabel_key: str, fname: str,
     ax.legend(fontsize=8, ncol=2)
     fig.tight_layout()
     fig.savefig(OUT / f"{fname}{suffix(lang)}.png")
+    fig.savefig(OUT / f"{fname}{suffix(lang)}.pdf")
     plt.close(fig)
     if lang != "zh":
         return
@@ -163,6 +185,7 @@ def scatter_fig(comp: dict, lang: str) -> None:
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(OUT / f"fig3_scatter_iv_isolation{suffix(lang)}.png")
+    fig.savefig(OUT / f"fig3_scatter_iv_isolation{suffix(lang)}.pdf")
     plt.close(fig)
     if lang != "zh":
         return
@@ -203,6 +226,7 @@ def paired_fig(comp: dict, lang: str) -> None:
     fig.suptitle(t["paired_suptitle"].format(tag=tag_of(comp, t)), fontsize=11)
     fig.tight_layout()
     fig.savefig(OUT / f"fig4_paired_rebound{suffix(lang)}.png")
+    fig.savefig(OUT / f"fig4_paired_rebound{suffix(lang)}.pdf")
     plt.close(fig)
     if lang != "zh":
         return

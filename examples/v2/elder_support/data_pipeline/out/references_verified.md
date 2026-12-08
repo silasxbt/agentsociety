@@ -497,3 +497,16 @@ D/E 两个扫描已在规则层跑通（20 老人全规则层、24 月、干预�
 - Gouldner 1960, American Sociological Review 25(2):161–178, DOI 10.2307/2092623 —— 互惠规范（Crossref 只返回起始页 161，终止页 178 依常用引用）
 - Granovetter 1973, American Journal of Sociology 78(6):1360–1380, DOI 10.1086/225469 —— 弱关系
 - 未采用：Antonucci “support bank” 概念（出处为手册章节，未能核实书目信息）
+
+## 2026-12-06 引言背景与干预结果复核
+
+- 新增 `nbs2025statistical`。国家统计局《中华人民共和国2024年国民经济和社会发展统计公报》，2025-02-28 发布。原文表 1 列明，2024 年末 60 周岁及以上人口 31,031 万人，占全国人口 22.0%。仅用作人口年龄结构背景，不能据此推断独居或孤立比例。
+  核实来源 https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202502/t20250228_1958817.html （2026-12-06 访问）。
+- `masi2011meta` 复核出版社摘要，研究设计间效应量存在差异。`hoang2022interventions` 复核原文摘要，部分干预观察到改善，但异质性较高，整体证据质量很低。引言保留效果与证据限制，不据此排列本模型三种服务的优劣。
+  同步按出版社署名将 `hoang2022interventions` 第三作者名字由 Sara 更正为 Sarah。
+  核实来源 https://doi.org/10.1177/1088868310377394 与 https://pubmed.ncbi.nlm.nih.gov/36251294/ 。
+- `ristolainen2020effects` 与 `taube2018case` 复核原文摘要，两项试验的意向性分析均未见孤独感显著改善。部分亚组或完整病例分析有积极结果，不宜概括为个案管理普遍无效。Taube 的个案管理者为护士和物理治疗师，样本并非独居老人专属，不能直接等同于本研究的社工探访。
+  核实来源 https://doi.org/10.1016/j.archger.2020.104095 与 https://lup.lub.lu.se/search/publication/6cf6721c-033a-4920-a886-a3aa0f58b311 。
+- `lu2024timebank` 复核作者机构收录的原文摘要，研究为期一年，测量基线、6 个月和 12 个月（项目终点）的志愿行为及意愿。引言明确为“项目期内志愿参与增加”，不延伸为孤独感改善或项目撤出后仍有效。
+  核实来源 https://research.polyu.edu.hk/en/publications/promoting-late-life-volunteering-with-timebanking-a-quasi-experim/ 。
+- “关系能否在服务撤出后继续维系”作为本文待检验的问题，不声称既有文献完全没有撤出后随访，也不将独居、孤独感与社会孤立混为同一指标。

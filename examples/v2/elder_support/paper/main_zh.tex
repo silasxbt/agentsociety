@@ -8,6 +8,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
+\usepackage{xfp}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage{caption}
@@ -20,7 +21,9 @@
 \usepackage{etoolbox}
 \usepackage{array}
 \usepackage{float}
+\usepackage{balance}
 \input{numbers.tex}
+\newcommand{\LonScore}[1]{\fpeval{#1/100}}
 \graphicspath{{../figures/}}
 
 \title{\textbf{社工探访、互助结对与志愿匹配\\独居老人社会支持干预的分层智能体模拟}}
@@ -28,6 +31,8 @@
 \date{}
 
 \raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \twocolumn[
 \maketitle
@@ -37,23 +42,23 @@
 \begin{minipage}{\textwidth}
 \begin{center}\textbf{摘\quad 要}\end{center}
 \small
-社区服务结束后，独居老人的支持网络还能留下什么？本文在 AgentSociety2 上构建分层模拟，将 6 名大模型焦点老人嵌入 20 人网络，比较社工探访、互助结对和志愿匹配在第 7--18 月实施及撤出后的变化。主批次冻结 \ValidRuns{} 个有效实验，辅以规则层扫描、关系清除对照与数据校准。社工探访期间孤立率由基线 \IsoIvNone\% 降至 \IsoIvCasework\%，撤出后为 \IsoPostCasework\%。按关系层拆分，家庭联系的增加随服务结束而消退，结对延续由显式参数供给，旧服务关系保留了遇事求助的通道。这些结果随置零、清除或扫描而改变，支持将延续率和撤出后回应率列为实地测量对象。调查画像单独使用时未改善输出误差；动力学校准后，留出的三年孤独持续率误差由 43.1 降至 4.6 个百分点。跨模型补充检验还暴露了环境路由的错误能力提示。本文报告显式假设下的机制推演及其证据边界，为后续实地研究提供可检验的问题。\par\vspace{0.4em}
+社区服务结束后，独居老人的支持网络还能留下什么？本文在 AgentSociety2 上构建分层模拟，将 6 名大模型焦点老人嵌入 20 人网络，比较社工探访、互助结对和志愿匹配在第 7--18 月实施及撤出后的变化。主批次有 \ValidRuns{} 个有效实验，并以规则层扫描和关系清除对照追踪结果来源。社工探访期间孤立率为 \IsoIvCasework\%，同期不干预组为 \IsoIvNone\%，撤出后为 \IsoPostCasework\%。在当前规则中，社工联结家庭带来的接触随联结机制停止而减少；结对延续由设定的延续概率决定；保留旧服务关系时，老人仍可向曾经提供服务的人求助。结果可为撤出后的关系随访提供测量线索。画像校准与接口核查属于模拟边界检查，本文结果反映当前设定，不能直接代表现实服务效果。\par\vspace{0.4em}
 \noindent\textbf{关键词}：独居老人；社会支持；互助结对；智能体模拟；模拟有效性
 \end{minipage}
 \vspace{1.2em}
 ]
 
 \section{引言}
-独居老人的社会支持能否在社区项目结束后持续，是养老服务评估中的实际问题。CLHLS 2008/09 波研究报告，独居老人感到孤独的比例为 52\%，非独居老人为 29.5\%\citep{wei2022living}。这一背景统计与本文使用的 2021 波及“经常／总是”口径不同，不能直接比较。社区常通过社工探访、时间银行式互助结对和数字平台志愿匹配提供支持。三种服务都可能增加接触，但项目结束后的家庭联系、同辈交往和应急求助可能沿不同路径变化。
+2024 年末，中国 60 岁及以上人口占总人口的 22.0\%\citep{nbs2025statistical}。在社区养老中，社工探访、互助结对与志愿匹配如何提供持续支持，尤其是服务结束后哪些关系仍能被独居老人使用，是本文关注的问题。
 
-护航模型将老年人的支持关系区分为家庭、同辈与外围关系\citep{kahn1980convoys}，为追踪这种变化提供了框架。现有干预研究已积累效应证据。荟萃分析提示干预类型与实施场景会影响效果\citep{masi2011meta,hoang2022interventions}；个案管理随机试验的总体结果较为保守\citep{ristolainen2020effects,taube2018case}；时间银行研究支持项目期内的改善\citep{lu2024timebank}。这些工作提供了方向参照，仍需进一步区分服务在场带来的接触、项目建立的关系，以及撤出后的自主维系。
+荟萃分析发现部分干预可减轻孤独感，但效果随研究设计与场景而异，证据质量仍有限\citep{masi2011meta,hoang2022interventions}。两项个案管理试验的意向性分析未见孤独感显著改善\citep{ristolainen2020effects,taube2018case}，时间银行准实验则观察到项目期内志愿参与增加\citep{lu2024timebank}。这些结果为干预选择提供参照，关系能否在服务撤出后继续维系，还需单独检验。
 
-本文以“服务结束后，留下哪一层关系”为主问题，另检验启动时机和服务组合。生成式智能体能够产生带理由的行动\citep{park2023generative}，适合在受控环境中追踪行为；规则层则便于重复扫描关键假设。两者共同构成政策情景模拟，但模拟内部的组间差异仍受指标、规则与参数约束，需要逐项核查来源。
+护航模型将老年人的支持关系区分为家庭、同辈与外围关系\citep{kahn1980convoys}，为追踪不同来源的支持提供了框架。生成式智能体可在受控环境中产生带理由的行动\citep{park2023generative}，规则层用于重复扫描关键假设。两者的组间差异仍受指标、规则与参数约束。
 
-本文的工作集中于关系去向的拆分与验证。我们将主动联系、干预者来访和旧关系求助分开记录，用延续置零与撤出时清除关系检验残余效果；同时检查调查画像能否改善输出、环境接口是否改变模型行动。结果用于提出后续需要测量的量，真实人群的效应大小仍须由实地研究估计。正文依次呈现方法、结果、有效性核查、讨论与结论，工程实现和扩展表格收于附录。
+本文将主动联系、服务者来访和旧关系求助分开记录，并用延续置零与关系清除检验撤出后的残余效果。画像校准和接口核查用于界定结果的适用范围，现实服务效果仍需实地研究估计。
 
 \section{方法与实验设计}
-\subsection{分层网络与关系过程}\label{sec:architecture}
+\subsection{分层网络}\label{sec:architecture}
 模拟基于 AgentSociety2。20 名独居老人中，6 名焦点老人由 gpt-5.6-sol 驱动，每月感知环境、检索记忆、行动并记录理由；其余 14 名按规则行动。20 人网络与 6 人焦点层是计算预算及机制演示下的设计选择，尚无网络规模或焦点比例的敏感性检验。结论的适用范围据此限定于当前配置。
 
 环境维护关系类型、强度 $s\in[0,1]$ 与最近联系月份。无联系的关系每月按 $s\leftarrow s(1-\delta)$ 衰减，基准 $\delta=0.06$，低于 0.05 时删除。患病、跌倒和邻里搬离改变健康或关系状态。规则老人按子女联系频率与外向性生成接触；焦点老人的接触来自工具行动及他人来访，若当月不行动且无人来访，便可能没有接触。两类接触机制的差异会进入总体指标，分析时须拆层报告。
@@ -67,34 +72,41 @@
 \label{fig:arch}
 \end{figure*}
 
-\subsection{干预及其理论依据}\label{sec:interventions}
-三种干预分别补充正式支持、同辈互惠与外围弱关系。正式支持补位可参照层级补偿模型\citep{cantor1979neighbors}，互助结对借鉴互惠规范\citep{gouldner1960norm}，志愿匹配对应弱关系的触达功能\citep{granovetter1973weak}。本文把这些理论落实为可关闭或扫描的环境机制。
+\subsection{干预}\label{sec:interventions}
+三种干预分别补充正式支持、同辈互助与外围关系，并落实为可关闭或扫描的环境机制。关系层次参照护航模型\citep{kahn1980convoys}。
 
 社工探访按风险排序，每月覆盖 16 人。来访以 0.8 概率构成情感接触，并以 0.5 概率联结子女；仅实现筛查、探访与家庭联结，完整个案管理中的计划、跟进和结案尚未实现。互助结对由健康值至少 0.6、年龄不超过 78 岁的老人帮助高风险老人，每人至多结对两人，每月成行概率为 0.85。项目结束后，结对按 \texttt{post\_persist} 概率继续互动，基准为 0.5，扫描范围为 0--1。志愿匹配面向当月有生活事件或连续两月无情感接触者，以 0.6 覆盖率派单，志愿者关系强度上限为 0.35。
 
 文献用于选择机制和参照方向，以上概率均为建模选择，未由文献效应量换算。三种服务的投入也未对齐，分别受固定覆盖、可用帮扶者和触发条件约束。组间差异因而同时包含投入与机制差异。参数及实现边界见附录~\ref{app:params}。
 
-\subsection{调查画像与结局指标}\label{sec:data}
-年龄、性别、健康、孤独感初值、子女数和常探望比例来自 CLHLS 2021 独居子样本（$n=1707$），子女距离来自 CHARLS 2015。画像逐维抽样，只对齐边际分布；外向性、朋友网络及各档月联系次数仍依赖假设。CLHLS 未加权样本中 80 岁以上占 69.4\%，生成画像因此偏老。动力学校准另使用 CHARLS 纵向靶标，具体过程见第~\ref{sec:calib}~节。
+\subsection{画像}\label{sec:data}
+年龄、性别、健康、孤独感初值、子女数和常探望比例来自 CLHLS 2021 独居子样本（$n=1707$），子女距离来自 CHARLS 2015。画像逐维抽样，只对齐边际分布；外向性、朋友网络及月联系次数仍依赖假设。未加权样本偏向高龄。动力学校准使用 CHARLS 纵向靶标，见第~\ref{sec:calib}~节。
 
-主结局为月度孤立率，即当月没有任何情感接触的老人比例。一次来访即可改变这一指标，因而它对服务是否在场非常敏感。次结局为平均孤独感 $\ell\in[0,1]$，每月以 0.5 的速度向由情感接触、关系数、健康和外向性决定的稳态回归。孤独感提供平滑变化，但与孤立率共享接触输入，二者的证据相关。$\ell\ge0.6$ 的阈值为手定切点，未与调查量表校准。深度孤立仅作敏感性指标，活跃关系数与求助行为作描述性分析。
+主结局为月度孤立率，即当月没有任何情感接触的老人比例。一次来访即可改变这一指标，因而它对服务是否在场非常敏感。次结局为平均孤独感 $\ell\in[0,1]$，每月以 0.5 的速度向由情感接触、关系数、健康和外向性决定的稳态回归。孤独感提供平滑变化，但与孤立率共享接触输入，二者的证据相关。$\ell\ge0.6$ 的阈值为手定切点，未与调查量表校准。活跃关系数与求助行为作描述性分析。
 
-\subsection{实验安排与有效性判据}\label{sec:prereg}
-主批次为不干预、社工探访、互助结对、志愿匹配四条件，计划各 3 个种子、运行 24 个月。第 7--18 月实施干预，第 19--24 月观察撤出。预先写入脚本的假设为干预期孤立率降低且社工降幅最大（H1）、孤独感同向改善（H2）、求助等行为可区分（H3），以及社工撤出反弹大于互助结对（H4，探索性）。H4 原文中的“个案管理”按实现范围收窄为社工探访。
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_trajectory_isolation.png}
+\caption{孤立率月度轨迹。粗线为条件均值，细线为单种子，阴影为第 7--18 月干预期。社工组在服务进入与撤出时出现阶跃，与指标的月度接触口径一致。}
+\label{fig:traj}
+\end{figure*}
+
+\subsection{实验过程}\label{sec:prereg}
+主批次为不干预、社工探访、互助结对、志愿匹配四条件，计划各 3 个种子、运行 24 个月。第 7--18 月实施干预，第 19--24 月观察撤出。脚本预先设定的主要预期是干预期孤立率下降、社工降幅最大，孤独感同向变化。求助行为作为描述性观察，社工相对互助的撤出反弹属于探索性问题。原假设中的“个案管理”按实际实现范围收窄为社工探访。
 
 有效性要求完整运行 24 个月、月度指标 0--24 齐全、决策非空、焦点老人静默率不超过 10\%、调用错误率不超过 5\%。最终冻结 \ValidRuns{} 个有效实验。志愿匹配 seed~2 静默率为 11.3\%，补跑为 60.7\%，均未通过，故该臂以 $n=\NPlatform$ 报告。失效记录用于诊断，未纳入有效均值，后续修复批次单列。主批次思考强度未被运行脚本记录。3 个种子只支持描述性比较，本文报告同种子配对差，不用月份扩充独立样本量。
 
-规则层扫描通常采用 20 个种子，关系拆分和组合观察到第 30 月。早期扫描使用占位画像；时机、衰减与延续率扫描后以调查画像复核方向。动力学校准为事后补充，主批次仍使用原动力学。各批次及其证据范围分别报告。主批次同种子条件使用对应的初始画像，比较时先计算条件相对不干预的差。关系拆分与组合扫描报告同种子配对差及 bootstrap 95\% 区间，区间反映当前随机配置下的波动范围。规则层无 LLM 调用，扫描的绝对孤立水平与混合主批次分别解释。
+规则层扫描通常采用 20 个种子，关系拆分和组合观察到第 30 月。早期扫描使用占位画像；关系衰减与延续率扫描后以调查画像复核方向。动力学校准为事后补充，主批次仍使用原动力学。各批次及其证据范围分别报告。主批次同种子条件使用对应的初始画像，比较时先计算条件相对不干预的差。关系拆分与组合扫描报告同种子配对差及 bootstrap 95\% 区间，区间反映当前随机配置下的波动范围。规则层无 LLM 调用，扫描的绝对孤立水平与混合主批次分别解释。
 
 \section{结果}\label{sec:results}
-\subsection{服务期间改善，撤出后优势收窄}
-表~\ref{tab:main} 与图~\ref{fig:traj} 显示，社工探访干预期孤立率为 \IsoIvCasework\%，不干预为 \IsoIvNone\%，同种子配对差为 \PairIvCasework{} 个百分点。互助结对与志愿匹配分别为 \IsoIvTimebank\% 和 \IsoIvPlatform\%。孤独感同向变化，社工组为 \LonIvCasework\%，基线为 \LonIvNone\%，相对降幅约 22\%，小于孤立率的 \CaseworkIvReduction。两指标的幅度差说明，孤立率的改善很大程度来自来访带来的当月接触。
+\subsection{干预效果}
+表~\ref{tab:main} 与图~\ref{fig:traj} 显示，社工探访干预期孤立率为 \IsoIvCasework\%，不干预为 \IsoIvNone\%，同种子配对差为 \PairIvCasework{} 个百分点。互助结对与志愿匹配分别为 \IsoIvTimebank\% 和 \IsoIvPlatform\%。孤独感同向变化，社工组为 \LonScore{\LonIvCasework}，不干预为 \LonScore{\LonIvNone}（0--1 分）。孤立率只记录当月是否有情感接触，来访即可使其变化。孤独感则综合多项输入并逐月平滑更新，两者的变化幅度不能直接用于判断改善来源。
 
 撤出后，社工组孤立率为 \IsoPostCasework\%，接近不干预的 \IsoPostNone\%；互助结对为 \IsoPostTimebank\%，志愿匹配为 \IsoPostPlatform\%。社工组反弹较大，但其干预期下降空间也更大。可持续性应结合撤出后的绝对水平及相对从未干预组的残余效果判断，单看反弹会偏向原本较弱的干预。
 
-H1、H2 的方向与服务覆盖率、情感接触概率及孤独感公式相符。它们说明当前参数能够产生预期形态，跨服务的真实效果排序还需投入量一致的实证比较。
+6 名焦点老人占人口的 30\%，不干预组干预期孤立率为 \FocIvNone\%，规则层为 \RulIvNone\%。社工对焦点层的配对效应为 \PFocIvCw{} 个百分点，对规则层为 \PRulIvCw{} 个百分点。剔除静默月后排序不变，但焦点层互助组的反弹缩至 \PFocActRebTb{} 个百分点。总体效应对模型是否行动敏感，分层明细见表~\ref{tab:layers}。规则层互助优于志愿匹配，主批次则相反；后者仅有两个有效种子，差异仍可能来自种子波动。
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering\small
 \caption{分窗口主结局（孤立率，\%；条件均值）。反弹 $=$ 撤出期 $-$ 干预期，pp。}
 \label{tab:main}
@@ -109,21 +121,6 @@ H1、H2 的方向与服务覆盖率、情感接触概率及孤独感公式相符
 \bottomrule
 \end{tabular}
 \end{table}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{fig1_trajectory_isolation.png}
-\caption{孤立率月度轨迹。粗线为条件均值，细线为单种子，阴影为第 7--18 月干预期。社工组在服务进入与撤出时出现阶跃，与指标的月度接触口径一致。}
-\label{fig:traj}
-\end{figure*}
-
-\subsection{家庭、同辈与旧服务关系的不同去向}\label{sec:rellayers}
-我们按关系账本拆分各类情感接触，并统计焦点老人主动联系的对象（表~\ref{tab:rellayers}）。规则层分析使用调查画像、20 个种子，比较第 7--18 月与第 19--30 月；焦点层来自主批次有效实验，撤出期止于第 24 月。两块数据的接触生成方式不同，只在各自内部比较。家庭、同辈和弱关系指支持网络中的关系类型，焦点层与规则层指行动生成方式；同一焦点老人可以同时拥有三类关系。规则层记录实际生成的情感接触，焦点层统计主动行动，两类计数回答的问题不同。
-
-社工期间，每位老人经家庭获得的情感接触较不干预增加 \LyCActIv{} 次/月（95\% 区间 \LyCActIvCI），去掉“联结家庭”机制后增加消失。撤出后差为 \LyCActPost{} 次/月（\LyCActPostCI，跨零）。焦点老人撤出后主动联系家庭也未增加，社工组为 \LyLlmCwFamPost{} 次/月，不干预为 \LyLlmNoneFamPost。当前规则中的家庭激活随社工联结停止而结束，家庭自主维系的变化尚待建模与测量。
-
-互助结对撤出后仍提供 \LyTbPairPost{} 次/月的情感接触，延续置零后仅为 \LyTbZeroPairPost。焦点老人几乎不主动联系结对伙伴，撤出后为 \LyLlmTbPairPost{} 次/月。持续接触主要由环境的延续概率产生，LLM 行为未表现出额外的主动维系。志愿匹配撤出后，账本仍保留 \LyVolTiesPost{} 条志愿者关系，但经其获得的情感接触仅为 \LyPfVolPost{} 次/月；弱关系转为日常熟人关系的过程尚未实现。
-
-三种服务都保留了向旧服务者求助的可能。遇事求助会调用账本中较强的关系，撤出后旧社工仍提供 \LyCwSwPost{} 次/月的情感接触。撤出前清除旧服务关系后，社工、志愿匹配和延续置零组的孤立率分别上升 \LyCleanCwIso、\LyCleanPfIso{} 和 \LyCleanTbZeroIso{} 个百分点。社工组的残余改善几乎全部来自这条通道。焦点老人也通过求助联系旧社工或志愿者，未观察到打电话或串门。求助记录本身不含是否深谈，这一行为统计与规则层情感接触须分别理解。
 
 \begin{table*}[t]
 \centering\small
@@ -150,32 +147,30 @@ H1、H2 的方向与服务覆盖率、情感接触概率及孤独感公式相符
 \end{tabular}
 
 \smallskip
-{\footnotesize 规则层老人的家庭接触来自子女按月的固定联系，故数值远高于大模型老人自己发起的联系；两块只比较各自内部的组间差异。大模型层求助记录不含是否深谈，``撤出后只以求助联系旧服务者''指没有打电话或串门。}
+{\footnotesize 规则层家庭接触含子女按月联系，两块仅作各自内部的组间比较。焦点层求助记录不含是否深谈。}
 \end{table*}
 
-\subsection{延续率决定撤出后的优势}
-规则层置零实验进一步拆开了反弹与留存。延续概率为 0 时，互助结对撤出后孤立率为 \PPPostTbZero\%，与社工的 \PPPostCw\% 相同，均低于从未干预的 \PPPostNone\%。概率提高到 0.5 和 0.7 后，互助组分别降至 \PPPostTbMid\% 和 \PPPostTbHi\%（完整扫描见表~\ref{tab:pp}）。即便置零，互助反弹仍小于社工，因为其干预期效果较弱。因此 H4 的反弹方向不足以确认互惠关系更可持续，撤出后水平及其对延续参数的敏感性更有解释力。
+\subsection{关系去向}\label{sec:rellayers}
+表~\ref{tab:rellayers} 分别列出规则层生成的情感接触与焦点老人主动联系各类关系的次数。焦点层使用旧路由，主动联系记录可能受接口限制影响（第~\ref{sec:robust}~节）。
 
-焦点层在总体中的权重也需要考虑。6 名焦点老人占人口的 30\%，其基线孤立率为 \FocIvNone\%，规则层为 \RulIvNone\%。社工对焦点层的配对效应为 \PFocIvCw{} 个百分点，对规则层为 \PRulIvCw{} 个百分点。剔除静默月后排序不变，但焦点层互助组的反弹缩至 \PFocActRebTb{} 个百分点。总体效应对模型是否行动敏感，分层明细见表~\ref{tab:layers}。规则层互助优于志愿匹配，主批次则相反；后者仅有两个有效种子，差异仍可能来自种子波动。
+社工期间，每位老人经家庭获得的情感接触较不干预增加 \LyCActIv{} 次/月（95\% 区间 \LyCActIvCI）；在模型中关闭“联结家庭”机制后，这一差异消失。撤出后差为 \LyCActPost{} 次/月（\LyCActPostCI，跨零）。焦点层在该批次记录的撤出后主动联系家庭为 \LyLlmCwFamPost{} 次/月，不干预为 \LyLlmNoneFamPost。按当前规则，社工联结停止后不再产生这部分家庭接触；家庭是否会在现实中自主维系，尚未由本模型检验。
 
-求助行为也需结合请求对象理解。主批次不干预组共请求 \BsReqNone{} 次、成功 \BsOkNone{} 次，互助组为 \BsReqTb{} 次与 \BsOkTb{} 次，社工组为 \BsReqCw{} 次与 \BsOkCw{} 次，志愿组为 \BsReqPf{} 次与 \BsOkPf{} 次。给定对象后的成功概率由关系强度与可达性公式决定，成功率差异主要反映对象构成。H3 因此用于描述行动路径，不能由求助次数推导真实老人偏好。
+互助结对撤出后仍提供 \LyTbPairPost{} 次/月的情感接触，延续置零后仅为 \LyTbZeroPairPost，表明这部分接触依赖设定的延续概率。焦点层在该批次记录的主动联系结对伙伴为 \LyLlmTbPairPost{} 次/月，模型能否自主维系仍需在修复路由后检验。志愿匹配撤出后，账本仍保留 \LyVolTiesPost{} 条志愿者关系，但经其获得的情感接触仅为 \LyPfVolPost{} 次/月；弱关系转为日常熟人关系的过程尚未实现。
 
-\subsection{同时实施的重复覆盖与接续条件}\label{sec:combo}
-组合实验设置六组（表~\ref{tab:combo}）。A--C 为不干预及两种单一服务；E 同时实施；D 为社工先行、互助接续；F 调换顺序。规则层使用 20 个种子，观察至第 30 月。接续参数 $b$ 将受过社工探访者的结对延续概率从 $p$ 提高到 $p+b(1-p)$，扫描 $b\in\{0,0.25,0.5,1\}$，以 $b=0$ 为对照。
+三种服务都保留了向旧服务者求助的可能。遇事求助会调用账本中较强的关系，撤出后旧社工仍提供 \LyCwSwPost{} 次/月的情感接触。撤出前清除旧服务关系后，社工、志愿匹配和延续置零组的孤立率分别上升 \LyCleanCwIso、\LyCleanPfIso{} 和 \LyCleanTbZeroIso{} 个百分点。这说明在当前模型中，保留旧服务关系会降低相应组的孤立率；但社工组撤出后的孤立率仍接近不干预组，不能据此说它获得了相对不干预组的残余改善。焦点老人也通过求助联系旧社工或志愿者，未观察到打电话或串门。求助次数仅作行为描述，不能推断真实老人的偏好。
 
-以孤立率越低越好计，干预期交互项
-\[
-I=(E-A)-[(B-A)+(C-A)]
-\]
-为 \CbIntIv{} 个百分点（95\% 区间 \CbIntIvCI），表示联合收益小于两个单项收益之和。两种服务优先覆盖同一批高风险老人，一次接触已能改变月度孤立状态，重复接触的边际收益有限。撤出后交互项为 \CbIntPost{} 个百分点（\CbIntPostCI，跨零）。
+\subsection{延续机制}
+规则层置零实验拆分了反弹与留存。延续概率为 0 时，互助结对撤出后孤立率为 \PPPostTbZero\%，与社工的 \PPPostCw\% 相同，均低于从未干预的 \PPPostNone\%。概率提高到 0.5 和 0.7 后，互助组分别降至 \PPPostTbMid\% 和 \PPPostTbHi\%（完整扫描见表~\ref{tab:pp}）。
 
-$b=0$ 时，D 与 F 的撤出后差为 \CbDF{} 个百分点（\CbDFCI，跨零），先社工后互助的顺序优势未获支持。D 相对单做互助 C，在调查画像下为 \CbDCZero{} 个百分点（\CbDCZeroCI），占位画像下为 \CbDCZeroPh{} 个百分点（\CbDCZeroPhCI，跨零）。优势随接续参数提高而增强，但在置零时并未跨画像稳定出现。顺序、结对建立时间和真正的交接增益因此需要区分。
+\subsection{服务组合}
+规则层组合扫描显示，同时服务的收益小于单项收益之和，符合两种服务重复覆盖高风险老人的设定。社工后接互助的撤出优势随接续参数提高而增强，但参数置零时未跨画像稳定出现；单种子 LLM 补充未显示接续优势。组合设定、完整结果及预注册交互符号更正见附录~\ref{app:combo}。
 
-新路由 gpt-6-astra seed~1 补充 D、E 两组，A--C 复用同路由记录。干预期交互项为 \CbLlmIntIv{} 个百分点，方向与规则层一致；D 撤出后孤立率较 C 高 \CbLlmDCPost{} 个百分点，未出现接续优势。该比较只作单种子描述，未增加后续种子。组合敏感性及预注册交互符号的更正见附录~\ref{sec:layers}。
+\subsection{启动时机}\label{sec:mechanism}
+规则层以启动月 $\{3,5,7,9,12\}$、时长 $\{6,12,18\}$ 扫描三种服务，每配置 \TimingSeeds{} 个种子。启动每推迟一个月，两年平均孤立率在社工探访和互助结对组分别增加约 \DelayCostCasework{}、\DelayCostTimebank{} 个百分点，志愿匹配约为 \DelayCostPlatform{} 个百分点。当前服务一到位即可产生接触，延迟代价主要来自等待期间未被覆盖的月份；晚启动也缩短撤出观察窗。该扫描只给出规则条件下的方向，LLM 层的时机比较尚未完成。
 
 \begin{table*}[t]
 \centering\small
-\caption{干预组合（规则层 20 种子、校准画像、$b=0$；LLM 层为新路由 gpt-6-astra seed~1 单 run）。孤立率为窗口均值（\%），孤独感为撤出后均值；规则层撤出期为第 19--30 月，LLM 层为第 19--24 月。}
+\caption{干预组合（规则层 20 种子、校准画像、$b=0$；LLM 层为新路由 gpt-6-astra seed~1 单 run）。孤立率为窗口均值（\%），孤独感为撤出后均值（0--1 分）；规则层撤出期为第 19--30 月，LLM 层为第 19--24 月。}
 \label{tab:combo}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
@@ -193,18 +188,15 @@ F & 互助 7--12 $\to$ 社工 13--18 & \CbIvF & \CbPostF & \CbLonPostF & -- & --
 \end{tabular}
 \end{table*}
 
-\subsection{时机扫描中的等待代价}\label{sec:mechanism}
-规则层以启动月 $\{3,5,7,9,12\}$、时长 $\{6,12,18\}$ 扫描三种服务，每配置 \TimingSeeds{} 个种子。启动每推迟一个月，两年平均孤立率在社工和互助组分别增加约 \DelayCostCasework{}、\DelayCostTimebank{} 个百分点，志愿匹配约为 \DelayCostPlatform{} 个百分点。当前服务一到位即可产生接触，延迟代价主要来自等待期间未被覆盖的月份。晚启动同时缩短撤出观察窗，18 个月方案没有撤出窗；该扫描只能给出规则条件下的方向，LLM 层的时机比较尚未完成。
-
 \section{稳健性与有效性核查}\label{sec:honest}
-\subsection{调查画像需要配合动力学校准}\label{sec:calib}
-我们比较逐维调查画像、普通随机画像及整条调查记录重抽三种输入，各用 20 个种子。记录重抽保留调查维度之间的相关，未锚定维度在三种来源中使用相同设定。输入侧以五维边际分布总变差距离（TVD）评估；输出侧在无干预下运行 48 个月，前 12 月预热，以两项截面孤独比例（15\%、40\%）、三年发生率（27.2\%）和持续率（53.3\%）四项靶标的平均绝对误差评估（表~\ref{tab:ablation}）。校准前，调查画像在输入侧更接近调查，但输出误差为 19.6 个百分点，高于普通随机的 16.0。三种输入的三年孤独持续率均接近 100\%，暴露出动力学过于稳定的问题。
+\subsection{调查画像}\label{sec:calib}
+调查画像在输入分布上更接近调查，校准前的输出误差却高于普通随机画像；三种画像的三年孤独持续率也都接近 100\%。
 
-随后新增月度个体扰动参数，默认值为零以保留历史结果。提案--评估回路在预先限定的 72 个候选中，用前三项靶标训练，将持续率留出验收，拟合种子为 101--120。训练误差由 12.7 降至 4.8 个百分点，留出误差由 43.1 降至 4.6；所选点位于网格边界，未事后扩展搜索。校准后复跑种子 1--20，调查画像、记录重抽与普通随机的输出误差分别为 4.3、4.2 和 7.3 个百分点。动力学只在调查画像上拟合，对该来源有利；未参与拟合的记录重抽表现接近，提供了补充检查。
+新增月度个体扰动后，未参与目标函数的持续率靶标误差由默认参数下的 43.1 降至所选参数下的 4.6 个百分点（表~\ref{tab:ablation}）。该靶标用于候选方案的留出评估，不是独立样本或外部验证。
 
-这里留出的是一个结局靶标，验证仍限于规则层。主批次结果保留原动力学，校准后的较小误差不能直接赋予原 LLM 结果。三种画像下规则层排序一致，效果量级仍随来源变化。画像初始孤独感虽来自调查，但其影响按月衰减，三个月后只剩初始偏差的八分之一。输入分布贴近调查，并不能保证后续转移过程贴近现实；校准前的负面结果正体现了这一点。留出检验改善了一个纵向靶标的误差，更多时间尺度和独立样本上的表现仍待验证。
+该校准只针对规则层，主批次仍使用原动力学，不能据此校正 LLM 结果。规则层排序在三种画像下相同，但效果大小会随画像变化。
 
-\begin{table}[t]
+\begin{table}[H]
 \centering\small
 \caption{画像消融（规则层，20 种子 $\times$ 20 人）。TVD 越小越贴近调查边际分布；输出误差为四项靶标平均绝对误差（pp）。}
 \label{tab:ablation}
@@ -221,46 +213,48 @@ F & 互助 7--12 $\to$ 社工 13--18 & \CbIvF & \CbPostF & \CbLonPostF & -- & --
 \end{tabular}}
 \end{table}
 
-\subsection{关系衰减与覆盖率的边界}\label{sec:decay}
+\subsection{关系衰减}\label{sec:decay}
 关系衰减研究显示，关系年龄与终止概率有关\citep{burt2000decay,kleinikkink1999broken}。本模型固定比例衰减下，四年关系存活率为 \TieSurvFourYr\%，高于 Burt 拟合的 38.3\%。将 $\delta$ 提高到 \TieFloorDecay{} 后仍有 \TieFloor\% 的存活率地板，因为固定联系会不断刷新部分关系。调大单一衰减率无法消除这一结构限制，关系存活尚未通过外部检验。
 
 $\delta=0.06$ 与每名社工覆盖 8 人均为建模选择。后者在代码中控制每月覆盖，与现实登记个案量的单位不同\citep{pardasani2018caseload,nasw2013}。扫描 4、8、12 人对应覆盖率 40\%、80\%、100\%。提高覆盖改善服务期间表现，撤出后仍收敛；提高衰减率会抬升整体孤立水平，所测范围内排序不变。这些检查限定了参数敏感性，未解决接触频率和关系维系过程的现实标定。
 
-\subsection{环境路由改变了模型是否行动}\label{sec:robust}\label{sec:failure}\label{sec:router}
-失效诊断区分调用错误成簇的基础设施故障，以及调用正常却被错误能力提示阻断的接口故障。旧路由在只读模式下只展示观察工具，回答可能将“本次不能执行联系”说成“不能联系他人”。先询问能力的老人随后停止行动，直接发出行动请求的老人则可能绕开问题。此前将高静默解释为模型行为的说法已据此撤回。
+\subsection{路由问题}\label{sec:robust}\label{sec:failure}\label{sec:router}
+旧路由曾返回限制联系他人的能力提示，相关静默记录因此混有接口影响；上文焦点层与规则层的差异也可能部分来自这一限制。
 
-修复后，功能是否存在由工具注册表回答，并明确本次模式的执行边界；否认已注册功能的生成回答被替换且不缓存。新路由上 Astra seed~1 四条件完成 24 个月，静默率分别为 \ArNewSilNone\%、\ArNewSilCw\%、\ArNewSilTb\%、\ArNewSilPf\%，调用错误率均为零。旧路由上不干预组静默率为 \ArOldSilNone\%，超过门槛。结果说明环境回复足以改变静默表现，分析模型差异前须检查接口。
+修复后，新路由 Astra seed~1 四条件均完成 24 个月，调用错误率为零；旧路由不干预组静默率为 \ArOldSilNone\%，超过有效性门槛。
 
-路由前后比较固定 Astra；旧路由的模型比较固定环境版本。后者含无效的不干预实验，仅保留为事故记录。新路由尚未重跑 Sol，当前数据无法隔离修复后的纯模型差异，单种子结果也无法支撑稳健排序。路由前后数值与批次说明见附录~\ref{app:router}。
+新旧路由对照固定了 Astra，但新路由尚无 Sol 对照，单种子补充也不足以比较模型。批次和路由数据见附录~\ref{app:router}。
 
 \section{讨论、局限与伦理}\label{sec:discussion}\label{sec:limits}
-\subsection{将撤出后的关系转为测量问题}
-关系拆分把“服务是否可持续”转为几个具体问题。社工联结家庭后，子女联系能否在探访结束后自行维持？结对关系在积分和组织支持撤出后还有多大延续率？志愿者能否成为日常熟人？项目结束后，老人是否仍会求助，原服务者是否回应？当前模型分别通过联结开关、延续概率、关系类型和账本保留处理这些过程，置零与清除实验显示它们足以改变结论。后续随访应分别记录主动联系、服务者发起、实际回应及情感支持，避免只统计账本里还有多少关系。
+\subsection{实地评估重点}
+实地随访可记录家庭是否主动联系、结对关系是否继续、老人求助后是否得到回应，以及这些联系是否提供情感支持。
 
-组合结果还提示，重复覆盖同一批老人会限制月度孤立率的增量改善。交接是否有效，需要直接测量受助者与结对者的持续互动。模型中的正向交接参数本身不能证明现实存在相应增益。启动时间也应连同服务爬坡和退出安排记录，现有即时起效规则仅描述其中一种情景。
+组合结果还提示，服务是否接续及重复覆盖会影响模拟结果；模型设定本身不能证明现实中存在交接增益。
 
-\subsection{证据范围与后续验证}
-本研究受样本规模、标定范围与服务实现约束。焦点层与规则层共享干预规则和结局定义，同向变化会受共同设定影响。静默月剔除属于行为诊断，主结果仍保留原分母，避免只选择有行动的月份。即时接触与撤出反弹的方向可由指标定义、服务来访和关系保留规则解释，具体水平仍受随机种子、画像和行动影响。延续与接续效果依赖参数，焦点老人的主动联系和求助记录仅作当前配置下的描述。主批次仅 3 个种子，志愿匹配为 \NPlatform{} 个，撤出观察只有 6 个月；20 人网络与 6 人焦点比例未做规模检验。输入只锚定调查边际且偏向高龄，接触频率、干预概率和关系衰减仍依赖假设。孤独感由接触与状态公式生成，两个主要指标的证据相关，尚无线下服务数据验证。
+\subsection{证据}
+主批次样本少、撤出观察仅 6 个月，网络规模与焦点比例未经敏感性检验（第~\ref{sec:architecture}、\ref{sec:prereg}~节）。画像仅对齐调查边际，接触与关系过程仍依赖假设。两层共享干预规则和结局定义，同向变化会受共同设定影响。两个主要指标也共享接触输入（第~\ref{sec:data}~节）。焦点老人的主动联系和求助仅作当前配置下的描述，结果尚缺线下服务数据验证。
 
-主批次使用旧路由，其有效实验的静默率虽在 4.0--10.0\%，少行动仍可能受接口影响；思考强度缺失也限制复现。校准与新路由补充结果各自有明确批次边界。组合的 LLM 补充仅有单种子 D、E 两组，其余推断依赖规则层。
+主批次旧路由仍可能抑制行动，思考强度缺失也限制复现（第~\ref{sec:prereg}、\ref{sec:robust}~节）。静默月剔除仅作诊断，主结果保留原分母。组合的 LLM 补充仅有单种子 D、E 两组，其余推断依赖规则层。
 
 服务实现尚缺家庭联系挤出、互惠脱离积分后的自主运转、志愿者向熟人的转化以及完整退出计划。后续应优先收集撤出后的关系数据，再检验这些过程能否解释观察到的留存。模型产生的理由可辅助定位机制，仍须与真实老人及服务者的经验核对。
 
-\subsection{伦理与使用范围}
+\subsection{伦理}
 智能体均为模拟实体。画像生成使用调查分布，记录重抽消融使用去标识化调查记录；公开材料应限于使用授权允许的聚合结果。生成的老人理由属于模型输出，引用时须保留模拟身份。当前模拟适合比较假设、规划测量与筛选研究问题，实际资源分配仍需实证证据及专业判断。
 
 \section{结论}\label{sec:core}
-分层模拟将服务撤出后的接触拆成家庭激活、结对延续和旧服务者求助，并通过置零与关系清除追踪结果来源。在当前规则下，社工带来的家庭联系随服务结束而消退，互助留存依赖延续参数，旧服务关系维持了部分求助机会。模拟据此提出可测量的延续率、家庭自主联系变化和撤出后回应率。调查画像的输出优势须结合动力学校准判断，模型行动还须排除环境接口影响。这些证据边界应与干预结果一并报告。
+本研究将服务来访、主动联系和旧关系求助分开记录，并通过关闭家庭联结、将结对延续置零和清除旧服务关系，追踪撤出后接触的来源。在当前模拟中，家庭联结和结对延续依赖相应规则，保留的旧服务关系仍可提供求助机会。这些区分可为撤出后的实地随访确定记录内容。研究基于 20 人网络，部分关系过程由规则和参数设定，现实项目效果仍需实证检验。
 
 
+\balance
 \clearpage
+\nobalance
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 
 \onecolumn
 \appendix
 \section{关键参数与依据}\label{app:params}
-表~\ref{tab:params} 列出画像生成器（校准模式）与环境模块的全部参数。环境与干预参数在代码中集中于 \texttt{DEFAULT\_DYNAMICS} 与 \texttt{INTERVENTION\_DEFAULTS}，可经配置覆盖；表中取值即正式批次所用的默认值。``依据''一列区分三类：\textbf{调查}指直接取自调查分布；\textbf{口径}指把调查类别映射为模型数值或阈值；\textbf{假设}指没有数据或文献点估计、由作者设定的建模选择。``扫描''一列只标出做过敏感性扫描的参数。
+表~\ref{tab:params} 列出画像生成与环境模块的关键参数。调查表示取自调查分布，口径表示类别到数值的映射，假设表示作者的建模选择。扫描列标出已检验的参数范围。细分分布、状态更新增量和事件修正系数见\href{https://github.com/silasxbt/agentsociety/blob/b398df0f901645f3b3db4f38f1e49325816a4374/examples/v2/elder_support/paper/archive/appendices_20261205.tex}{归档参数表}，默认配置见仓库中的画像生成器及环境模块。
 
 \begin{table}[!htbp]
 \centering\footnotesize
@@ -274,76 +268,73 @@ $\delta=0.06$ 与每名社工覆盖 8 人均为建模选择。后者在代码中
 \multicolumn{4}{@{}l}{\textit{画像生成}} \\
 年龄段、性别、自评健康、孤独感、在世子女数、子女常探望比例 & 按 CLHLS 2021 独居子样本（$n=1707$）的未加权分布抽样 & 调查 & 否 \\
 子女居住距离 & 本地/同城/外地 $=28/36/36$ & 调查（CHARLS 2015） & 否 \\
-健康、孤独感档位的数值 & 健康 5 档中心 0.88--0.20，孤独 5 档中心 0.85--0.15，档内标准差 0.06 & 口径 & 否 \\
-子女月联系次数 & 常探望者 5/3/1.8，其余 1.5/0.8/0.4（本地/同城/外地），再乘 $U(0.7,1.3)$ & 假设 & 否 \\
-外向性 & $N(0.5,0.2)$ 截断于 $[0.05,0.95]$ & 假设 & 否 \\
-邻里朋友关系 & 数量 0--4 按权重 10/25/35/20/10，$e>0.7$ 者加 1；强度 $N(0.5,0.18)$ & 假设 & 否 \\
+健康、孤独感档位的数值 & 健康 5 档中心 0.88--0.20，孤独 5 档中心 0.85--0.15，档内加入随机扰动 & 口径 & 否 \\
+子女月联系次数 & 常探望者 5/3/1.8，其余 1.5/0.8/0.4（本地/同城/外地），另加随机波动 & 假设 & 否 \\
+外向性与邻里朋友 & 外向性按截断正态分布抽样，初始朋友 0--4 人，外向者可增加朋友数，关系强度随机生成 & 假设 & 否 \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{环境动力学}} \\
 关系衰减率 $\delta$ & 0.06；$s<0.05$ 删除；子女关系初始强度 0.8 & 假设 & $\delta$ 0.06--0.25 \\
-月度事件 & 患病 0.10、跌倒 0.03、邻里搬走 0.02；70 岁后每岁风险 $+3\%$；患病再乘 $(2-h)\times0.6$；健康值降 0.05/0.08 & 假设 & 否 \\
+月度事件 & 患病、跌倒、邻里搬走的基准概率为 0.10、0.03、0.02，患病风险按年龄与健康修正，跌倒风险按年龄修正 & 假设 & 否 \\
 一次联系构成情感接触 & 见面 $0.25+0.35s$，电话 $0.10+0.35s$ & 假设 & 否 \\
-求助 & 成功概率 $0.15+0.8\,s\times$可达性（子女：本地 1.0、同城 0.7、外地 0.15）；成功 $s{+}0.08$、孤独 $-0.06$；失败 $s{-}0.05$、孤独 $+0.05$ & 假设 & 否 \\
+求助 & 成功概率 $0.15+0.8\,s\times$可达性（子女本地 1.0、同城 0.7、外地 0.15），结果更新关系强度与孤独感 & 假设 & 否 \\
 规则层月度行为 & 子女联系期望次数 $=$ 月联系次数 $\times(0.5+0.5s)$；邻里互动概率 $e\times(0.2+0.45s)$；不求助概率 $0.25+0.5(1-e)$；至多求助 2 人 & 假设 & 否 \\
 孤独感稳态 & $0.90-0.12\min(\text{情感接触},4)-0.05\min(\text{关系数},5)-0.25h+0.10(1-e)$；每月向稳态回归一半 & 假设 & 否 \\
 孤独判定 & $\ell\ge0.6$，手定切点；未与 CLHLS b38 档位校准 & 假设 & 否 \\
-深度孤立（诊断量，非结局） & 连续 3 月无情感接触且当月无工具性支持 & 假设 & 否 \\
-焦点老人工具 & 打电话 $s{+}0.04$；走动 $s{+}0.05$；参加活动孤独 $-0.04$，结识新友概率 $0.35+0.4e$，新关系强度 0.25 & 假设 & 否 \\
-干预对象风险评分 & 无情感接触月数 2.0、$(1-h)$ 1.5、关系数不足 3 的缺口 1.0、当月事件数 0.8、孤独感 1.0 & 假设 & 否 \\
+焦点老人工具 & 打电话、走动、求助、参加活动，可更新关系与孤独感或结识新友 & 假设 & 否 \\
+干预对象风险评分 & 综合无情感接触月数、健康、关系数、当月事件与孤独感排序，权重由作者设定 & 假设 & 否 \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{干预（方向参照文献，数值为建模选择，见第~\ref{sec:interventions}~节）}} \\
-干预期 & 第 7--18 月 & 设计 & 启动月（第~\ref{sec:mechanism}~节） \\
-社工探访 & 社工 2 名 $\times$ caseload 8；社工关系强度 0.4；来访构成情感接触 0.8，$s{+}0.05$；联结家庭 0.5，其中情感接触 0.4，$s{+}0.05$ & 假设 & caseload 4/8/12 \\
-互助结对 & 帮扶者 $h\ge0.6$ 且年龄 $\le78$，每人至多 2 名；当月成行 0.85；关系强度 0.35；受助方情感 0.6、工具性 0.5、$s{+}0.06$；帮扶方情感 0.4、$s{+}0.04$ & 假设 & 否 \\
-互助结对撤出后 & post\_persist 0.5；延续时受助方情感 0.5、$s{+}0.03$，帮扶方情感 0.3、$s{+}0.02$ & 假设 & post\_persist 0--1 \\
-志愿匹配 & 当月有事件或连续 2 月无情感接触者，按覆盖率 0.6 派单；关系强度 0.2、上限 0.35；情感接触 0.3；$s{+}0.03$ & 假设 & 否 \\
+干预期 & 第 7--18 月 & 设计 & -- \\
+社工探访 & 社工 2 名 $\times$ caseload 8，关系初始强度 0.4，来访情感接触概率 0.8，联结家庭概率 0.5，联结时情感接触概率 0.4 & 假设 & caseload 4/8/12 \\
+互助结对 & 帮扶者 $h\ge0.6$ 且年龄 $\le78$，每人至多 2 名，当月成行概率 0.85，初始强度 0.35，受助方情感接触概率 0.6、工具性支持概率 0.5，帮扶方情感接触概率 0.4 & 假设 & 否 \\
+互助结对撤出后 & post\_persist 0.5，延续时受助方与帮扶方情感接触概率分别为 0.5、0.3 & 假设 & post\_persist 0--1 \\
+志愿匹配 & 当月有事件或连续 2 月无情感接触者，按覆盖率 0.6 派单，初始强度 0.2、上限 0.35，情感接触概率 0.3 & 假设 & 否 \\
 \bottomrule
 \end{tabular}
 \smallskip
 
-{\footnotesize 孤独感初值虽按调查分布抽样，但每月向稳态回归一半，初值的影响按 $0.5^t$ 衰减，3 个月后只剩 1/8；模拟中的孤独水平因此主要由``孤独感稳态''一行的假设公式决定。早期规则层扫描使用占位画像，调查画像复核批次见第~\ref{sec:prereg}~节。}
+{\footnotesize 孤独感初值虽按调查分布抽样，但每月向稳态回归一半，初值的影响按 $0.5^t$ 衰减，3 个月后只剩 1/8；模拟中的孤独水平因此主要由``孤独感稳态''一行的假设公式决定。早期规则层扫描使用占位画像，后续复核批次见第~\ref{sec:prereg}~节。}
 \end{table}
 
 
-\section{补充结果与敏感性分析}\label{sec:layers}
 \subsection{延续率与行动分层}
 表~\ref{tab:pp} 完整列出延续率扫描，表~\ref{tab:layers} 区分焦点老人和规则老人。剔除静默月一列仅用于诊断，不替代原分析。
 \begin{table}[!htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{规则层 post\_persist 扫描（\PPSeeds\ 种子，全部老人为规则层，绝对水平不与 LLM 批次比较）。孤立率为窗口均值（\%）；反弹 $=$ 撤出期 $-$ 干预期（pp）；末列为互助结对反弹小于同 seed 社工探访的种子数。}
+\caption{规则层 post\_persist 扫描（\PPSeeds\ 种子，全部老人为规则层，pp 为延续概率 post\_persist，绝对水平不与 LLM 批次比较）。孤立率为窗口均值（\%）；反弹 $=$ 撤出期 $-$ 干预期（pp）；末列为互助结对反弹小于同 seed 社工探访的种子数。}
 \label{tab:pp}
 \begin{tabular}{lcccc}
 \toprule
-配置 & 干预期 & 撤出期 & 反弹 & 反弹$<$个案 \\
+配置 & 干预期 & 撤出期 & 反弹 & 反弹$<$社工 \\
 \midrule
-none & --- & \PPPostNone & --- & --- \\
-casework & \PPIvCw & \PPPostCw & \PPRebCw & --- \\
-timebank, pp$=0$   & \PPIvTb & \PPPostTbZero & \PPRebTbZero & \PPLtCwZero/\PPSeeds \\
-timebank, pp$=0.3$ & \PPIvTb & \PPPostTbLo   & \PPRebTbLo   & \PPLtCwLo/\PPSeeds \\
-timebank, pp$=0.5$ & \PPIvTb & \PPPostTbMid  & \PPRebTbMid  & \PPLtCwMid/\PPSeeds \\
-timebank, pp$=0.7$ & \PPIvTb & \PPPostTbHi   & \PPRebTbHi   & \PPLtCwHi/\PPSeeds \\
-timebank, pp$=1$   & \PPIvTb & \PPPostTbFull & \PPRebTbFull & \PPLtCwFull/\PPSeeds \\
+不干预 & --- & \PPPostNone & --- & --- \\
+社工探访 & \PPIvCw & \PPPostCw & \PPRebCw & --- \\
+互助结对，pp$=0$   & \PPIvTb & \PPPostTbZero & \PPRebTbZero & \PPLtCwZero/\PPSeeds \\
+互助结对，pp$=0.3$ & \PPIvTb & \PPPostTbLo   & \PPRebTbLo   & \PPLtCwLo/\PPSeeds \\
+互助结对，pp$=0.5$ & \PPIvTb & \PPPostTbMid  & \PPRebTbMid  & \PPLtCwMid/\PPSeeds \\
+互助结对，pp$=0.7$ & \PPIvTb & \PPPostTbHi   & \PPRebTbHi   & \PPLtCwHi/\PPSeeds \\
+互助结对，pp$=1$   & \PPIvTb & \PPPostTbFull & \PPRebTbFull & \PPLtCwFull/\PPSeeds \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{table}[!htbp]
 \centering\small
-\caption{分层拆解（窗口均值；孤立率 \%，孤独感 0--1）。焦点 = 6 名焦点老人，规则 = 14 名规则层老人；``剔除静默月'' = 只计当月有决策记录的焦点 agent-月；配对差 = 同 seed 下条件 $-$ none。}
+\caption{分层拆解（窗口均值；孤立率 \%，孤独感 0--1）。焦点 = 6 名焦点老人，规则 = 14 名规则层老人；``剔除静默月'' = 只计当月有决策记录的焦点 agent-月；配对差 = 同种子下条件 $-$ 不干预。}
 \label{tab:layers}
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{2}{c}{焦点孤立率} & \multicolumn{2}{c}{焦点·剔除静默月} & \multicolumn{2}{c}{规则孤立率} & \multicolumn{2}{c}{孤独感 焦点/规则} \\
 条件 & 干预期 & 撤出期 & 干预期 & 撤出期 & 干预期 & 撤出期 & 干预期 & 撤出期 \\
 \midrule
-none     & \FocIvNone & \FocPostNone & \FocActIvNone & \FocActPostNone & \RulIvNone & \RulPostNone & \FocLonIvNone/\RulLonIvNone & \FocLonPostNone/\RulLonPostNone \\
-casework & \FocIvCw & \FocPostCw & \FocActIvCw & \FocActPostCw & \RulIvCw & \RulPostCw & \FocLonIvCw/\RulLonIvCw & \FocLonPostCw/\RulLonPostCw \\
-timebank & \FocIvTb & \FocPostTb & \FocActIvTb & \FocActPostTb & \RulIvTb & \RulPostTb & \FocLonIvTb/\RulLonIvTb & \FocLonPostTb/\RulLonPostTb \\
-platform & \FocIvPf & \FocPostPf & \FocActIvPf & \FocActPostPf & \RulIvPf & \RulPostPf & \FocLonIvPf/\RulLonIvPf & \FocLonPostPf/\RulLonPostPf \\
+不干预 & \FocIvNone & \FocPostNone & \FocActIvNone & \FocActPostNone & \RulIvNone & \RulPostNone & \FocLonIvNone/\RulLonIvNone & \FocLonPostNone/\RulLonPostNone \\
+社工探访 & \FocIvCw & \FocPostCw & \FocActIvCw & \FocActPostCw & \RulIvCw & \RulPostCw & \FocLonIvCw/\RulLonIvCw & \FocLonPostCw/\RulLonPostCw \\
+互助结对 & \FocIvTb & \FocPostTb & \FocActIvTb & \FocActPostTb & \RulIvTb & \RulPostTb & \FocLonIvTb/\RulLonIvTb & \FocLonPostTb/\RulLonPostTb \\
+志愿匹配 & \FocIvPf & \FocPostPf & \FocActIvPf & \FocActPostPf & \RulIvPf & \RulPostPf & \FocLonIvPf/\RulLonIvPf & \FocLonPostPf/\RulLonPostPf \\
 \midrule
-\multicolumn{9}{l}{配对差 vs none（pp）：干预期 / 反弹} \\
-casework & \multicolumn{2}{c}{\PFocIvCw\ / \PFocRebCw} & \multicolumn{2}{c}{\PFocActIvCw\ / \PFocActRebCw} & \multicolumn{2}{c}{\PRulIvCw\ / \PRulRebCw} & & \\
-timebank & \multicolumn{2}{c}{\PFocIvTb\ / \PFocRebTb} & \multicolumn{2}{c}{\PFocActIvTb\ / \PFocActRebTb} & \multicolumn{2}{c}{\PRulIvTb\ / \PRulRebTb} & & \\
-platform & \multicolumn{2}{c}{\PFocIvPf\ / \PFocRebPf} & \multicolumn{2}{c}{\PFocActIvPf\ / \PFocActRebPf} & \multicolumn{2}{c}{\PRulIvPf\ / \PRulRebPf} & & \\
+\multicolumn{9}{l}{配对差：相对不干预（pp）：干预期 / 反弹} \\
+社工探访 & \multicolumn{2}{c}{\PFocIvCw\ / \PFocRebCw} & \multicolumn{2}{c}{\PFocActIvCw\ / \PFocActRebCw} & \multicolumn{2}{c}{\PRulIvCw\ / \PRulRebCw} & & \\
+互助结对 & \multicolumn{2}{c}{\PFocIvTb\ / \PFocRebTb} & \multicolumn{2}{c}{\PFocActIvTb\ / \PFocActRebTb} & \multicolumn{2}{c}{\PRulIvTb\ / \PRulRebTb} & & \\
+志愿匹配 & \multicolumn{2}{c}{\PFocIvPf\ / \PFocRebPf} & \multicolumn{2}{c}{\PFocActIvPf\ / \PFocActRebPf} & \multicolumn{2}{c}{\PRulIvPf\ / \PRulRebPf} & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -354,7 +345,7 @@ $b=0$ 下，D 的结对在第 13--18 月建立，撤出时更近，且此前接�
 
 \section{有效性核查与复现说明}\label{app:router}
 \subsection{批次判据与路由对照}
-正式批次结合 DONE 标志、0--24 月指标、决策记录与错误统计判断完成；新路由 Astra 批次使用运行链日志和程序成功结束记录，仍须按主批次阈值检查错误率与静默率。2026 年 9--10 月旧路由 Astra 出现超门槛静默，10 月 20 日修复并完成工具冒烟测试，21--22 日运行新路由四条件，社工组异常退出后重启一次。表~\ref{tab:robust} 固定 Astra 比较路由前后；修复前不干预组无效，相关配对差仅作事故记录。新路由尚缺 Sol 对照，当前材料无法隔离修复后的纯模型差异。
+正式批次结合 DONE 标志、0--24 月指标、决策记录与错误统计判断完成。新路由 Astra 批次使用运行链日志和程序成功结束记录，仍须按主批次阈值检查错误率与静默率。表~\ref{tab:robust} 固定 Astra 比较修复前后的批次。修复前不干预组因静默率超门槛而无效，相关配对差仅作事故记录。新路由尚缺 Sol 对照，当前材料无法隔离修复后的纯模型差异。修复与重启经过见归档事故时间线。
 
 \begin{table}[!htbp]
 \centering\small
@@ -364,15 +355,15 @@ $b=0$ 下，D 的结对在第 13--18 月建立，撤出时更近，且此前接�
 \toprule
 路由 & 条件 & 静默率 & 干预期 & 撤出期 & 反弹 \\
 \midrule
-修复前 & none     & \ArOldSilNone\%$^\dagger$ & \ArOldIvNone & \ArOldPostNone & \ArOldRebNone \\
-       & casework & \ArOldSilCw\% & \ArOldIvCw & \ArOldPostCw & \ArOldRebCw \\
-修复后 & none     & \ArNewSilNone\% & \ArNewIvNone & \ArNewPostNone & \ArNewRebNone \\
-       & casework & \ArNewSilCw\% & \ArNewIvCw & \ArNewPostCw & \ArNewRebCw \\
-       & timebank & \ArNewSilTb\% & \ArNewIvTb & \ArNewPostTb & \ArNewRebTb \\
-       & platform & \ArNewSilPf\% & \ArNewIvPf & \ArNewPostPf & \ArNewRebPf \\
+修复前 & 不干预     & \ArOldSilNone\%$^\dagger$ & \ArOldIvNone & \ArOldPostNone & \ArOldRebNone \\
+       & 社工探访 & \ArOldSilCw\% & \ArOldIvCw & \ArOldPostCw & \ArOldRebCw \\
+修复后 & 不干预     & \ArNewSilNone\% & \ArNewIvNone & \ArNewPostNone & \ArNewRebNone \\
+       & 社工探访 & \ArNewSilCw\% & \ArNewIvCw & \ArNewPostCw & \ArNewRebCw \\
+       & 互助结对 & \ArNewSilTb\% & \ArNewIvTb & \ArNewPostTb & \ArNewRebTb \\
+       & 志愿匹配 & \ArNewSilPf\% & \ArNewIvPf & \ArNewPostPf & \ArNewRebPf \\
 \midrule
-\multicolumn{2}{l}{配对差 casework$-$none：修复前} & & \ArOldPIv & \ArOldPPost & \ArOldPReb \\
-\multicolumn{2}{l}{配对差 casework$-$none：修复后} & & \ArNewPIv & \ArNewPPost & \ArNewPReb \\
+\multicolumn{2}{l}{配对差 社工$-$不干预：修复前} & & \ArOldPIv & \ArOldPPost & \ArOldPReb \\
+\multicolumn{2}{l}{配对差 社工$-$不干预：修复后} & & \ArNewPIv & \ArNewPPost & \ArNewPReb \\
 \bottomrule
 \end{tabular}
 
@@ -381,6 +372,6 @@ $b=0$ 下，D 的结对在第 13--18 月建立，撤出时更近，且此前接�
 \end{table}
 
 \subsection{复现材料}\label{sec:cost}\label{app:repro}
-\href{https://github.com/silasxbt/agentsociety/tree/main/examples/v2/elder_support}{代码与复现材料}位于仓库的 \texttt{examples/v2/elder\_support/}。本稿为 2026 年 12 月 5 日附录精简版，沿用随文 \texttt{numbers.tex} 的冻结数字；引用时应同时记录仓库提交号。完整参数说明、排期搜索、调用台账、事故时间线及移出图表见 \href{https://github.com/silasxbt/agentsociety/blob/b398df0f901645f3b3db4f38f1e49325816a4374/examples/v2/elder_support/paper/archive/README.md}{附录归档}。部分无效实验原始 trace 已缺失，冻结调用总量可按历史台账核对，部分逐调用记录已无法完整复算。
+\href{https://github.com/silasxbt/agentsociety/tree/main/examples/v2/elder_support}{代码与复现材料}位于仓库的 \texttt{examples/v2/elder\_support/}。本稿为 2026 年 12 月 6 日附录精简版，沿用随文 \texttt{numbers.tex} 的冻结数字，引用时应同时记录仓库提交号。详细参数、排期搜索、调用台账、事故时间线及移出图表见 \href{https://github.com/silasxbt/agentsociety/blob/b398df0f901645f3b3db4f38f1e49325816a4374/examples/v2/elder_support/paper/archive/README.md}{附录归档}。部分无效实验原始 trace 已缺失，冻结调用总量可按历史台账核对，部分逐调用记录已无法完整复算。
 
 \end{document}
