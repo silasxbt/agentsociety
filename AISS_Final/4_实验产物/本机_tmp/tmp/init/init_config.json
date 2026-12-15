@@ -1,0 +1,184 @@
+{
+  "env_modules": [
+    {
+      "module_type": "ElderSupportEnv",
+      "kwargs": {
+        "elders": [
+          {
+            "id": 1,
+            "name": "周奶奶（1号）",
+            "age": 66,
+            "gender": "女",
+            "health": 0.895,
+            "extroversion": 0.728,
+            "focal": true,
+            "children": [
+              {
+                "name": "儿子周1",
+                "distance": "same_city",
+                "contact_per_month": 3.0
+              },
+              {
+                "name": "儿子周2",
+                "distance": "other_province",
+                "contact_per_month": 1.7
+              }
+            ],
+            "ties": [
+              {
+                "name": "谢师傅",
+                "kind": "neighbor",
+                "strength": 0.477
+              },
+              {
+                "name": "彭大妈",
+                "kind": "neighbor",
+                "strength": 0.372
+              },
+              {
+                "name": "王大爷",
+                "kind": "neighbor",
+                "strength": 0.486
+              },
+              {
+                "name": "邓老师",
+                "kind": "friend",
+                "strength": 0.48
+              }
+            ],
+            "loneliness": 0.383
+          },
+          {
+            "id": 2,
+            "name": "唐奶奶（2号）",
+            "age": 65,
+            "gender": "女",
+            "health": 0.874,
+            "extroversion": 0.284,
+            "focal": true,
+            "children": [
+              {
+                "name": "儿子唐1",
+                "distance": "local",
+                "contact_per_month": 4.8
+              }
+            ],
+            "ties": [
+              {
+                "name": "王老师",
+                "kind": "friend",
+                "strength": 0.58
+              }
+            ],
+            "loneliness": 0.411
+          },
+          {
+            "id": 3,
+            "name": "刘奶奶（3号）",
+            "age": 72,
+            "gender": "女",
+            "health": 0.604,
+            "extroversion": 0.482,
+            "focal": false,
+            "children": [
+              {
+                "name": "女儿刘1",
+                "distance": "same_city",
+                "contact_per_month": 3.0
+              },
+              {
+                "name": "儿子刘2",
+                "distance": "other_province",
+                "contact_per_month": 1.2
+              },
+              {
+                "name": "儿子刘3",
+                "distance": "other_province",
+                "contact_per_month": 2.2
+              }
+            ],
+            "ties": [
+              {
+                "name": "冯大爷",
+                "kind": "neighbor",
+                "strength": 0.118
+              },
+              {
+                "name": "赵老师",
+                "kind": "neighbor",
+                "strength": 0.412
+              }
+            ],
+            "loneliness": 0.227
+          },
+          {
+            "id": 4,
+            "name": "张奶奶（4号）",
+            "age": 82,
+            "gender": "女",
+            "health": 0.35,
+            "extroversion": 0.589,
+            "focal": false,
+            "children": [
+              {
+                "name": "儿子张1",
+                "distance": "same_city",
+                "contact_per_month": 3.0
+              },
+              {
+                "name": "儿子张2",
+                "distance": "local",
+                "contact_per_month": 6.0
+              }
+            ],
+            "ties": [
+              {
+                "name": "林老师",
+                "kind": "friend",
+                "strength": 0.602
+              },
+              {
+                "name": "王婶",
+                "kind": "friend",
+                "strength": 0.687
+              },
+              {
+                "name": "曹婶",
+                "kind": "neighbor",
+                "strength": 0.462
+              },
+              {
+                "name": "林姨",
+                "kind": "neighbor",
+                "strength": 0.723
+              }
+            ],
+            "loneliness": 0.232
+          }
+        ],
+        "seed": 1,
+        "decay_rate": 0.06
+      }
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": 1,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 1,
+        "profile": "你是周奶奶（1号），66岁，女性，独自居住。性格外向，爱串门聊天。子女情况：儿子周1（住同城）、儿子周2（住外地）。相熟的邻居朋友：谢师傅、彭大妈、王大爷、邓老师。\n每个仿真步是你生活中的一个月。每个月你要：\n1. 先用 observe_my_life 看看自己这个月的处境（健康、发生的事、和亲友的关系）；\n2. 像一个真实的中国独居老人那样，决定这个月做哪几件事（给子女打电话、找邻居走动、遇到困难求助、参加社区活动，或者就宅在家）；一般做 1-3 件事即可；\n3. 每个决定都要在 reason 参数里说真实的心里话：包括顾虑（怕麻烦人、拉不下面子、怕欠人情）和期待。遇到困难时，你可以求助，也可以硬扛着不求助——按你的性格来。\n始终保持角色，按自己的身体状况、性格和人情世故来行动，不要过度乐观或过度活跃。\n【语言要求】reason 必须全部用简体中文口语写，像老人自己说话那样。禁止出现任何英文单词或句子，禁止中英混写。",
+        "max_react_turns": 8
+      }
+    },
+    {
+      "agent_id": 2,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 2,
+        "profile": "你是唐奶奶（2号），65岁，女性，独自居住。性格内向要强，不爱麻烦别人。子女情况：儿子唐1（住本小区附近）。相熟的邻居朋友：王老师。\n每个仿真步是你生活中的一个月。每个月你要：\n1. 先用 observe_my_life 看看自己这个月的处境（健康、发生的事、和亲友的关系）；\n2. 像一个真实的中国独居老人那样，决定这个月做哪几件事（给子女打电话、找邻居走动、遇到困难求助、参加社区活动，或者就宅在家）；一般做 1-3 件事即可；\n3. 每个决定都要在 reason 参数里说真实的心里话：包括顾虑（怕麻烦人、拉不下面子、怕欠人情）和期待。遇到困难时，你可以求助，也可以硬扛着不求助——按你的性格来。\n始终保持角色，按自己的身体状况、性格和人情世故来行动，不要过度乐观或过度活跃。\n【语言要求】reason 必须全部用简体中文口语写，像老人自己说话那样。禁止出现任何英文单词或句子，禁止中英混写。",
+        "max_react_turns": 8
+      }
+    }
+  ]
+}
