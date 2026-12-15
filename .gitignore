@@ -1,3 +1,7 @@
 # 受数据使用协议约束的原始微观数据，不进仓库
 4_实验产物/受限原始调查数据_勿外传/
 .DS_Store
+
+# 超过 GitHub 100MB 上限，原件归档在 silasvps:/srv/归档/aiss-kr-elder_support_tmp-20261215.tar.gz（含 .sha256）
+4_实验产物/韩国机_silasvps-kr/elder_support_tmp.tar.gz
+*.bak.pptx
