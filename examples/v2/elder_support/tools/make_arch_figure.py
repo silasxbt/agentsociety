@@ -16,16 +16,16 @@ OUT = Path(__file__).resolve().parents[1] / "figures"
 
 TEXT = {
     "zh": {
-        "survey": "调查数据\nCLHLS 2021 · CHARLS",
-        "profiles": "画像生成\n边际分布锚定",
-        "focal": "LLM 焦点层\n6 名老人（PersonAgent）\n记忆 · 推理 · 理由",
-        "rules": "规则层\n14 名老人\n按联系频率自动接触",
-        "router": "环境路由\n一句话 → 代码生成 → 工具\n只读 / 可写；注册表能力清单",
-        "env": "ElderSupportEnv\n关系账本 · 衰减 · 月度事件\n干预：社工探访 /\n互助结对 / 志愿匹配",
-        "trace": "全程留痕\nmetrics · decisions · trace",
-        "gate": "科学性纪律\n预注册 · 效度门槛 · 根因分类\n成本核算 · 结果来源对照",
-        "loop": "提案--评估回路（harness）\n干预排期搜索 · 动力学校准（训练 / 留出）",
-        "ask": "ask_env\n（一句话）",
+        "survey": "调查数据",
+        "profiles": "画像生成",
+        "focal": "焦点层",
+        "rules": "规则层",
+        "router": "环境路由",
+        "env": "变量与实验设计",
+        "trace": "数据收集",
+        "gate": "科学性检验",
+        "loop": "提案评估",
+        "ask": "环境请求",
         "tools": "工具调用",
         "auto": "规则接触",
         "dyn": "动力学参数",
@@ -33,16 +33,16 @@ TEXT = {
         "title": "",
     },
     "en": {
-        "survey": "Survey data\nCLHLS 2021 · CHARLS",
-        "profiles": "Profile generator\nmarginals anchored",
-        "focal": "LLM focal layer\n6 elders (PersonAgent)\nmemory · reasoning",
-        "rules": "Rules layer\n14 elders\ncontacts from frequencies",
-        "router": "Environment router\nsentence → codegen → tools\nread-only / write\nregistry catalog",
-        "env": "ElderSupportEnv\ntie ledger · decay · events\ninterventions:\ncasework / timebank / platform",
-        "trace": "Full trace\nmetrics · decisions · trace",
-        "gate": "Scientific discipline\npreregistration · gates\nroot causes · costs\nresult-source ledger",
-        "loop": "Propose--evaluate loop (harness)\nschedule search · dynamics calibration (train / hold-out)",
-        "ask": "ask_env",
+        "survey": "Survey data",
+        "profiles": "Persona generation",
+        "focal": "Focal layer",
+        "rules": "Rule layer",
+        "router": "Environment routing",
+        "env": "Variables & design",
+        "trace": "Data collection",
+        "gate": "Validity check",
+        "loop": "Proposal evaluation",
+        "ask": "env request",
         "tools": "tool calls",
         "auto": "rules",
         "dyn": "dynamics params",
@@ -57,7 +57,7 @@ COLORS = {"data": "#e8eef7", "llm": "#fde7d4", "rule": "#e3f1e3", "env": "#f2f2f
 SCALE = {"v": 1.0}
 
 
-def box(ax, x, y, w, h, text, color, fs=8.5):
+def box(ax, x, y, w, h, text, color, fs=12):
     fs *= SCALE["v"]
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
                                 fc=color, ec="#555", lw=0.9))
@@ -71,34 +71,52 @@ def arrow(ax, p, q, label="", fs=7.5, off=(0, 0.12)):
                 ha="center", va="center", fontsize=fs, color="#333")
 
 
+def elbow(ax, pts, label="", fs=7.5, at=None, off=(0, 0.12)):
+    """直角折线箭头：pts 为折点序列，最后一段带箭头。"""
+    for a, b in zip(pts[:-2], pts[1:-1]):
+        ax.plot([a[0], b[0]], [a[1], b[1]], color="#333", lw=1.0, solid_capstyle="butt")
+    ax.add_patch(FancyArrowPatch(pts[-2], pts[-1], arrowstyle="-|>", mutation_scale=11, lw=1.0,
+                                 color="#333", shrinkA=0, shrinkB=0))
+    if label:
+        a, b = pts[at] if at is not None else pts[-2], pts[(at if at is not None else -2) + 1]
+        ax.text((a[0] + b[0]) / 2 + off[0], (a[1] + b[1]) / 2 + off[1], label,
+                ha="center", va="center", fontsize=fs, color="#333")
+
+
 def draw(lang: str) -> Path:
     t = TEXT[lang]
     SCALE["v"] = 1.0 if lang == "zh" else 0.92
-    fig, ax = plt.subplots(figsize=(11, 5.2))
-    ax.set_xlim(0, 11)
-    ax.set_ylim(0, 5.2)
+    fig, ax = plt.subplots(figsize=(13.8, 4.6))
+    ax.set_xlim(0, 13.8)
+    ax.set_ylim(0, 4.6)
     ax.axis("off")
-    box(ax, 0.1, 3.9, 1.9, 0.9, t["survey"], COLORS["data"])
-    box(ax, 0.1, 2.5, 1.9, 0.9, t["profiles"], COLORS["data"])
-    box(ax, 2.6, 3.6, 2.4, 1.2, t["focal"], COLORS["llm"])
-    box(ax, 2.6, 1.0, 2.4, 1.1, t["rules"], COLORS["rule"])
-    box(ax, 5.6, 3.6, 2.4, 1.2, t["router"], COLORS["llm"])
-    box(ax, 5.6, 1.0, 2.4, 1.6, t["env"], COLORS["env"], fs=8)
-    box(ax, 8.6, 2.0, 2.3, 0.9, t["trace"], COLORS["env"])
-    box(ax, 8.6, 3.5, 2.3, 1.3, t["gate"], COLORS["disc"], fs=8)
-    box(ax, 2.6, 0.05, 8.3, 0.7, t["loop"], COLORS["disc"])
-    arrow(ax, (1.05, 3.9), (1.05, 3.4))
-    arrow(ax, (2.0, 2.95), (2.6, 4.0))
-    arrow(ax, (2.0, 2.95), (2.6, 1.7))
-    arrow(ax, (5.0, 4.2), (5.6, 4.2), t["ask"], off=(0, -0.42))
-    arrow(ax, (6.8, 3.6), (6.8, 2.6), t["tools"], off=(0.45, 0))
-    arrow(ax, (5.0, 1.55), (5.6, 1.55), t["auto"], off=(0, 0.2))
-    arrow(ax, (8.0, 1.8), (8.6, 2.4))
-    arrow(ax, (9.75, 2.9), (9.75, 3.5))
-    arrow(ax, (9.75, 2.0), (9.75, 0.75))
-    arrow(ax, (1.05, 2.5), (2.6, 0.4), t["fit"], off=(-0.45, -0.1))
-    arrow(ax, (7.2, 0.75), (7.2, 1.0), "", off=(0, 0))
-    ax.text(7.75, 0.88, t["dyn"], ha="left", va="center", fontsize=7.5, color="#333")
+    # 统一尺寸与配色：所有区块同宽同高、同一底色
+    W, H, C = 1.9, 0.75, "#eef2f7"
+    X = [0.1, 2.9, 5.7, 8.5, 11.3]    # 五列左边界
+    Y = [3.6, 2.0, 0.4]               # 三行下边界
+    YM = (Y[0] + Y[1]) / 2            # 画像生成居中：焦点层与规则层关于它上下对称
+    def B(col, row, key):
+        box(ax, X[col], Y[row], W, H, t[key], C)
+    def cx(col): return X[col] + W / 2
+    def cy(row): return Y[row] + H / 2
+    box(ax, X[0], YM, W, H, t["survey"], C)
+    box(ax, X[1], YM, W, H, t["profiles"], C)
+    B(2, 0, "focal"); B(2, 1, "rules")
+    B(3, 0, "router"); B(3, 1, "env")
+    B(4, 1, "trace"); B(4, 0, "gate")
+    B(3, 2, "loop")
+    arrow(ax, (X[0] + W, YM + H / 2), (X[1], YM + H / 2))
+    xm = (X[1] + W + X[2]) / 2
+    elbow(ax, [(X[1] + W, YM + H / 2), (xm, YM + H / 2), (xm, cy(0)), (X[2], cy(0))])
+    elbow(ax, [(xm, YM + H / 2), (xm, cy(1)), (X[2], cy(1))])
+    arrow(ax, (X[2] + W, cy(0)), (X[3], cy(0)), t["ask"], off=(0, 0.15))
+    arrow(ax, (cx(3), Y[0]), (cx(3), Y[1] + H), t["tools"], off=(0.35, 0))
+    arrow(ax, (X[2] + W, cy(1)), (X[3], cy(1)), t["auto"], off=(0, 0.15))
+    arrow(ax, (X[3] + W, cy(1)), (X[4], cy(1)))
+    arrow(ax, (cx(4), Y[1] + H), (cx(4), Y[0]))
+    elbow(ax, [(cx(4), Y[1]), (cx(4), cy(2)), (X[3] + W, cy(2))])
+    elbow(ax, [(cx(0), YM), (cx(0), cy(2)), (X[3], cy(2))], t["fit"], at=1, off=(0, 0.15))
+    arrow(ax, (cx(3), Y[2] + H), (cx(3), Y[1]), t["dyn"], off=(0.42, 0))
     out = OUT / ("fig0_architecture.png" if lang == "zh" else "fig0_architecture_en.png")
     fig.savefig(out, dpi=220, bbox_inches="tight")
     plt.close(fig)

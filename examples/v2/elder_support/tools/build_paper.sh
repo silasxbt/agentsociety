@@ -28,6 +28,12 @@ python3 "$EXP/tools/gen_paper_numbers.py"
 python3 "$EXP/tools/astra_router_compare.py" >/dev/null
 python3 "$EXP/tools/combo_numbers.py" >/dev/null
 python3 "$EXP/tools/layer_numbers.py" >/dev/null
+# 表 1、表 2 的统计图版本（只读 numbers.tex，须在上面各数字脚本之后）
+if [[ -x "$VENV_PY" ]] && "$VENV_PY" -c 'import matplotlib' 2>/dev/null; then
+  "$VENV_PY" "$EXP/tools/make_table_figures.py"
+else
+  echo "  ⚠ 未找到带 matplotlib 的 venv，跳过表图刷新"
+fi
 
 build_one() {
   local base="$1"

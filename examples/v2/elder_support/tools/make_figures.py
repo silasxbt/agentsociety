@@ -61,21 +61,21 @@ CONDS = ["none", "casework", "timebank", "platform"]
 # 全部呈现文案集中于此；新增图表请两种语言同时补全
 TEXTS = {
     "zh": {
-        "labels": {"none": "基线", "casework": "社工探访",
+        "labels": {"none": "不干预", "casework": "社工探访",
                    "timebank": "互助结对", "platform": "志愿匹配"},
         "iv_window": f"干预窗 {IV_START}–{IV_END} 月",
         "xlabel_month": "模拟月份",
-        "traj_title": "{ylabel}月度轨迹 · {tag}",
+        "traj_title": "{ylabel}月度轨迹；{tag}",
         "ylabel_iso": "孤立率",
         "ylabel_lon": "平均孤独感",
         "scatter_xlabel": "seed（条件横向错位以防重叠）",
         "scatter_ylabel": "干预期平均孤立率",
-        "scatter_title": "干预期孤立率 · seed-level · {tag}",
+        "scatter_title": "干预期孤立率（seed 层面）；{tag}",
         "panel_iv": "干预期孤立率配对差",
         "panel_reb": "撤出反弹配对差（H4，探索性）",
         "pairs_n": "(配对n={n})",
         "paired_ylabel": "差值（条件 - 同seed基线）",
-        "paired_suptitle": "同 seed 配对对比 · {tag}",
+        "paired_suptitle": "同 seed 配对对比；{tag}",
         "tag": "有效 run n={n}", "tag_draft": "（未冻结）",
         "legend_n": "（n={n}）",
     },
@@ -120,22 +120,24 @@ def traj_fig(comp: dict, metric: str, ylabel_key: str, fname: str,
     t = TEXTS[lang]
     ylabel = t[ylabel_key]
     traj = comp["trajectories"][metric]
-    fig, ax = plt.subplots(figsize=(8, 4.5), dpi=200)
-    ax.axvspan(IV_START, IV_END, color="#000", alpha=0.06,
-               label=t["iv_window"])
+    fig, ax = plt.subplots(figsize=(7.2, 3.6), dpi=200)
+    # 干预窗：极淡底色 + 顶部文字，不进图例
+    ax.axvspan(IV_START, IV_END, color="#000", alpha=0.035, lw=0)
     csv_rows = []
+    pct = metric == "isolation_rate"
+    k = 100.0 if pct else 1.0
     for cond in CONDS:
         rows = traj.get(cond) or []
         if not rows:
             continue
         months = [r["month"] for r in rows]
-        # seed 细线
+        # 单种子轨迹：半透明细线
         seeds = sorted({sv["seed"] for r in rows for sv in r["seed_values"]})
         for sd in seeds:
-            ys = [next((sv["value"] for sv in r["seed_values"]
+            ys = [next((k * sv["value"] for sv in r["seed_values"]
                         if sv["seed"] == sd), None) for r in rows]
-            ax.plot(months, ys, color=COLORS[cond], alpha=0.25, lw=0.8)
-        ax.plot(months, [r["mean"] for r in rows], color=COLORS[cond], lw=2,
+            ax.plot(months, ys, color=COLORS[cond], alpha=0.18, lw=0.7)
+        ax.plot(months, [k * r["mean"] for r in rows], color=COLORS[cond], lw=2.0,
                 linestyle=LINESTYLES[cond],
                 label=t["labels"][cond] + t["legend_n"].format(n=rows[0]["n"]))
         for r in rows:
@@ -143,15 +145,26 @@ def traj_fig(comp: dict, metric: str, ylabel_key: str, fname: str,
                              "mean": r["mean"], "sd": r["sd"], "n": r["n"],
                              **{f"seed{sv['seed']}": sv["value"]
                                 for sv in r["seed_values"]}})
-    ax.set_xlabel(t["xlabel_month"])
-    ax.set_ylabel(ylabel)
+    # 横轴标签放在轴左下角、与刻度数字同一行，缩短图高，让图注紧贴图
+    ax.set_xlabel("")
+    ax.annotate(t["xlabel_month"], xy=(0, 0), xycoords="axes fraction",
+                xytext=(-14, -5.5), textcoords="offset points",
+                ha="right", va="top", fontsize=9, color="#555", annotation_clip=False)
+    ax.set_ylabel(ylabel + ("（%）" if pct and lang == "zh" else " (%)" if pct else ""))
     ax.set_xlim(0, 24)
-    ax.set_title(t["traj_title"].format(ylabel=ylabel, tag=tag_of(comp, t)),
-                 fontsize=11)
-    ax.legend(fontsize=8, ncol=2)
+    ax.set_xticks([0, 6, 7, 12, 18, 24])
+    ax.set_xticks(range(0, 25), minor=True)   # 每月一根刻度线，不标数字
+    ax.tick_params(axis="x", which="minor", length=3, width=0.6)
+    ax.tick_params(axis="y", which="minor", length=0)
+    ax.grid(axis="x", visible=False)
+    ax.text((IV_START + IV_END) / 2, 1.0, t["iv_window"], transform=ax.get_xaxis_transform(),
+            ha="center", va="bottom", fontsize=8, color="#555")
+    # 图例放图外顶部；图注说明粗线为均值、色带为种子极差
+    ax.legend(fontsize=8, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.07),
+              handlelength=2.4, columnspacing=1.4)
     fig.tight_layout()
-    fig.savefig(OUT / f"{fname}{suffix(lang)}.png")
-    fig.savefig(OUT / f"{fname}{suffix(lang)}.pdf")
+    fig.savefig(OUT / f"{fname}{suffix(lang)}.png", bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(OUT / f"{fname}{suffix(lang)}.pdf", bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
     if lang != "zh":
         return
