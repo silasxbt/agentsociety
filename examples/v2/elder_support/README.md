@@ -2,6 +2,7 @@
 
 AISS 2026 参赛研究：独居老人支持网络的衰减、韧性与介入时机。
 混合分层仿真：规则层老人（零 LLM）+ LLM 焦点老人（PersonAgent，决策带理由）。
+决赛 PPT、论文快照与时间线见 [`aiss_final/`](aiss_final/README.md)。
 
 ## 组件
 
