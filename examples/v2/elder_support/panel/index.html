@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard</title>
+<title data-i18n="title">独居老人的社会支持网络 · AISS 2026</title>
 <link rel="icon" href="data:,">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!--
+  index.html presents the elder support study, its simulation monitor, the
+  research findings and the project notes. The public monitor receives run
+  summaries without individual histories. The layered illustration describes
+  the published study design and stays separate from any observed agent rows.
+
+  The findings share one report, but only the two plots need Chart.js.
+  Each section keeps its heading visible while its content is pending.
+  Background requests leave the last rendered report in place, and a failed
+  chart download does not prevent readers from inspecting the tables.
+-->
 <style>
 :root{
   color-scheme: light;
@@ -47,25 +57,69 @@ button.primary{background:var(--s1);border-color:var(--s1);color:#fff}
 button.danger{background:var(--critical);border-color:var(--critical);color:#fff}
 button.ghost{background:transparent}
 button:disabled{opacity:.45;cursor:not-allowed}
-nav{display:flex;gap:22px;padding:12px 20px 2px;max-width:1280px;margin:0 auto;align-items:flex-end}
-nav button{border:none;border-radius:0;background:none;color:var(--ink2);font-weight:600;padding:0 0 4px;font-size:13px;cursor:pointer}
-nav button.on{color:var(--ink);border-bottom:2px solid var(--s1)}
-nav .langbtn{margin-left:auto;border:1px solid var(--border);border-radius:8px;padding:3px 12px;
-  font-size:12px;color:var(--ink2);background:var(--surface);align-self:center;margin-bottom:2px}
-nav .langbtn:hover{color:var(--ink);border-color:var(--s1)}
-main{padding:12px 20px 60px;max-width:1280px;margin:0 auto}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
-.card h3{margin:0 0 10px;font-size:13px;color:var(--ink2);font-weight:600;text-transform:none}
+nav,main{max-width:1100px;margin:0 auto}
+nav{display:flex;gap:24px;padding:10px 20px 0;align-items:center}
+nav a,nav button,.viewtabs button{
+  padding:7px 0;background:none;color:var(--ink2);font-size:14px;font-weight:500;
+  border:none;border-radius:0;border-bottom:2px solid transparent;text-decoration:none;
+  transition:color .16s ease,border-color .16s ease,transform .15s cubic-bezier(.23,1,.32,1);
+}
+nav a[aria-current],.viewtabs button.on{color:var(--ink);border-color:var(--network);font-weight:600}
+nav .langbtn{margin-left:auto;color:var(--network);font-size:13px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--network);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){
+  nav a:hover,nav button:hover,.viewtabs button:hover{color:var(--network)}
+}
+:root{
+  --study-serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --study-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+main{padding:0 20px 24px;font:13px/1.55 var(--study-body)}
+main>section:not(#tab-home){padding-top:22px}
+.section-title,#tab-conclusions .intro h3{
+  margin:0 0 14px;color:var(--ink);text-wrap:balance;
+  font:600 clamp(23px,2.3vw,29px)/1.26 var(--study-serif);
+}
+
 .cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.grid2{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:stretch}
-@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(26px,4vw,52px)}
+.live-card,.rightcard{min-width:0;border-top:1px solid var(--grid);padding-top:4px}
+.section-label{margin:0;font:600 16px/34px var(--study-serif)}
+.viewtabs{display:flex;gap:18px}
+.viewtabs button{font-size:12px;padding:6px 0}
+.model-layers{display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);align-items:center;gap:5px 12px;margin:6px 0}
+.preset-block{margin-top:7px}
+.preset-block summary{cursor:pointer;font:600 14px/2 var(--study-serif);color:var(--network)}
+.preset-block summary:focus-visible{outline:2px solid var(--network);outline-offset:2px}
+.model-layers figcaption{grid-column:1/-1;font-size:12px;letter-spacing:.05em;color:var(--ink2)}
+.model-layers svg{display:block;width:100%;max-width:215px;aspect-ratio:32/47;justify-self:end;color:var(--network)}
+.model-layers dl{align-self:stretch;display:grid;grid-template-rows:repeat(3,1fr);margin:0;padding:3% 0}
+.model-layers dl div{align-self:center}
+.model-layers dt{color:var(--network);font:600 15px/1.45 var(--study-serif)}
+.model-layers dl div:last-child dt{color:var(--bronze)}
+.model-layers dd{margin:4px 0 0;color:var(--ink2);text-wrap:pretty}
+.signal{opacity:.55}
+@media(prefers-reduced-motion:no-preference){
+  .signal{animation:signal 4.6s ease-in-out infinite}
+  .signal:last-child{animation-delay:-2.3s}
+  @keyframes signal{0%,100%{opacity:.18}50%{opacity:.78}}
+  button:active:not(:disabled){transform:scale(.97)}
+}
+@media(max-width:850px){
+  .grid2{grid-template-columns:minmax(0,1fr);gap:18px}
+  .model-layers{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  .model-layers svg{max-width:175px}
+  .model-layers dl{gap:10px}
+  .viewtabs{gap:12px}
+  .model-layers dd{font-size:12px}
+}
 label{display:block;font-size:12px;color:var(--ink2);margin:8px 0 3px}
 input,select,textarea{width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:8px;
   background:var(--page);color:var(--ink);font:inherit}
 textarea{resize:vertical;min-height:64px}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.agent{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.agent{padding:14px 0;border-top:1px solid var(--grid)}
 .agent .nm{font-weight:700}
 .agent .tag{font-size:11px;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px;
   background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--s1)}
@@ -94,12 +148,8 @@ tr[data-run]{cursor:pointer}
 .tile .v{font-size:24px;font-weight:700;margin:2px 0}
 .tile .k{font-size:12px;color:var(--ink2)}
 .tile .sub{font-size:11px;color:var(--muted)}
-.charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:900px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.charts{grid-template-columns:1fr}}
-.chartbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px;height:210px;position:relative;min-width:0;overflow:hidden}
-.chartbox h3{margin:0 0 6px;font-size:13px;color:var(--ink2)}
-.chartbox canvas{display:block;width:100%!important;max-width:100%;max-height:164px}
+.plot{position:relative;height:clamp(168px,16vw,199px);min-width:0}
+.plot canvas{display:block;max-width:100%}
 .statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}
 .hit{color:var(--good);font-weight:700}.miss{color:var(--critical);font-weight:700}
 .quote{border-left:3px solid var(--s1);padding:4px 10px;margin:8px 0;font-size:13px;color:var(--ink2);font-style:italic}
@@ -110,36 +160,49 @@ tr[data-run]{cursor:pointer}
 .scale-card.on{border-color:var(--s1);box-shadow:0 0 0 1px var(--s1)}
 .scale-card .badge{font-size:10px;color:var(--s1);font-weight:700}
 .scale-card .nums{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.45}
-.param-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.param{padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);min-width:0}
-.param .k{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
-.param .v{display:block;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.param-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.param,.remote-condition{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-variant-numeric:tabular-nums;min-width:0;line-height:1.45;
+}
+.param{padding:5px 0;border-bottom:1px solid var(--grid)}
+.param .k{color:var(--ink2);font-size:12px;flex-shrink:0;max-width:55%}
+.param .v{font-size:12.5px;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.param .pill{background:none;color:var(--network);padding:0}
 .param.wide{grid-column:1/-1}
-.scale-detail{font-size:12px;line-height:1.55;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 10px;margin-top:8px}
-.remote-conditions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
-.remote-condition{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 9px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
-.remote-condition strong{font-weight:600}.remote-condition span{color:var(--ink2);text-align:right}
-@media (max-width:620px){.remote-conditions{grid-template-columns:1fr}}
-@media (max-width:420px){.param-grid{grid-template-columns:1fr}}
+#pProgress{font:500 17px/1.3 Georgia,serif;color:var(--network)}
+#btnRefresh{width:24px;height:23px;border:none;color:var(--network)}
+.scale-detail{font-size:12px;line-height:1.6;color:var(--ink2);margin-top:8px;overflow-wrap:anywhere}
+.remote-conditions:not(:empty){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;
+  padding:10px 0;border-bottom:1px solid var(--grid)
+}
+.remote-condition{font-size:12px}
+.remote-condition strong{font-weight:500}
+.remote-condition span{color:var(--ink2);text-align:right}
+@media(max-width:470px){
+  .param-grid,.remote-conditions:not(:empty){column-gap:12px}
+  .param,.remote-condition{display:block}
+  .param .k,.param .v,.remote-condition span{display:block;text-align:left;max-width:none}
+  .param.wide{display:flex}
+}
 .codex-box{font-size:12px;color:var(--ink2);background:var(--page);border:1px solid var(--border);
   border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.5}
 .codex-box b{color:var(--ink)}
 .settings-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .settings-actions button{font-size:12px;padding:6px 12px}
-.qa-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:1000px){.qa-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.qa-list{grid-template-columns:1fr}}
-.qa-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--page);min-width:0}
-.qa-item .qa-q{font-weight:700;font-size:13px;margin:0 0 6px;color:var(--ink)}
-.qa-item .qa-a{margin:0;font-size:12px;color:var(--ink2);line-height:1.55}
-.qa-item .qa-n{font-size:11px;color:var(--muted);margin-bottom:6px}
+.qa-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 30px;counter-reset:question}
+.qa-item{min-width:0;padding:10px 0 0;border-top:1px solid var(--grid);counter-increment:question}
+.qa-q{font:600 16px/1.45 var(--study-serif);margin:0 0 6px;color:var(--ink);text-wrap:pretty}
+.qa-q::before{content:counter(question,decimal-leading-zero);font:13px Georgia,serif;color:var(--network);margin-right:9px}
+.qa-a{margin:0;color:var(--ink2);line-height:1.65;text-wrap:pretty;overflow-wrap:anywhere}
+.qa-resources{display:flex;gap:5px 22px;flex-wrap:wrap}
+.qa-resources div{display:flex;flex-direction:column;gap:5px}
+.qa-resources a{color:var(--network);text-underline-offset:3px;text-decoration-thickness:1px}
+@media(max-width:940px){.qa-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}}
+@media(max-width:610px){.qa-list{grid-template-columns:1fr;gap:14px}}
 .logbox{font:11px/1.5 ui-monospace,Menlo,monospace;color:var(--ink2);white-space:pre-wrap;
   background:var(--page);border-radius:8px;padding:8px;max-height:320px;overflow:auto}
-/* 运行台左右等高，内容在各自组件内滚动 */
-.live-card,.rightcard{height:660px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
-.live-card .overview-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
-.rightcard .cardhead{flex:0 0 auto}
-.rightcard .viewbody{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start}
 .rightcard .feed{max-height:none;overflow:visible}
 .history-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:400px;align-items:stretch}
 .history-card{height:100%;display:flex;flex-direction:column;min-width:0;margin-bottom:0}
@@ -149,29 +212,67 @@ tr[data-run]{cursor:pointer}
 .conclusion-tiles .tile{padding:8px 10px}
 .conclusion-tiles .tile .v{font-size:20px;margin:0}
 .conclusion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-#tab-conclusions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
-#tab-conclusions .chartbox{height:220px;margin:0}
-#tab-conclusions .chartbox canvas{max-height:174px}
-#tab-conclusions[hidden]{display:none}
-#tab-conclusions .charts{display:contents}
-.conclusion-card{height:220px;display:flex;flex-direction:column;min-width:0;margin:0;padding:10px 12px}
-.conclusion-card h3{margin:0 0 6px;font-size:12px}
-.conclusion-card .note{font-size:11px;margin:0 0 6px;line-height:1.45}
-.conclusion-card.intro{height:220px}
-.conclusion-scroll table{font-size:11px}
-@media (max-width:1000px){#tab-conclusions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){#tab-conclusions{grid-template-columns:1fr}}
-.conclusion-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding-right:2px}
+#tab-conclusions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 32px;align-items:start;
+}
+.conclusion-card,.chartbox{position:relative;min-width:0;padding-top:9px;border-top:1px solid var(--grid)}
+.conclusion-card h3,.chartbox h3{font:600 16px/1.45 var(--study-serif);margin:0 0 6px}
+.conclusion-card .note{font:12px/1.55 var(--study-body);color:var(--ink2);margin:5px 0}
+.conclusion-card.intro{grid-column:1/-1;border:0;padding-top:0}
+#tab-conclusions .intro h3{margin-bottom:9px}
+#batchFinding{font:600 16px/1.6 var(--study-serif);margin:0 0 4px;text-wrap:pretty}
+#batchEvidence{color:var(--network);font-variant-numeric:tabular-nums;margin-bottom:0}
+.conclusion-scroll,.table-scroll{overflow-x:auto}
+.conclusion-scroll table{font-size:12px;line-height:1.45}
+.conclusion-scroll th{color:var(--ink2);font-weight:500;vertical-align:bottom}
+.conclusion-scroll :is(th,td){padding:4px 5px 4px 0;text-align:right;white-space:nowrap}
+.conclusion-scroll :is(th,td):first-child{text-align:left}
+.conclusion-scroll td:first-child{font-weight:550}
+.conclusion-scroll :is(th,td):last-child{padding-right:0}
+.conclusion-scroll tr:last-child td{border-bottom:0}
+#qualityTable :is(td,th):last-child,#mechLoop :is(td,th):last-child{
+  white-space:normal;text-align:left;padding-left:10px
+}
+#mechLoop td{vertical-align:top}
+#mechLoop td:last-child{min-width:175px;line-height:1.5}
+#mechTiming ul{margin-bottom:0}
+#mechTiming>table{width:auto}
+#mechTiming>table td{padding-block:1px;padding-right:14px}
+#mechTiming>table td+td{color:var(--network)}
+#mechTiming .table-scroll tr:nth-child(3n) td{border-bottom-color:var(--axis)}
+#mechTiming .table-scroll td:first-child{color:var(--ink2)}
+@media(max-width:1000px){
+  #tab-conclusions{grid-template-columns:minmax(0,1fr);gap:16px}
+  #mechLoop td:last-child{width:62%}
+  .plot{height:195px}
+}
+@media(max-width:580px){
+  .conclusion-scroll :is(th,td){padding-right:9px}
+  .conclusion-scroll .table-scroll table{min-width:440px}
+  #batchFinding{font-size:15px}
+}
+.report-state{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink2);min-height:118px}
+.intro .report-state{justify-content:start;min-height:34px}
+.chartbox .report-state{position:absolute;inset:50px 0 0}
+.report-state button{color:var(--network);background:none;border:0;padding:8px;text-decoration:underline;text-underline-offset:4px}
+[data-status]>.conclusion-scroll,[data-status]>#batchEvidence,[data-status]>#batchFinding{display:none}
+/* Keep plot dimensions measurable while the chart library initializes. */
+[data-status]>.plot{visibility:hidden}
+[data-status="loading"] .report-state::before{
+  content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--grid);border-top-color:var(--network);
+  animation:spin .75s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  [data-status="loading"] .report-state::before{animation:none}
+}
 @media (max-width:900px){
-  .live-card,.rightcard{height:620px}
   .history-grid{grid-template-columns:1fr;height:auto}
   .history-card{height:300px}
   .conclusion-grid{grid-template-columns:1fr}
 }
 [hidden]{display:none!important}
-.viewtabs{display:flex;gap:6px}
-.viewtabs button{padding:4px 10px;font-size:12px}
-.viewtabs button.on{background:var(--s1);border-color:var(--s1);color:#fff}
+
 .villagewrap{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--page)}
 #villageCanvas{display:block;width:100%;cursor:pointer}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink2);margin-top:8px}
@@ -193,22 +294,161 @@ tr[data-run]{cursor:pointer}
 :root[data-theme="dark"] .info .tip{box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .conclusion-card h3,.chartbox h3{display:flex;align-items:center;flex-wrap:wrap;gap:0}
 @media (hover:none){ .info .tip{transition:none} }
+:root{--bronze:#855721;--network:#456985}
+#tab-home{padding-top:clamp(28px,7vh,62px)}
+@media(prefers-color-scheme:dark){
+  :root{--bronze:#e3ba7b;--network:#89b3d5}
+}
+.study-intro{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32%);
+  align-items:center;gap:4%;
+}
+.study-status{margin:0;font-size:13px;color:var(--ink2);letter-spacing:.06em}
+.study-status b{font-weight:600;color:var(--network);margin-right:14px}
+.study-intro h1{
+  margin:13px 0 10px;
+  font:600 clamp(26px,3.45vw,43px)/1.3 var(--study-serif);
+  text-wrap:balance;
+}
+.study-abstract{font-size:clamp(14px,1.4vw,17px);line-height:1.75;color:var(--ink2);margin:0}
+.study-award{
+  display:flex;align-items:center;gap:10px;margin:22px 0 0;
+  color:var(--bronze);font-size:15px;font-weight:500;
+}
+.study-award svg{flex:none;width:28px;height:34px}
+.study-award strong{font-weight:650}
+.study-network{
+  display:block;justify-self:center;color:var(--network);
+  width:min(100%,300px);height:auto;max-height:226px;aspect-ratio:380/286;
+}
+.study-path{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  list-style:none;padding:0;margin:clamp(30px,6vh,56px) 0;
+}
+.study-path li{position:relative;padding-right:12px;line-height:1.55}
+.study-path li:last-child{padding-right:0}
+.study-path time{
+  display:block;color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums;
+  margin-bottom:28px;
+}
+.study-path li::before,.study-path li::after{content:"";position:absolute;top:34px;left:0}
+.study-path li:not(:last-child)::before{width:100%;height:1px;background:var(--grid)}
+.study-path li::after{
+  width:7px;height:7px;border-radius:50%;background:var(--network);
+  transform:translateY(-3px);box-shadow:0 0 0 4px var(--page);
+}
+.study-path .prize{color:var(--bronze);font-weight:600}
+.study-path .prize::after{background:var(--bronze);box-shadow:0 0 0 3px var(--page),0 0 0 4px var(--bronze)}
+.study-links{
+  border-top:1px solid var(--border);padding-top:16px;
+  display:flex;gap:6px 24px;flex-wrap:wrap;font-size:13px;
+}
+.study-links a{color:var(--ink2);text-decoration:none;padding:6px 0}
+.study-links a:hover,.study-links a:focus-visible{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+@media(max-width:760px){
+  nav{gap:14px;flex-wrap:wrap}
+  .study-intro{grid-template-columns:minmax(0,1fr) 26%;gap:12px}
+  .study-network{width:min(100%,175px)}
+  .study-award{margin-top:14px;font-size:13px}
+  .study-path{display:block;margin:26px 0 16px 6px}
+  .study-path li{display:flex;align-items:baseline;gap:12px;padding:0 0 18px 20px}
+  .study-path time{margin:0;min-width:74px}
+  .study-path li::before,.study-path li::after{top:10px}
+  .study-path li:not(:last-child)::before{height:100%;width:1px}
+  .study-path li::after{left:-3px}
+  .study-links{column-gap:16px}
+}
+@media(max-width:580px){
+  .study-intro>div{display:contents}
+  .study-status{font-size:11px}
+  .study-intro h1{grid-column:1;align-self:start;margin:0 0 6px;font-size:clamp(20px,5.65vw,26px)}
+  .study-network{grid-column:2;grid-row:1/3;max-width:110px}
+  .study-abstract,.study-award{grid-column:1/-1}
+  .study-award{margin-top:4px}
+  .study-links{gap:3px 16px}
+  main,nav{padding-inline:16px}
+}
 </style>
 </head>
 <body>
 <nav>
-  <button data-tab="live" class="on" data-i18n="navLive">运行台</button>
-  <button data-tab="conclusions" data-i18n="navConcl">结论</button>
-  <button data-tab="qa" data-i18n="navQa">介绍</button>
+  <a href="#home" data-tab="home" aria-current="page" data-i18n="navHome">首页</a>
+  <a href="#live" data-tab="live" data-i18n="navLive">运行台</a>
+  <a href="#conclusions" data-tab="conclusions" data-i18n="navConcl">结论</a>
+  <a href="#qa" data-tab="qa" data-i18n="navQa">介绍</a>
   <button id="btnLang" class="langbtn">EN</button>
 </nav>
 <main>
 
-<section id="tab-live">
-  <div class="grid2">
+<section id="tab-home" aria-labelledby="studyTitle">
+  <div class="study-intro">
     <div>
-      <div class="card live-card">
-        <div class="overview-scroll">
+      <p class="study-status"><b>AgentSociety²</b><span data-i18n="studyStatus">阶段性研究完成</span></p>
+      <h1 id="studyTitle" data-i18n="studyTitle">独居老人的社会支持网络</h1>
+      <p class="study-abstract">
+        <span data-i18n="studyQuestion">社区服务结束后，独居老人还能向谁求助？</span><br>
+        <span data-i18n="studyMethod">我们用多智能体模拟，比较社工探访、互助结对与志愿匹配。</span>
+      </p>
+      <p class="study-award">
+        <svg viewBox="0 0 28 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M7 19 3 32l7-3 4 3 4-3 7 3-4-13M14 23v9"/>
+          <circle cx="14" cy="12" r="11" fill="var(--page)"/>
+          <circle cx="14" cy="12" r="8" stroke-width=".7"/>
+          <path d="M14 6q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span><span data-i18n="studyEvent">AISS 2026 · AI 社会科学家研究挑战赛</span> · <strong data-i18n="studyPrize">三等奖</strong></span>
+      </p>
+    </div>
+    <!-- A schematic of the twenty agents and six focal roles, with illustrative links. -->
+    <svg class="study-network" width="300" height="226" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 286" aria-hidden="true" fill="none">
+      <g stroke="currentColor" opacity=".22" stroke-dasharray="2 5">
+        <ellipse cx="190" cy="143" rx="170" ry="94" transform="rotate(-24 190 143)"/>
+        <ellipse cx="190" cy="143" rx="139" ry="107" transform="rotate(32 190 143)"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.1">
+        <path opacity=".36" d="M34 162 88 116 72 65 146 87 165 28 238 78 290 47 324 108 351 169 282 191 300 238 215 222 168 259 128 201 70 221 34 162 119 155 72 65M88 116 146 87 119 155 70 221M146 87 195 139 128 201 119 155M215 222 195 139 260 128 238 78 324 108 260 128 351 169M282 191 260 128 223 176 215 222M128 201 223 176 300 238"/>
+        <path opacity=".36" d="M146 87 187 68 238 78M187 68 195 139"/>
+        <path opacity=".72" d="M88 116Q156 109 195 139L238 78Q244 152 282 191L215 222Q151 220 128 201L88 116M119 155 195 139 223 176 282 191"/>
+      </g>
+      <g fill="var(--page)" stroke="currentColor" stroke-width="1.6">
+        <circle cx="34" cy="162" r="4"/><circle cx="72" cy="65" r="5"/>
+        <circle cx="146" cy="87" r="5"/><circle cx="165" cy="28" r="4"/>
+        <circle cx="290" cy="47" r="4"/><circle cx="324" cy="108" r="5"/>
+        <circle cx="351" cy="169" r="4"/><circle cx="300" cy="238" r="4"/>
+        <circle cx="168" cy="259" r="4"/><circle cx="70" cy="221" r="5"/>
+        <circle cx="119" cy="155" r="5"/><circle cx="260" cy="128" r="5"/>
+        <circle cx="223" cy="176" r="4"/><circle cx="187" cy="68" r="3"/>
+      </g>
+      <g fill="currentColor" stroke="var(--page)" stroke-width="3">
+        <circle cx="88" cy="116" r="9"/><circle cx="238" cy="78" r="9"/>
+        <circle cx="282" cy="191" r="9"/><circle cx="215" cy="222" r="9"/>
+        <circle cx="128" cy="201" r="9"/><circle cx="195" cy="139" r="10" fill="var(--bronze)"/>
+      </g>
+    </svg>
+  </div>
+  <ol class="study-path">
+    <li><time datetime="2026-09" data-i18n="sep">9 月</time><span data-i18n="screened">通过初筛</span></li>
+    <li><time datetime="2026-10" data-i18n="oct">10 月</time><span data-i18n="routing">修复 Astra 路由</span></li>
+    <li><time datetime="2026-11" data-i18n="nov">11 月</time><span data-i18n="combined">补做组合干预实验</span></li>
+    <li><time datetime="2026-12" data-i18n="dec">12 月</time><span data-i18n="defense">论文与现场答辩</span></li>
+    <li class="prize"><time datetime="2026-12-20" data-i18n="awardDate">12 月 20 日</time><span data-i18n="awarded">获三等奖</span></li>
+    <li><time datetime="2026-12-24" data-i18n="revisionDate">12 月 24 日</time><span data-i18n="revised">完善敏感性分析</span></li>
+  </ol>
+  <footer class="study-links">
+    <a href="https://agentsociety2.fiblab.net/challenges/info" target="_blank" rel="noopener noreferrer" data-i18n="recap">官方回顾</a>
+    <a href="https://www.yipai360.com/photolivepc/home?orderId=20261219135736783747&amp;channel=h5" target="_blank" rel="noopener noreferrer" data-i18n="gallery">现场记录</a>
+    <a href="https://github.com/silasxbt/agentsociety" target="_blank" rel="noopener noreferrer" data-i18n="repository">仓库地址</a>
+    <a id="studyPaper" href="/downloads/main_zh.pdf?v=20261215" download data-i18n="paperDownload">论文下载</a>
+    <a href="https://raw.githubusercontent.com/silasxbt/agentsociety/b89e4bb70aefbff74b68430f8dcaa084dc54a2f3/examples/v2/elder_support/paper/AISS-2026-Elder-Support.pptx" download="AISS-2026-Elder-Support.pptx" rel="noopener noreferrer" data-i18n="slidesDownload">幻灯片下载</a>
+    <a href="https://silasxbt.com/" target="_blank" rel="noopener noreferrer" data-i18n="contact">联系我</a>
+  </footer>
+</section>
+
+<section id="tab-live" hidden aria-labelledby="monitorTitle">
+  <h2 id="monitorTitle" class="section-title" data-i18n="monitorTitle">模拟运行台</h2>
+  <div class="grid2">
+    <div class="live-card">
+      <h3 class="section-label" data-i18n="runOverview">运行概况</h3>
         <div class="param-grid">
           <div class="param"><span class="k" data-i18n="paramStatus">状态</span>
             <div class="status-row">
@@ -231,6 +471,8 @@ tr[data-run]{cursor:pointer}
           <div class="param"><span class="k" data-i18n="paramCost">累计费用（含作废与模型对比）</span><span class="v" id="pCost">–</span></div>
         </div>
         <div class="remote-conditions" id="remoteConditionProgress"></div>
+        <details class="preset-block" open>
+          <summary data-i18n="settingsCaption">面板参数</summary>
         <div class="param-grid">
           <div class="param"><span class="k" data-i18n="paramScale">当前规模</span><span class="v" id="pScale">–</span></div>
           <div class="param"><span class="k" data-i18n="paramModel">当前模型</span><span class="v" id="pModel">–</span></div>
@@ -242,8 +484,7 @@ tr[data-run]{cursor:pointer}
           <div class="param"><span class="k" data-i18n="paramIntervention">干预月</span><span class="v" id="pIntervention">–</span></div>
         </div>
         <div class="scale-detail" id="pScaleDetail">–</div>
-        </div>
-      </div>
+        </details>
       <div id="legacyControls" hidden>
         <div id="scaleGrid"></div><p id="scaleRationale"></p>
         <select id="fModel"></select><p id="modelStatus"></p><input id="fApiBase" value="https://tokenflux.dev/v1">
@@ -258,87 +499,113 @@ tr[data-run]{cursor:pointer}
         <button id="btnStop" class="danger" disabled data-i18n="btnStop">停止</button>
       </div>
     </div>
-    <div>
-      <div class="card rightcard">
+    <div class="rightcard">
         <div class="cardhead">
-          <span class="note"><span id="agentCount">0</span><span data-i18n="agentsTitle2"> 位 · 徽标为 LLM 焦点 · 数据实时读取</span></span>
+          <h3 class="section-label" data-i18n="agentTitle">多智能体模拟</h3>
           <div class="viewtabs">
             <button id="viewList" class="on" data-i18n="viewList">列表视图</button>
-            <button id="viewMap" data-i18n="viewMap">地图视图</button>
             <button id="viewDecisions" data-i18n="viewDecisions">决策视图</button>
           </div>
         </div>
-        <div id="agents" class="agents viewbody"></div>
-        <div id="villageBox" class="viewbody" hidden>
-          <div class="villagewrap"><canvas id="villageCanvas" width="800" height="440"></canvas></div>
-          <div class="legend">
-            <span><i style="background:var(--good)"></i><span data-i18n="legGood">平稳</span></span>
-            <span><i style="background:var(--warn)"></i><span data-i18n="legWarn">偏高</span></span>
-            <span><i style="background:var(--critical)"></i><span data-i18n="legCrit">高孤独</span></span>
-            <span><i style="background:var(--s1);border-radius:2px"></i><span data-i18n="legFocal">LLM 焦点（方框）</span></span>
-          </div>
-          <p class="note" data-i18n="villageNote">纯示意图：房屋与走动位置为随机可视化效果，不代表真实地理坐标或研究参数。点击圆点查看该老人详情。</p>
+        <div id="agents" class="viewbody">
+          <figure class="model-layers">
+            <figcaption data-i18n="diagramTitle">核心实验 · 分层示意</figcaption>
+            <svg viewBox="0 0 320 470" aria-hidden="true" fill="none" stroke="currentColor">
+              <defs>
+                <g id="modelPlane">
+                  <ellipse cx="156" cy="92" rx="140" ry="65" fill="currentColor" fill-opacity=".035" stroke-opacity=".48"/>
+                  <ellipse cx="156" cy="92" rx="112" ry="48" stroke-opacity=".32" stroke-dasharray="2 5"/>
+                  <path d="M16 92h280M156 27v130" stroke-opacity=".19" stroke-dasharray="1 4"/>
+                  <path d="M294 92h24" stroke-opacity=".55"/>
+                </g>
+              </defs>
+              <g stroke-dasharray="2 5" opacity=".4">
+                <path d="M16 92v282M296 92v282M81 92v282M125 52v282M195 67v282M248 103v282M156 111v282M111 130v282"/>
+              </g>
+              <use href="#modelPlane"/>
+              <path d="M81 92 125 52 195 67 248 103 156 111 111 130 81 92 156 111 195 67M125 52 156 111" stroke-width="1.3" opacity=".7"/>
+              <g class="signal"><circle cx="156" cy="111" r="16"/><circle cx="125" cy="52" r="12"/><circle cx="248" cy="103" r="12"/></g>
+              <g fill="currentColor" stroke="var(--page)" stroke-width="2">
+                <circle cx="81" cy="92" r="7"/><circle cx="125" cy="52" r="7"/><circle cx="195" cy="67" r="7"/><circle cx="248" cy="103" r="7"/><circle cx="156" cy="111" r="7"/><circle cx="111" cy="130" r="7"/>
+              </g>
+              <use href="#modelPlane" y="141"/>
+              <path stroke-opacity=".65" d="M46 226 85 203 144 193 202 211 241 207 268 238 225 253 162 278 124 263 85 254 46 226 112 234 85 203M112 234 144 193 164 223 202 211 193 245 241 207M85 254 112 234 137 241 124 263M137 241 164 223 193 245 225 253M137 241 162 278 193 245 268 238"/>
+              <g fill="var(--page)" stroke-width="1.7">
+                <circle cx="46" cy="226" r="4.5"/><circle cx="85" cy="203" r="4.5"/><circle cx="112" cy="234" r="4.5"/><circle cx="144" cy="193" r="4.5"/><circle cx="164" cy="223" r="4.5"/><circle cx="202" cy="211" r="4.5"/><circle cx="241" cy="207" r="4.5"/><circle cx="268" cy="238" r="4.5"/><circle cx="225" cy="253" r="4.5"/><circle cx="193" cy="245" r="4.5"/><circle cx="162" cy="278" r="4.5"/><circle cx="124" cy="263" r="4.5"/><circle cx="85" cy="254" r="4.5"/><circle cx="137" cy="241" r="4.5"/>
+              </g>
+              <g color="var(--bronze)" stroke="currentColor">
+                <use href="#modelPlane" y="282"/>
+                <g opacity=".62" stroke-width="1.4">
+                  <path d="M48 376Q112 289 248 385Q201 439 111 412Q190 337 259 368"/>
+                  <path d="M81 374Q143 397 195 349T248 385M125 334Q111 379 156 393Q192 424 248 385"/>
+                  <path d="M48 376Q125 415 195 349Q201 393 111 412M81 374Q140 316 259 368" stroke-dasharray="3 4"/>
+                </g>
+                <g transform="translate(0 282)" fill="var(--page)" stroke-width="1.5">
+                  <circle cx="81" cy="92" r="3.5"/><circle cx="125" cy="52" r="3.5"/><circle cx="195" cy="67" r="3.5"/><circle cx="248" cy="103" r="3.5"/><circle cx="156" cy="111" r="3.5"/><circle cx="111" cy="130" r="3.5"/>
+                </g>
+                <circle cx="156" cy="393" r="10" class="signal"/>
+              </g>
+            </svg>
+            <dl>
+              <div><dt data-i18n="focalLayer">6 名焦点老人</dt><dd data-i18n="focalProcess"></dd></div>
+              <div><dt data-i18n="ruleLayer">14 名规则智能体</dt><dd data-i18n="ruleProcess"></dd></div>
+              <div><dt data-i18n="sharedLayer">共享关系网络</dt><dd data-i18n="sharedProcess"></dd></div>
+            </dl>
+          </figure>
+          <p class="note" id="agentSummary" hidden><span id="agentCount"></span><span data-i18n="agentsTitle2"></span></p>
+          <div id="agentRows" class="agents"></div>
         </div>
         <div id="decisionBox" class="viewbody" hidden>
           <p class="note" data-i18n="feedNote">全部决策记录（焦点老人 + 规则层干预），最新在前。</p>
-          <div id="feed" class="feed"></div>
+          <div id="feed" class="feed"><p class="note" data-i18n="noDecisions">暂无决策记录</p></div>
         </div>
-      </div>
     </div>
   </div>
 </section>
 
 <section id="tab-conclusions" hidden>
-  <div class="card conclusion-card intro">
-    <h3 data-i18n="conclTitle">正式批次论文核心结果</h3>
-    <p class="note" data-i18n="conclNote">只纳入通过 0–24 月完整性、决策覆盖、LLM 错误率和 DONE 门槛的 run。当前结果是描述性统计，不报告显著性或因果结论。</p>
+  <div class="conclusion-card intro">
+    <h3 data-i18n="conclTitle">研究结论</h3>
+    <p id="batchFinding"></p>
+    <p class="note" data-i18n="conclNote"></p>
     <p class="note" id="batchEvidence">–</p>
   </div>
-  <div class="charts">
-    <div class="chartbox"><h3 data-i18n="chBatchTraj">主结局：跨条件月度孤立率</h3><canvas id="batchTraj"></canvas></div>
-    <div class="chartbox"><h3 data-i18n="chBatchScatter">干预期主结局：seed-level 孤立率</h3><canvas id="batchScatter"></canvas></div>
-  </div>
-  <div class="card conclusion-card">
-    <h3 data-i18n="ivTitle">论文核心结果：条件均值与有效重复</h3>
+  <div class="chartbox"><h3 data-i18n="chBatchTraj">各组月度孤立率</h3><div class="plot"><canvas id="batchTraj"></canvas></div></div>
+  <div class="chartbox"><h3 data-i18n="chBatchScatter">干预期孤立率分布</h3><div class="plot"><canvas id="batchScatter"></canvas></div></div>
+  <div class="conclusion-card">
+    <h3 data-i18n="ivTitle">干预期与撤出后的组均值</h3>
     <div class="conclusion-scroll" id="ivTable">–</div>
   </div>
-  <div class="card conclusion-card">
-    <h3 data-i18n="effectTitle">H4 相关结果：撤出反弹与同 seed 配对差值</h3>
+  <div class="conclusion-card">
+    <h3 data-i18n="effectTitle">孤立率反弹与配对差值</h3>
     <div class="conclusion-scroll" id="effectTable">–</div>
   </div>
-  <div class="card conclusion-card">
-    <h3 data-i18n="mechTitle">机制层证据：介入时机 · 剂量 · 延迟成本</h3>
-    <p class="note" data-i18n="mechNote">规则层扫描（20 种子，无 LLM），预注册假设与主指标；绝对水平不与正式 LLM 批次比较，仅比较方向与量级。</p>
+  <div class="conclusion-card">
+    <h3 data-i18n="mechTitle">启动时机与延迟成本</h3>
+    <p class="note" data-i18n="mechNote">规则层独立模拟，20 个随机种子。不同启动月份均提供 12 个月服务，绝对水平不与主批次比较。</p>
     <div class="conclusion-scroll" id="mechTiming">–</div>
   </div>
-  <div class="card conclusion-card">
-    <h3 data-i18n="loopTitle">Harness 自主闭环（设计→运行→评估→修订）</h3>
-    <p class="note" data-i18n="loopNote">LLM 设计师仅提案，评估为确定性规则层；目标、空间、迭代数预注册，全部轮次落盘无选择性报告。</p>
+  <div class="conclusion-card">
+    <h3 data-i18n="loopTitle">服务方案的五轮迭代</h3>
+    <p class="note" data-i18n="loopNote">模型提出方案，规则层按预设标准评估。以下保留每轮提案和理由。</p>
     <div class="conclusion-scroll" id="mechLoop">–</div>
   </div>
-  <div class="card conclusion-card">
-    <h3 data-i18n="qualityTitle">数据质量与证据边界</h3>
+  <div class="conclusion-card compact">
+    <h3 data-i18n="qualityTitle">实验纳入与排除</h3>
     <div class="conclusion-scroll" id="qualityTable">–</div>
   </div>
-  <div class="card conclusion-card">
-    <h3 data-i18n="calibTitle2">模型校准检查，不是干预效果验证</h3>
-    <p class="note" data-i18n="calibNote2">这是当前选中 run 的 n=20 末期截面检查，与 CLHLS 调查年份、样本和指标口径不同，只用于发现模型量级问题。</p>
+  <div class="conclusion-card compact">
+    <h3 data-i18n="calibTitle2">模型校准与研究边界</h3>
+    <p class="note" data-i18n="calibNote2"></p>
+    <p class="note" data-i18n="serviceLimits"></p>
+    <p class="note" data-i18n="comboLimits"></p>
     <div class="conclusion-scroll" id="calib">–</div>
   </div>
 </section>
 
 <section id="tab-qa" hidden>
-  <div class="card">
-    <h3 data-i18n="qaTitle">项目介绍</h3>
-    <p class="note" id="qaPrinciple">–</p>
-    <div id="qaList" class="qa-list"></div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h3 data-i18n="resourcesTitle">代码与论文</h3>
-    <p><a href="https://github.com/silasxbt/agentsociety" target="_blank" rel="noopener noreferrer" data-i18n="repoLink">GitHub 仓库</a></p>
-    <p><a href="/downloads/main_zh.pdf" download="main_zh.pdf" data-i18n="paperZhLink">下载中文论文（PDF）</a></p>
-    <p><a href="/downloads/main_en.pdf" download="main_en.pdf" data-i18n="paperEnLink">下载英文论文（PDF）</a></p>
-  </div>
+  <h2 class="section-title" data-i18n="qaTitle">项目介绍</h2>
+  <div id="qaList" class="qa-list"></div>
 </section>
 
 </main>
@@ -348,11 +615,41 @@ const $ = id => document.getElementById(id);
 
 // ---------------- i18n ----------------
 const I18N = {
-  title:['Dashboard','Dashboard'],
-  resourcesTitle:['代码与论文','Code and papers'],
-  repoLink:['GitHub 仓库','GitHub repository'],
-  paperZhLink:['下载中文论文（PDF）','Download Chinese paper (PDF)'],
-  paperEnLink:['下载英文论文（PDF）','Download English paper (PDF)'],
+  title:['独居老人的社会支持网络 · AISS 2026','Social Support for Older Adults Living Alone · AISS 2026'],
+  navHome:['首页','Home'],
+  monitorTitle:['模拟运行台','Simulation monitor'],
+  settingsCaption:['面板参数','Panel settings'],
+  presetCaption:['面板预设 · 非论文样本','Panel preset · separate from the study sample'],
+  runOverview:['运行概况','Run overview'],
+  agentTitle:['多智能体模拟','Agent simulation'],
+  loading:['正在加载','Loading'],
+  loadError:['加载失败','Could not load'],
+  retry:['重试','Retry'],
+  diagramTitle:['核心实验 · 分层示意','Core experiment · Model layers'],
+  focalLayer:['6 名焦点老人','6 focal agents'],
+  focalProcess:['大模型根据当月情境和记忆选择行动，记录理由。','A language model uses context and memories to choose an action each month and record why.'],
+  ruleLayer:['14 名规则智能体','14 rule-based agents'],
+  ruleProcess:['根据子女联系频率、性格等特征决定日常往来。','Everyday contacts follow rules based on family contact frequency and personality.'],
+  sharedLayer:['共享关系网络','Shared social network'],
+  sharedProcess:['记录最近一次联系，逐月更新关系强度。','The network tracks the last contact and updates tie strength each month.'],
+  studyStatus:['阶段性研究完成','Study phase complete'],
+  studyTitle:['独居老人的社会支持网络','Social Support Networks of Older Adults Living Alone'],
+  studyQuestion:['社区服务结束后，独居老人还能向谁求助？','Who can older adults living alone turn to after community services end?'],
+  studyMethod:['我们用多智能体模拟，比较社工探访、互助结对与志愿匹配。','We used multi-agent simulations to compare social worker visits, peer support pairs and volunteer matching.'],
+  studyEvent:['AISS 2026 · AI 社会科学家研究挑战赛','AISS 2026 · AgentSociety Research Challenge'],
+  studyPrize:['三等奖','Third Prize'],
+  sep:['9 月','September'], oct:['10 月','October'], nov:['11 月','November'], dec:['12 月','December'],
+  screened:['通过初筛','Passed screening'], routing:['修复 Astra 路由','Fixed Astra routing'],
+  combined:['补做组合干预实验','Ran combined interventions'], defense:['论文与现场答辩','Paper and oral defense'],
+  awardDate:['12 月 20 日','December 20'], awarded:['获三等奖','Won third prize'],
+  revisionDate:['12 月 24 日','December 24'], revised:['完善敏感性分析','Refined sensitivity analysis'],
+  recap:['官方回顾','Official recap'], gallery:['现场记录','Event photos'],
+  repository:['仓库地址','Repository'], paperDownload:['论文下载','Download paper'], slidesDownload:['幻灯片下载','Download slides'], contact:['联系我','Contact me'],
+  resourcesTitle:['研究资料','Research materials'],
+  originalRepoLink:['原仓库','Original repository'],
+  repoLink:['项目仓库','Project repository'],
+  paperZhLink:['中文论文 · 12 月 15 日版','Chinese paper · Dec 15'],
+  paperEnLink:['英文论文','English paper'],
   lblRun:['当前轮次','Current run'], lblProgress:['总进度','Batch progress'],
   lblElapsed:['已耗时','Elapsed'], lblEta:['预估结束','ETA'],
   lblCost:['费用','Cost'], lblTokTotal:['消耗 tokens','Tokens used'],
@@ -360,19 +657,18 @@ const I18N = {
   statusRun:['运行中','Running'], statusIdle:['空闲','Idle'], statusDone:['已完成','Done'],
   statusQueued:['排队中','Queued'], statusStalled:['停滞','Stalled'], statusFailed:['失败','Failed'], statusUnavailable:['状态不可用','Unavailable'], statusUnknown:['待核验','Unknown'],
   runQueued:['排队中','queued'],
-  condNone:['基线','baseline'], condCasework:['社工探访','casework'],
-  condTimebank:['互助结对','timebank'], condPlatform:['志愿匹配','platform'],
+
   btnStart:['启动模拟','Start Simulation'], btnStop:['停止','Stop'],
   navLive:['运行台','Live'], navConcl:['结论','Conclusions'], navHistory:['日志','Logs'],
   navQa:['介绍','About'],
   paramsTitle:['参数概览','Parameter overview'],
-  paramScale:['当前规模','Current scale'], paramModel:['当前模型','Current model'],
-  paramReasoning:['推理深度','Reasoning depth'], paramMonths:['月','Months'],
+  paramScale:['规模','Scale'], paramModel:['模型','Model'],
+  paramReasoning:['推理深度','Reasoning depth'], paramMonths:['模拟月数','Months'],
   paramSeed:['种子','Seed'], paramElders:['老人人数','Elders'], paramFocal:['焦点数','Focal count'],
   paramIntervention:['干预月','Intervention months'],
   scaleDetail:['规模说明','Scale details'], runRecordTitle:['运行记录','Run record'],
-  paramStatus:['状态','Status'], paramRun:['当前轮次','Current run'], paramProgress:['总进度','Total progress'], paramTokens:['消耗 tokens','Tokens used'], paramCost:['累计费用（含作废与模型对比）','Total cost (incl. invalid & model-compare)'],
-  paramStatusSource:['状态来源','Status source'], paramCollectedAt:['采集时间','Collected at'], paramFreshness:['新鲜度','Freshness'], paramQueue:['队列','Queue'],
+  paramStatus:['状态','Status'], paramRun:['当前轮次','Current run'], paramProgress:['总进度','Total progress'], paramTokens:['Token 用量','Tokens used'], paramCost:['费用（含作废及对照）','Cost incl. excluded runs and controls'],
+  paramStatusSource:['状态来源','Status source'], paramCollectedAt:['采集时间','Collected at'], paramFreshness:['更新状态','Freshness'], paramQueue:['队列','Queue'],
   sourceKr:['韩国权威节点','Authoritative Korea node'], fresh:['新鲜','Fresh'], delayed:['延迟','Delayed'], stale:['过期','Stale'],
   btnRefresh:['刷新进度','Refresh progress'],
   scaleDetailText:['{scale}（{badge}）：目标配置为 {agents} 位老人、{focal} 个焦点、{months} 月、{seeds} 个种子、{reasoning}推理。{description}','{scale} ({badge}): target configuration is {agents} elders, {focal} focal agents, {months} months, {seeds} seeds, and {reasoning} reasoning. {description}'],
@@ -401,8 +697,8 @@ const I18N = {
   codexMissing:['未检测到 ~/.codex/config.toml','No ~/.codex/config.toml found'],
   lblMonths:['月数','Months'], lblSeed:['随机种子','Random seed'], lblNum:['老人数','Number of elders'],
   lblFocal:['LLM 焦点数','LLM focal count'], lblCond:['干预条件','Intervention'],
-  condNone:['无干预（基线）','None (baseline)'], condCasework:['社工探访','Casework (outreach visits)'],
-  condTimebank:['互助结对（时间银行）','Mutual-aid pairing'], condPlatform:['志愿匹配（数字平台）','Volunteer matching'],
+  condNone:['不干预','No intervention'], condCasework:['社工探访','Social work visits'],
+  condTimebank:['互助结对','Peer support'], condPlatform:['志愿匹配','Volunteer matching'],
   lblIvS:['干预开始月','Intervention start month'], lblIvE:['干预结束月','Intervention end month'],
   lblNote:['备注 / 预留提示词（暂存于 run 元数据，后续版本注入 agent 指引）','Notes / reserved prompt (stored in run metadata, injected into agent instructions in a future version)'],
   notePh:['例如：本轮观察重点、给焦点老人的附加指引……','e.g. what to watch this run, extra guidance for focal elders…'],
@@ -422,7 +718,7 @@ const I18N = {
   h2e:['定性证据已现（87 岁焦点老人案例），定量分层待批量实验','Qualitative evidence seen (87yo focal case); quantitative stratification pending batch runs'],
   h3t:['预警期介入性价比最高','Intervening during the warning phase is most cost-effective'],
   h3e:['时机实验未开始（批量实验之后）','Timing experiment not started yet (after batch runs)'],
-  h4t:['互助结对撤出后可持续性最好','Timebank has the best post-withdrawal persistence'],
+  h4t:['时间银行撤出后可持续性最好','Timebank has the best post-withdrawal persistence'],
   cmpTitle:['三种干预对照','Comparison of the three interventions'],
   quoteTitle:['行为效度：模拟中自发出现的「中国式求助心理」（对照 CLHLS a58「不想麻烦子女」61.4%）','Behavioral validity: emergent "reluctance to trouble family" (cf. CLHLS a58, 61.4%)'],
   chLon:['平均孤独感（月度）','Avg loneliness (monthly)'], chIso:['孤立率与深度孤立率（月度）','Isolation & deep isolation rate (monthly)'],
@@ -447,7 +743,7 @@ const I18N = {
   batchNote:['（正式批量实验结果）',' (formal batch results)'],
   smokeNote:['（{label}，正式批量实验后自动替换）',' ({label}, will auto-switch to formal batch results)'],
   batchPending:['批量结果已生成，见 tmp/batch/comparison.json（表格渲染待接入）','Batch results generated, see tmp/batch/comparison.json (table rendering pending)'],
-  h4ok:['冒烟方向成立：撤出后孤立率 互助结对 {tb}% < 志愿匹配 < 社工探访 < 基线 {none}%（待批量验证）','Smoke-test direction holds: post-withdrawal isolation timebank {tb}% < platform < casework < baseline {none}% (pending batch validation)'],
+  h4ok:['冒烟方向成立：撤出后孤立率 时间银行 {tb}% < 平台 < 个案 < 基线 {none}%（待批量验证）','Smoke-test direction holds: post-withdrawal isolation timebank {tb}% < platform < casework < baseline {none}% (pending batch validation)'],
   tileLon:['平均孤独感','Avg loneliness'], tileIso:['孤立率','Isolation rate'], tileDeep:['深度孤立率','Deep isolation rate'],
   tileTies:['平均活跃关系','Avg active ties'], tileCalls:['LLM 调用','LLM calls'],
   tileLonSub:['起点 ','from '], tileIsoSub:['当月无任何来访/联系','no visit/contact this month'],
@@ -464,39 +760,43 @@ const I18N = {
   personaStrong:['身子硬朗','strong health'], personaOk:['健康一般','average health'], personaWeak:['体弱','frail'],
   personaIsolated:['已深度孤立','deep isolation'],
   // ---- 结论页 ----
-  conclTitle:['正式批次论文核心结果','Formal batch: headline paper results'],
-  conclTitleTip:['整页的阅读说明。下面的数字来自 11 次正式模拟（计划 12 次，1 次因老人“发呆”太多被判无效）。每次模拟：20 个虚拟老人过 24 个月，第 7–18 月有人来帮忙，之后帮忙的人撤走。','How to read this page. Numbers come from 11 formal runs (12 planned; 1 ruled invalid because elders went silent too often). Each run: 20 virtual elders over 24 months, help arrives in months 7–18, then is withdrawn.'],
-  chBatchTrajTip:['横轴是月份，纵轴是“多少比例的老人处于孤立状态”。四条线是四种情况：没人管、社工探访、互助结对、志愿匹配。看线什么时候往下掉（帮忙起效）、撤走后又弹回多少。','X is month, Y is the share of elders who are isolated. Four lines: no help, social-worker outreach visits, peer timebank, platform-matched volunteers. Watch when the line drops (help works) and how much it bounces back after withdrawal.'],
-  chBatchScatterTip:['每个点是一次模拟在“有人帮忙那 12 个月”里的平均孤立率。同一种帮法跑了 3 次（换随机种子），点挤在一起说明结果稳，散开说明运气成分大。','Each dot is one run\'s average isolation rate during the 12 help months. Each condition ran 3 times with different random seeds: tight dots mean stable results, scattered dots mean luck matters.'],
-  ivTitleTip:['把图变成数字：每种帮法平均让多少比例的老人孤立、跑了几次有效模拟。这是论文最主要的一张表。核心发现：社工上门探访在帮忙期间孤立率最低；它每月固定覆盖 16 人，投入量比另两种多，不能直接说明哪种方法更好。','The chart as numbers: for each kind of help, the average isolation share and how many valid runs. The paper\'s main table. Key finding: casework has the lowest isolation while help is present; it covers a fixed 16 elders a month, more input than the other two, so this does not show which method is better.'],
-  effectTitleTip:['“反弹”= 帮忙的人走后，孤立率比帮忙期间涨回多少。“配对差值”= 同一随机种子下“有人帮”减“没人帮”，像同一个班分两组对照，更公平。结论：社工撤走后反弹最大；互助结对反弹较小，但这是模型设定的结果——撤出后结对关系按 50% 概率继续互动，在规则层把这个概率设为 0 时，两者撤出后水平相同。','“Rebound” = how much isolation climbs back after help leaves. “Paired difference” = helped minus unhelped under the same random seed, like splitting one class into two groups for a fair comparison. Casework rebounds hardest; the timebank rebounds less, but this follows from a model setting: pairs keep interacting with probability 0.5 after withdrawal, and with that probability set to 0 in the rules layer both end at the same post-withdrawal level.'],
-  mechTitleTip:['用不带大模型的简化规则模型跑了很多遍，回答“早帮还是晚帮”“帮多少够”。“延迟成本”= 每晚一个月开始帮，两年平均孤立率大约多涨多少个百分点，用来说服决策者早行动。','A simpler rules-only model run many times to answer “help early or late?” and “how much is enough?”. “Delay cost” = roughly how many percentage points the 2-year average isolation rises for each month help is postponed.'],
-  loopTitleTip:['程序自己“设计实验→跑→打分→改方案→再跑”的记录：每轮改了什么、分数怎么变。目的是证明流程可以自动迭代，而不是人手工调出好看结果。','A log of the program designing an experiment, running it, scoring it, revising and re-running: what changed each round and how the score moved. Shows the pipeline iterates on its own rather than being hand-tuned for nice results.'],
-  qualityTitleTip:['给每条结论贴“可信度标签”：哪些由 3 次重复得出、哪些只有 2 次、哪些只是探索性的，提醒读者别过度解读。','A reliability label for each conclusion: which rest on 3 repeats, which on only 2, which are exploratory, so readers do not over-interpret.'],
-  calibTitle2Tip:['在没有任何干预时，虚拟老人里“经常感到孤独”的比例是否和中国真实老年人调查（CLHLS）差不多。这只检查模拟“像不像真人”，不代表干预有效。','Whether, with no intervention, the share of virtual elders who “often feel lonely” matches the real Chinese elder survey (CLHLS). It only checks realism, not whether help works.'],
-  conclNote:['只纳入通过 0–24 月完整性、决策覆盖、LLM 错误率和 DONE 门槛的 run。当前结果是描述性统计，不报告显著性或因果结论。','Only runs passing the 0–24 month completeness, decision-coverage, LLM error-rate and DONE gates are included. Results are descriptive; no significance or causal claims.'],
-  chBatchTraj:['主结局：跨条件月度孤立率','Primary outcome: monthly isolation rate by condition'],
-  chBatchScatter:['干预期主结局：seed-level 孤立率','Primary outcome during intervention: seed-level isolation'],
-  ivTitle:['论文核心结果：条件均值与有效重复','Headline results: condition means & valid replicates'],
-  effectTitle:['H4 相关结果：撤出反弹与同 seed 配对差值','H4-related: post-withdrawal rebound & same-seed paired differences'],
-  mechTitle:['机制层证据：介入时机 · 剂量 · 延迟成本','Mechanism-level evidence: timing · dose · delay cost'],
-  mechNote:['规则层扫描（20 种子，无 LLM），预注册假设与主指标；绝对水平不与正式 LLM 批次比较，仅比较方向与量级。','Rule-layer scan (20 seeds, no LLM) with preregistered hypotheses; absolute levels are not compared with the formal LLM batch — direction and magnitude only.'],
-  loopTitle:['Harness 自主闭环（设计→运行→评估→修订）','Autonomous harness loop (design → run → evaluate → revise)'],
-  loopNote:['LLM 设计师仅提案，评估为确定性规则层；目标、空间、迭代数预注册，全部轮次落盘无选择性报告。','The LLM designer only proposes; evaluation is a deterministic rule layer. Objective, search space and iterations were preregistered; every round is logged — no selective reporting.'],
+  conclTitle:['研究结论','Research findings'],
+  conclTitleTip:['研究以 20 名模拟老人为一个网络，其中 6 人由大模型驱动。四种条件各计划运行 3 次，完整观察 24 个月。','Each network contains 20 simulated older adults, including six language-model agents. Three 24-month runs were planned for each of four conditions.'],
+  chBatchTrajTip:['孤立率指当月没有情感接触的老人占比。粗线为组均值，细线为单次模拟。阴影标出第 7–18 月的服务期。','Isolation is the share of older adults with no emotional contact that month. Bold lines show group means; thin lines show individual runs. Shading marks months 7–18.'],
+  chBatchScatterTip:['每个点代表一次有效模拟的干预期均值。同一种子下各组起始画像相同，横向错开仅为避免重叠。','Each point represents one valid run. Conditions with the same seed share initial profiles. Horizontal offsets separate overlapping points.'],
+  ivTitleTip:['孤立率衡量当月是否有情感接触；孤独感是 0–1 分的模拟指标，随接触、健康等逐月更新。两项指标共享接触数据。','Isolation tracks the absence of emotional contact. The simulated loneliness score (0–1) also incorporates health and other factors. Both measures use contact data.'],
+  effectTitleTip:['反弹指撤出后减去干预期的孤立率。配对差取相同随机种子的干预组减不干预组。评估支持能否延续，还要看撤出后的绝对水平。','Rebound is post-service isolation minus isolation during service. Paired contrasts subtract the same-seed baseline. Post-service levels matter as well as rebound.'],
+  mechTitleTip:['每个方案持续 12 个月。开始越晚，24 个月内能够观察到的撤出后月份越少。延迟成本按推迟 1 个月时全程平均孤立率的变化估算。','Each programme lasts 12 months. A later start leaves less follow-up within 24 months. Delay cost estimates the change in overall isolation per month of delay.'],
+  loopTitleTip:['每轮由模型提出启动月份和时长，规则层计算孤立率，再把结果交给模型修订。这里保留原始提案理由，不能视为效果验证。','A model proposes timing and duration. A rule-based evaluator returns isolation rates for the next iteration. The original proposal rationales are not evidence of efficacy.'],
+  qualityTitleTip:['有效实验需覆盖第 0–24 月，有决策记录，焦点老人静默率不超过 10%，调用错误率不超过 5%。主批次未记录推理强度。','Valid runs require months 0–24, decision records, focal silence at or below 10% and call errors at or below 5%. The main batch did not record reasoning effort.'],
+  calibTitle2Tip:['校准考察模拟值与调查参照值的量级。末期截面与调查的年份、样本和测量口径不同，不能用来确认干预效果。','Calibration compares magnitudes with survey targets. Differences in year, sample and measurement prevent the endpoint check from validating service effects.'],
+  headlineResult:['社工探访期间，月均孤立率为 {during}，同期不干预组为 {base}。撤出后，两组分别为 {after} 和 {reference}。','During social work visits, average monthly isolation was {during}, versus {base} without intervention. After withdrawal, the respective rates were {after} and {reference}.'],
+  conclNote:['模拟中，服务结束后老人仍可向原服务者求助。互助结对能否延续取决于预设概率。研究未检验现实服务效果。','In the simulation, older adults could still seek help from former providers. Peer contact depended on a preset continuation probability. Real-world effectiveness was not tested.'],
+  chBatchTraj:['各组月度孤立率','Monthly isolation by condition'],
+  chBatchScatter:['干预期孤立率分布','Isolation by seed during service'],
+  ivTitle:['干预期与撤出后的组均值','Group means during and after service'],
+  effectTitle:['孤立率反弹与配对差值','Rebound and paired differences'],
+  mechTitle:['启动时机与延迟成本','Timing and cost of delay'],
+  mechNote:['规则层独立模拟，20 个随机种子。不同启动月份均提供 12 个月服务，绝对水平不与主批次比较。','Rule-only model, 20 seeds and 12 months of service per window. Absolute levels are not comparable to the main batch.'],
+  loopTitle:['服务方案的五轮迭代','Five rounds of programme design'],
+  loopNote:['模型提出方案，规则层按预设标准评估。以下保留每轮提案和理由。','The model proposed each design. A rule-based evaluator assessed it against fixed criteria. All proposals and rationales are shown.'],
   costTitle:['真实成本与失效诊断','Real cost & failure diagnosis'],
   costNote:['调用数为 trace 实测；token/单价为文档化假设。真实成本计入被质量门槛淘汰 run 的沉没部分。','Call counts are measured from traces; tokens/unit prices are documented assumptions. Real cost includes runs sunk by quality gates.'],
-  qualityTitle:['数据质量与证据边界','Data quality & evidence boundaries'],
-  calibTitle2:['模型校准检查，不是干预效果验证','Model calibration check — not intervention validation'],
-  calibNote2:['这是当前选中 run 的 n=20 末期截面检查，与 CLHLS 调查年份、样本和指标口径不同，只用于发现模型量级问题。','An n=20 endpoint cross-section of the selected run; survey year, sample and metric definitions differ from CLHLS — used only to catch magnitude problems.'],
-  axMonth:['模拟月份','Simulation month'], axIso:['孤立率','Isolation rate'],
-  axSeed:['seed（条件横向错位以防重叠）','seed (conditions jittered to avoid overlap)'],
-  axIvIso:['干预期平均孤立率','Avg isolation during intervention'],
-  thCfg:['配置','Config'], thWindow:['窗口','Window'], thIsoAll:['全时程孤立率','Overall isolation'],
-  thIv:['干预期','Intervention'], thReb:['反弹','Rebound'], thPostM:['后窗月数','Post months'],
-  delayNote:['none 基线全时程 {v}。延迟成本（启动每推迟 1 月）：','Baseline (none) overall {v}. Delay cost (per month of postponed start):'],
+  qualityTitle:['实验纳入与排除','Run inclusion and exclusion'],
+  calibTitle2:['模型校准与研究边界','Calibration and limitations'],
+  calibNote2:['画像按 CLHLS 2021 的 1,707 名独居老人样本逐项抽样，子女距离来自 CHARLS 2015。画像只对齐各项分布，关系维系仍依赖模型假设。','Profiles use marginal distributions from 1,707 people living alone in CLHLS 2021 and child distance from CHARLS 2015. Tie maintenance still relies on model assumptions.'],
+  serviceLimits:['服务撤出后仅观察 6 个月。志愿匹配有 2 次有效重复，其余各组 3 次。组间差异仅作描述，不据此推断因果或稳定排序。','Follow-up lasted six months. Two volunteer runs and three runs per other condition qualified. The evidence is descriptive and does not support causal claims or a stable ranking.'],
+  comboLimits:['补充实验比较了先探访后结对与两项服务同时开展的方案。大模型模拟只使用一个随机种子，未观察到接续优势。','A supplementary simulation compared visits followed by peer support with concurrent services. One language-model seed showed no clear advantage for sequencing.'],
+  axMonth:['模拟月份','Month'], axIso:['孤立率','Isolation'],
+  axSeed:['随机种子','Random seed'],
+  axIvIso:['平均孤立率','Mean isolation'],
+  thCfg:['条件','Condition'], thWindow:['月份','Months'], thIsoAll:['全程孤立率','Overall'],
+  thIv:['干预期','During'], thReb:['反弹','Rebound'], thPostM:['随访月数','Follow-up'],
+  delayNote:['不干预组全程均值为 {v}。启动每推迟一个月，平均孤立率的估计变化：','Baseline mean: {v}. Estimated change in isolation per month of delay:'],
   ppPerMonth:['pp/月','pp/mo'],
-  thRound:['轮','Round'], thCand:['候选','Candidate'], thWhy:['设计师理由','Designer rationale'],
-  loopFoot:['设计师 {m}；约束 {c}。','Designer {m}; constraint {c}. '],
+  windowUnit:[' 月',' mo'],
+  thRound:['轮','Round'], thCand:['方案 / 月份','Plan / months'], thWhy:['提案理由','Rationale'],
+  loopFoot:['提案模型：{m}，{c}。','Designer {m}; constraint {c}. '],
   thCat:['类别','Category'], thCalls:['LLM 调用','LLM calls'], thEstCost:['估算成本','Est. cost'],
   catValid:['有效 run','Valid runs'], catInvalid:['无效沉没','Invalid (sunk)'], catPending:['进行中','In progress'], catModelCompare:['模型对比臂（gpt-6-astra，含其无效归档）','Model-compare arm (gpt-6-astra, incl. its invalid archive)'],
   costFoot:['累计估算 ${a}，主批次沉没占比 {b}%（含归档的 .invalid-* 目录与模型对比臂，共 {n} 个 run 目录；每小时自动刷新）。','Cumulative estimate ${a}; main-batch sunk share {b}% (incl. archived .invalid-* dirs and the model-compare arm, {n} run dirs counted; refreshed hourly).'],
@@ -504,39 +804,40 @@ const I18N = {
   modeGateway:['网关故障风暴','Gateway failure storm'], modeSilence:['行为性静默','Behavioral silence'],
   thMetric:['指标','Metric'], thSim:['模拟','Simulated'], thTarget:['调查靶标','Survey target'], thDiff:['差值','Diff'], thCheck:['检查','Check'],
   calibPass:['✓ 通过','✓ pass'], calibMiss:['✗ 超出','✗ out of tolerance'],
-  noCalib:['暂无校准数据','No calibration data yet'],
+  noCalib:['本批次未提供单次模拟的校准表。','No run-level calibration table was supplied for this batch.'],
   noMech:['机制扫描尚未运行。','Mechanism scan not run yet.'], noLoop:['闭环尚未运行。','Harness loop not run yet.'],
   noCost:['尚无成本/诊断数据。','No cost / diagnosis data yet.'],
   noBatch:['正式批次结果待生成。','Formal batch results pending.'],
   noEffect:['暂无可用于论文的配对证据。','No paired evidence available for the paper yet.'],
   noQuality:['暂无批次质量汇总。','No batch quality summary yet.'],
   evidenceSmoke:['正式批次汇总尚未生成；仅有规则层冒烟结果，不能作为正式批次结论。','Formal batch summary not generated; only rule-layer smoke results exist and must not be read as batch conclusions.'],
-  evidenceLine:['有效 run {v} 条；无效 {i} 条；运行中或未完成 {p} 条。干预期为第 7–18 月，撤出后为第 19–24 月。','{v} valid runs; {i} invalid; {p} running or incomplete. Intervention months 7–18; post-withdrawal months 19–24.'],
+  evidenceLine:['主实验 · {v} 次有效，{i} 次排除，{p} 次未完成　｜　第 7–18 月干预，第 19–24 月随访。','Main study · {v} included, {i} excluded, {p} incomplete. Service: months 7–18. Follow-up: months 19–24.'],
   pillValid:['有效','valid'], pillInvalid:['无效','invalid'],
   stepWord:['步','steps'], callsWord:['{n} 次调用','{n} calls'],
-  thValidN:['有效 n','Valid n'], thIsoIv:['干预期孤立率','Isolation (intervention)'],
-  thIsoPost:['撤出后孤立率','Isolation (post)'], thLonIv:['干预期孤独感','Loneliness (intervention)'],
-  thLonPost:['撤出后孤独感','Loneliness (post)'], thValidSeeds:['有效 seed','Valid seeds'],
-  ivFoot:['均值 ± seed-level 标准差。月份和 agent-month 不作为独立实验重复。','Mean ± seed-level SD. Months and agent-months are not treated as independent replicates.'],
-  thPairedN:['有效配对 n','Paired n'], thRebound:['孤立率反弹<br>撤出后 − 干预期','Isolation rebound<br>post − intervention'],
-  thRebVsNone:['反弹相对基线<br>同 seed 配对差值','Rebound vs baseline<br>same-seed paired diff'],
-  thIvVsNone:['干预期孤立率<br>相对基线','Isolation (intervention)<br>vs baseline'],
-  thPostVsNone:['撤出后孤立率<br>相对基线','Isolation (post)<br>vs baseline'],
-  effectFoot:['反弹先在每个 run 内计算，再与同 seed 的 none 反弹配对。正值表示撤出后孤立率上升。配对 n 不足时仅作探索性描述。','Rebound is computed within each run, then paired with the same-seed baseline rebound. Positive = isolation rises after withdrawal. With few pairs this is exploratory only.'],
-  thQItem:['质量项目','Quality item'], thQVal:['当前值','Current'], thQExpl:['解释','Interpretation'],
-  qValid:['有效正式 run','Valid formal runs'], qValidExpl:['进入条件统计','Included in condition statistics'],
-  qInvalid:['无效 run','Invalid runs'], qInvalidExpl:['排除，不进入正式比较','Excluded from formal comparison'],
-  qPending:['运行中或未完成','Running / incomplete'], qPendingExpl:['等待完成后再判定','Judged after completion'],
-  qFoot:['当前有效 seed 不足以确认 H4。不能据此报告显著性、因果性或四条件稳定排序。','Valid seeds are insufficient to confirm H4. No significance, causality, or stable four-condition ranking should be reported from this.'],
+  thValidN:['n','n'], thIsoIv:['孤立率<br>干预期','Isolation<br>During'],
+  thIsoPost:['孤立率<br>撤出后','Isolation<br>After'], thLonIv:['孤独感<br>干预期','Loneliness<br>During'],
+  thLonPost:['孤独感<br>撤出后','Loneliness<br>After'], thValidSeeds:['种子','Seeds'],
+  ivFoot:['均值 ± 种子间标准差。孤立率以 % 表示，孤独感按 0–1 计分。月份不作为独立重复。','Means ± SD across seeds. Isolation in %, loneliness on a 0–1 scale. Months are not independent replicates.'],
+  thPairedN:['配对数','Pairs'], thRebound:['组内<br>反弹','Within-group<br>rebound'],
+  thRebVsNone:['反弹<br>配对差','Rebound<br>difference'],
+  thIvVsNone:['干预期<br>配对差','During<br>difference'],
+  thPostVsNone:['撤出后<br>配对差','After<br>difference'],
+  effectFoot:['单位为百分点。反弹为撤出后减干预期；配对差为相同种子下干预组减不干预组。','Percentage points. Rebound = after minus during. Paired differences subtract the same-seed baseline.'],
+  thQItem:['项目','Measure'], thQVal:['次数','Runs'], thQExpl:['说明 / 有效种子','Notes / valid seeds'],
+  qValid:['有效','Included'], qValidExpl:['纳入组均值','Included in group means'],
+  qInvalid:['排除','Excluded'], qInvalidExpl:['未通过质量检查','Failed quality checks'],
+  qPending:['未完成','Incomplete'], qPendingExpl:['待完成后核查','Review after completion'],
+  qFoot:['志愿匹配组的第 2 个种子在初次与补跑时，静默率均超过 10% 的门槛。撤出反弹的组间差异仅作探索性比较。','Volunteer seed 2 exceeded the 10% silence limit on both attempts. Differences in rebound are exploratory.'],
   roMirror:['只读展示实例——模拟在本地机器运行，此页面仅镜像已同步的 run 数据。','Read-only mirror — simulations run on a local machine; this page only mirrors synced run data.'],
 };
 const ACTS = {
   visit_neighbor:['串门','Visit neighbor'], call_family:['联系子女','Call family'], seek_help:['求助','Seek help'],
   join_activity:['社区活动','Community activity'], stay_home:['待在家','Stay home'],
   casework_visit:['社工探访','Casework visit'], casework_link:['社工联结家庭','Casework family link'],
-  timebank_match:['互助结对','Mutual-aid pairing'], platform_serve:['志愿匹配服务','Volunteer matching'],
+  timebank_match:['时间银行结对','Timebank match'], platform_serve:['平台志愿服务','Platform service'],
 };
-const CONDS = {none:['基线','Baseline'], casework:['社工探访','Casework'], timebank:['互助结对','Mutual-aid pairing'], platform:['志愿匹配','Volunteer matching']};
+// CONDS supplies consistent treatment labels to the plots and comparison tables.
+const CONDS = {none:['不干预','Baseline'], casework:['社工探访','Visits'], timebank:['互助结对','Peer support'], platform:['志愿匹配','Volunteers']};
 const OUT = {success:['求助成功','Succeeded'], declined:['被婉拒','Declined'], no_such_tie:['无人可求','No one to ask']};
 
 let LANG = localStorage.getItem('lang') || 'zh';
@@ -564,6 +865,7 @@ function placeTip(i, tip){
 document.addEventListener('click', ()=>document.querySelectorAll('.info.show').forEach(x=>x.classList.remove('show')));
 function applyLang(){
   document.documentElement.lang = LANG==='en' ? 'en' : 'zh-CN';
+  $('studyPaper').href = LANG==='en' ? '/downloads/main_en.pdf' : '/downloads/main_zh.pdf?v=20261215';
   $('btnLang').textContent = LANG==='en' ? '中文' : 'EN';
   const rf = $('btnRefresh');
   if(rf){ rf.title = t('btnRefresh'); rf.setAttribute('aria-label', t('btnRefresh')); }
@@ -589,21 +891,25 @@ $('btnLang').onclick = ()=>{ LANG = LANG==='en' ? 'zh' : 'en'; localStorage.setI
 let selectedRun = null, state = null, remoteStatus = null, charts = {};
 let panelCfg = null, activeScale = 'small';
 
+// baseOpts uses the same body typeface and ink as the surrounding report.
+// Both plots receive independent options so their axis labels and tooltip
+// callbacks can differ without mutating a shared chart configuration.
 function baseOpts(){
-  const ink=cssVar('--ink2'), grid=cssVar('--grid');
+  const ink = cssVar('--ink2'), grid = cssVar('--grid');
+  const font = {family:cssVar('--study-body'), size:11};
   return {
-    responsive:true,
-    maintainAspectRatio:false,
-    animation:false,
+    responsive:true, maintainAspectRatio:false, animation:false,
+    color:ink, font,
     interaction:{mode:'nearest',intersect:false},
     plugins:{
-      legend:{labels:{color:ink,usePointStyle:true,boxWidth:10}},
-      tooltip:{enabled:true},
+      legend:{labels:{color:ink,font,usePointStyle:true,boxWidth:8,boxHeight:7,padding:10}},
+      tooltip:{enabled:true}
     },
     scales:{
-      x:{ticks:{color:ink},grid:{color:grid}},
-      y:{ticks:{color:ink},grid:{color:grid}},
-    },
+      x:{ticks:{color:ink,font},grid:{display:false},border:{color:grid}},
+      y:{min:0,ticks:{color:ink,font,maxTicksLimit:5,callback:v=>Math.round(v*100)+'%'},
+         grid:{color:grid},border:{display:false}}
+    }
   };
 }
 function mkChart(id, config){
@@ -632,7 +938,12 @@ function scaleDescription(id){
   };
   return (descriptions[id] || ['',''])[LANG==='en'?1:0];
 }
+// renderParameterOverview distinguishes presets from measured run parameters.
+// Public mirrors supply status and configuration, not a live agent roster;
+// label those defaults separately from the population in the paper.
 function renderParameterOverview(){
+  const caption = document.querySelector('.preset-block summary');
+  caption.textContent = t(panelCfg?.readonly ? 'presetCaption' : 'settingsCaption');
   const settings = panelCfg?.settings || {};
   const preset = panelCfg?.catalog?.scales?.find(s=>s.id===activeScale) || panelCfg?.preset || {};
   const agents = state?.agents || [];
@@ -841,23 +1152,29 @@ for(const id of ['fMonths','fFocal']){
   $(id).addEventListener('input', updateCostEstimate);
 }
 
-// ---- Tab 切换 ----
-document.querySelectorAll('nav button[data-tab]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button[data-tab]').forEach(x=>x.classList.toggle('on', x===b));
-  for(const tb of ['live','conclusions','qa'])
-    $('tab-'+tb).hidden = (b.dataset.tab!==tb);
-  if(b.dataset.tab==='conclusions'){ loadConclusions(); }
-  if(b.dataset.tab==='qa') loadQa();
-});
+// showStudySection restores a shared link on entry and history navigation.
+// Only the four links in the navigation can select a panel. Unknown or
+// absent fragments keep the study overview visible instead of a blank page.
+function showStudySection(){
+  const links = Array.from(document.querySelectorAll('nav a[data-tab]'));
+  const selected = links.find(link=>link.hash===location.hash) || links[0];
+  for(const link of links){
+    $('tab-'+link.dataset.tab).hidden = link!==selected;
+    if(link===selected) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(selected.dataset.tab==='live') poll();
+  if(selected.dataset.tab==='conclusions') loadConclusions();
+  if(selected.dataset.tab==='qa') loadQa();
+}
 
 // ---- 视图切换（列表 / 地图 / 决策） ----
-const VIEWS = [['viewList','agents'],['viewMap','villageBox'],['viewDecisions','decisionBox']];
+const VIEWS = [['viewList','agents'],['viewDecisions','decisionBox']];
 function switchView(btnId){
   for(const [b, box] of VIEWS){
     $(b).classList.toggle('on', b===btnId);
     $(box).hidden = (b!==btnId);
   }
-  if(btnId==='viewMap') drawVillage();
 }
 for(const [b] of VIEWS) $(b).onclick = ()=>switchView(b);
 
@@ -916,7 +1233,6 @@ async function poll(force){
       remoteStatus = rr?.ok ? await rr.json() : {display_state:'unavailable'};
     }
     renderRunRecord(); renderParameterOverview(); renderAgents(); renderFeed();
-    if(!$('villageBox').hidden) drawVillage();
     if(!$('tab-conclusions').hidden){ loadConclusions(); }
     }catch(e){ /* 服务器未就绪时静默 */ }
   finally{
@@ -925,7 +1241,6 @@ async function poll(force){
 }
 $('btnRefresh').onclick = ()=>poll(true);
 $('btnRefresh').title = t('btnRefresh');
-setInterval(()=>{ if(!$('villageBox').hidden) drawVillage(true); }, 900);
 
 function fmtDur(s){
   if(s==null) return '–';
@@ -1029,6 +1344,7 @@ function lonColor(v){
   if(v>=0.45) return 'var(--warn)';
   return 'var(--good)';
 }
+function genderLabel(v){ return LANG==='en' ? (({男:'Male',女:'Female',男性:'Male',女性:'Female'})[v]||v||'') : (v||''); }
 function persona(p){
   const chips = [];
   chips.push(p.extroversion>=0.6?t('personaOutgoing'):(p.extroversion>=0.4?t('personaMild'):t('personaShy')));
@@ -1036,14 +1352,18 @@ function persona(p){
   if(p.deep_isolation) chips.push(t('personaIsolated'));
   return chips;
 }
+// renderAgents updates the roster without replacing the study illustration.
+// Public snapshots can omit individual agents, so the count and live-data
+// label only appear when the panel receives actual profiles.
 function renderAgents(){
-  if(!state) return;
-  $('agentCount').textContent = state.agents.length;
-  $('agents').innerHTML = state.agents.map(a=>{
+  const agents = state?.agents || [];
+  $('agentSummary').hidden = !agents.length;
+  $('agentCount').textContent = agents.length;
+  $('agentRows').innerHTML = agents.map(a=>{
     const b = lonBand(a.loneliness||0);
     return `<div class="agent">
       <div class="nm">${a.name||('#'+a.id)}
-        <span class="note">${a.age}${t('detailAge')}·${a.gender||''}</span>
+        <span class="note">${a.age}${t('detailAge')}·${genderLabel(a.gender)}</span>
         ${a.focal?`<span class="tag">${t('detailFocal')}</span>`:''}</div>
       <div class="chips">${persona(a).map(c=>`<span class="chip">${c}</span>`).join('')}
         <span class="chip">${t('detailTies')} ${a.active_ties??'–'}</span></div>
@@ -1074,88 +1394,13 @@ function renderFeed(){
   }).join('') || `<p class="note">${t('noDecisions')}</p>`;
 }
 
-// ---- 村落地图视图（纯可视化，非研究参数） ----
-const villagePos = {}; // agent_id -> {x,y,vx,vy,hx,hy}
-function ensurePos(a, idx, n, w, h){
-  if(villagePos[a.id]) return villagePos[a.id];
-  const cols = Math.ceil(Math.sqrt(n));
-  const cellW = w/cols, cellH = h/Math.ceil(n/cols);
-  const col = idx % cols, row = Math.floor(idx/cols);
-  const hx = cellW*col + cellW*0.5, hy = cellH*row + cellH*0.5;
-  const p = {x:hx, y:hy, vx:(Math.random()-0.5)*1.2, vy:(Math.random()-0.5)*1.2, hx, hy};
-  villagePos[a.id] = p;
-  return p;
-}
-function stepPos(p, w, h){
-  p.x += p.vx; p.y += p.vy;
-  if(Math.random()<0.02){ p.vx = (Math.random()-0.5)*1.2; p.vy = (Math.random()-0.5)*1.2; }
-  const dx = p.x-p.hx, dy = p.y-p.hy;
-  if(Math.hypot(dx,dy) > 70){ p.vx -= dx*0.002; p.vy -= dy*0.002; }
-  p.x = Math.max(14, Math.min(w-14, p.x));
-  p.y = Math.max(14, Math.min(h-14, p.y));
-}
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-function drawVillage(stepOnly){
-  const cv = $('villageCanvas'); if(!cv || !state || !state.agents?.length) return;
-  const w = cv.width, h = cv.height;
-  const ctx = cv.getContext('2d');
-  const n = state.agents.length;
-  const cols = Math.ceil(Math.sqrt(n));
-  const cellW = w/cols, cellH = h/Math.ceil(n/cols);
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle = cssVar('--page'); ctx.fillRect(0,0,w,h);
-  state.agents.forEach((a,idx)=>{
-    const p = ensurePos(a, idx, n, w, h);
-    if(!stepOnly) { p.x = p.hx; p.y = p.hy; }
-    else stepPos(p, w, h);
-    // house
-    const hs = Math.min(cellW,cellH)*0.32;
-    ctx.strokeStyle = cssVar('--axis'); ctx.lineWidth = 1.4;
-    ctx.strokeRect(p.hx-hs/2, p.hy-hs/2, hs, hs*0.8);
-    ctx.beginPath();
-    ctx.moveTo(p.hx-hs*0.65, p.hy-hs*0.4);
-    ctx.lineTo(p.hx, p.hy-hs*0.9);
-    ctx.lineTo(p.hx+hs*0.65, p.hy-hs*0.4);
-    ctx.stroke();
-    // dot
-    const color = lonColor(a.loneliness||0);
-    const cssColor = getComputedStyle(document.documentElement).getPropertyValue(color.replace('var(','').replace(')','')) || color;
-    ctx.fillStyle = getComputedStyle(cv).getPropertyValue(color) || color;
-    ctx.fillStyle = colorOf(color);
-    ctx.beginPath();
-    if(a.focal){
-      ctx.fillRect(p.x-6, p.y-6, 12, 12);
-    } else {
-      ctx.arc(p.x, p.y, 6, 0, Math.PI*2);
-      ctx.fill();
-    }
-    p._r = a.focal ? 8 : 7;
-  });
-}
-function colorOf(varExpr){
-  const name = varExpr.replace('var(','').replace(')','');
-  return cssVar(name) || '#888';
-}
-$('villageCanvas').addEventListener('click', (ev)=>{
-  if(!state) return;
-  const cv = $('villageCanvas');
-  const rect = cv.getBoundingClientRect();
-  const scaleX = cv.width/rect.width, scaleY = cv.height/rect.height;
-  const mx = (ev.clientX-rect.left)*scaleX, my = (ev.clientY-rect.top)*scaleY;
-  let hit = null, best = 1e9;
-  for(const a of state.agents){
-    const p = villagePos[a.id]; if(!p) continue;
-    const d = Math.hypot(p.x-mx, p.y-my);
-    if(d < (p._r||8)+6 && d < best){ best = d; hit = a; }
-  }
-  if(hit) showDetail(hit);
-});
 function showDetail(a){
   const b = lonBand(a.loneliness||0);
   $('detailModal').hidden = false;
   $('detailModal').innerHTML = `<div class="modalbg"><div class="modal">
     <button class="close ghost" id="closeDetail">${t('detailClose')}</button>
-    <h3>${a.name||('#'+a.id)} <span class="note">${a.age}${t('detailAge')}·${a.gender||''}</span></h3>
+    <h3>${a.name||('#'+a.id)} <span class="note">${a.age}${t('detailAge')}·${genderLabel(a.gender)}</span></h3>
     ${a.focal?`<span class="tag">${t('detailFocal')}</span>`:''}
     <div class="chips" style="margin-top:8px">${persona(a).map(c=>`<span class="chip">${c}</span>`).join('')}
       <span class="chip">${t('detailTies')} ${a.active_ties??'–'}</span></div>
@@ -1174,10 +1419,13 @@ function showDetail(a){
 }
 
 // ---- 核心结论 ----
+// renderBatchTrajectory draws the intervention window and individual seed
+// observations with matching condition colors. The caller loads Chart.js
+// and reveals the plot elements before requesting a redraw.
 function renderBatchTrajectory(comp){
   if(!comp?.trajectories || !window.Chart) return;
   const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
-  const colors=dark?{none:'#3987E5',casework:'#D95926',timebank:'#199E70',platform:'#C98500'}:{none:'#2A78D6',casework:'#EB6834',timebank:'#1BAF7A',platform:'#EDA100'};
+  const colors=dark?{none:'#b9b8b1',casework:'#89b3d5',timebank:'#81b8a6',platform:'#e3ba7b'}:{none:'#77756d',casework:'#456985',timebank:'#387c6a',platform:'#a46b28'};
   const dashes={none:[],casework:[9,4],timebank:[3,3],platform:[11,3,2,3]};
   const conds=['none','casework','timebank','platform'];
   const datasets=conds.flatMap(c=>{
@@ -1185,34 +1433,106 @@ function renderBatchTrajectory(comp){
     if(!rows.length) return [];
     const seedLines=[];
     const seeds=[...new Set(rows.flatMap(r=>(r.seed_values||[]).map(v=>v.seed)))].sort();
-    for(const seed of seeds) seedLines.push({label:c+' seed '+seed,data:rows.map(r=>{const v=(r.seed_values||[]).find(x=>x.seed===seed);return {x:r.month,y:v?.value};}).filter(p=>p.y!=null),borderColor:colors[c]+'45',backgroundColor:colors[c],borderWidth:1,borderDash:dashes[c],pointRadius:0,tension:.2,showLine:true});
-    return [...seedLines,{label:c+' mean',data:rows.map(r=>({x:r.month,y:r.mean})),borderColor:colors[c],backgroundColor:colors[c],borderWidth:3,borderDash:dashes[c],pointRadius:3,pointStyle:['circle','rect','triangle','rectRot'][conds.indexOf(c)],pointHoverRadius:7,tension:.2,showLine:true}];
+    for(const seed of seeds) seedLines.push({label:tCond(c)+' · '+seed,data:rows.map(r=>{const v=(r.seed_values||[]).find(x=>x.seed===seed);return {x:r.month,y:v?.value};}).filter(p=>p.y!=null),borderColor:colors[c]+'45',backgroundColor:colors[c],borderWidth:1,borderDash:dashes[c],pointRadius:0,tension:.2,showLine:true});
+    return [...seedLines,{label:tCond(c),isMean:true,data:rows.map(r=>({x:r.month,y:r.mean})),borderColor:colors[c],backgroundColor:colors[c],borderWidth:2,borderDash:dashes[c],pointRadius:2,pointStyle:['circle','rect','triangle','rectRot'][conds.indexOf(c)],pointHoverRadius:7,tension:.2,showLine:true}];
   });
   const interventionPlugin={id:'interventionBand',beforeDraw(chart){const {ctx,chartArea,scales}=chart;if(!chartArea||!scales.x)return;const x1=scales.x.getPixelForValue(6.5),x2=scales.x.getPixelForValue(18.5);ctx.save();ctx.fillStyle='rgba(120,120,120,.12)';ctx.fillRect(x1,chartArea.top,x2-x1,chartArea.bottom-chartArea.top);ctx.restore();}};
   const trajectoryValues=datasets.flatMap(d=>d.data.map(p=>p.y)).filter(Number.isFinite);
   const trajectoryMax=Math.min(1,Math.max(.4,Math.ceil((Math.max(...trajectoryValues,0)+.05)*10)/10));
-  mkChart('batchTraj',{type:'line',data:{datasets},plugins:[interventionPlugin],options:{...baseOpts(),plugins:{...baseOpts().plugins,legend:{labels:{filter:item=>item.text.endsWith('mean')}}},scales:{x:{type:'linear',min:0,max:24,title:{display:true,text:t('axMonth')},grid:{display:false}},y:{min:0,max:trajectoryMax,title:{display:true,text:t('axIso')},ticks:{callback:v=>(v*100).toFixed(0)+'%'}}}}});
+  const trajectory = baseOpts();
+  trajectory.plugins.legend.labels.filter = (item,data)=>data.datasets[item.datasetIndex].isMean;
+  Object.assign(trajectory.scales.x,{type:'linear',min:0,max:24});
+  trajectory.scales.x.ticks.stepSize = 3;
+  trajectory.scales.x.title = {display:true,text:t('axMonth'),color:trajectory.color,padding:0};
+  trajectory.scales.y.max = trajectoryMax;
+  trajectory.plugins.tooltip.callbacks = {
+    label:ctx=>ctx.dataset.label+' · '+(100*ctx.parsed.y).toFixed(1)+'%'
+  };
+  mkChart('batchTraj',{type:'line',data:{datasets},plugins:[interventionPlugin],options:trajectory});
+
+  // Offset groups around the integer seed tick so coincident points remain
+  // selectable. Retain the actual seed on each point for the tooltip.
   const offsets={none:-.18,casework:-.06,timebank:.06,platform:.18};
-  const scatter=conds.flatMap(c=>{const rows=comp.conditions?.[c]?.seeds||[];return rows.length?[{label:c,data:rows.map(r=>({x:r.seed+offsets[c],y:r.iso_iv,seed:r.seed})),borderColor:colors[c],backgroundColor:colors[c],pointStyle:['circle','rect','triangle','rectRot'][conds.indexOf(c)],pointRadius:6,pointHoverRadius:9}]:[];});
-  mkChart('batchScatter',{type:'scatter',data:{datasets:scatter},options:{...baseOpts(),plugins:{...baseOpts().plugins,tooltip:{callbacks:{title:items=>'seed '+items[0].raw.seed}}},scales:{x:{min:.5,max:3.5,ticks:{stepSize:1,callback:v=>Number.isInteger(v)?v:''},title:{display:true,text:t('axSeed')}},y:{min:0,max:.5,title:{display:true,text:t('axIvIso')},ticks:{callback:v=>(v*100).toFixed(0)+'%'}}}}});
+  const scatter=conds.flatMap(c=>{
+    const rows=comp.conditions?.[c]?.seeds||[];
+    if(!rows.length) return [];
+    return [{
+      label:tCond(c),data:rows.map(r=>({x:r.seed+offsets[c],y:r.iso_iv,seed:r.seed})),
+      borderColor:colors[c],backgroundColor:colors[c],
+      pointStyle:['circle','rect','triangle','rectRot'][conds.indexOf(c)],pointRadius:5,pointHoverRadius:7
+    }];
+  });
+  const points = baseOpts();
+  Object.assign(points.scales.x,{min:.5,max:3.5});
+  // The three seeds occupy integer ticks between half-step axis margins.
+  points.scales.x.ticks.stepSize = .5;
+  points.scales.x.ticks.callback = v=>Number.isInteger(v)?v:'';
+  points.scales.x.title = {display:true,text:t('axSeed'),color:points.color,padding:0};
+  points.scales.y.suggestedMax = .4;
+  points.plugins.tooltip.callbacks = {
+    title:items=>t('axSeed')+' '+items[0].raw.seed,
+    label:ctx=>ctx.dataset.label+' · '+(100*ctx.parsed.y).toFixed(1)+'%'
+  };
+  mkChart('batchScatter',{type:'scatter',data:{datasets:scatter},options:points});
 }
 
+const REPORT_EN = {
+  "干预期内孤立率几乎不随启动时机变化：本模型中干预即时起效，延迟的代价全部来自未被保护的等待月份": "Intervention-period isolation barely changes with the start month: interventions act immediately in this model, so delay costs come from unprotected waiting months.",
+  "casework/timebank 延迟成本约每月 +0.15/+0.18pp（全时程孤立率）；platform 总效应弱故时机不敏感": "Casework/timebank delay costs are about +0.15/+0.18 percentage points per month in overall isolation; platform timing matters less because its overall effect is weak.",
+  "casework 撤出反弹 (+0.08~0.09) 不随时长 6→12 缓解，为依赖型支持；timebank 反弹 +0.02，为存量型": "Casework rebound (+0.08–0.09) does not ease when duration rises from 6 to 12 months, suggesting support dependence; timebank rebound is about +0.02, suggesting retained ties.",
+  "关系衰减证据表明尽早启动个案工作并保持较长干预期可降低整体孤立率，而相较12个月方案略缩短可在维持持续支持的同时控制反弹风险。": "Tie-decay evidence favors early casework and longer intervention to reduce overall isolation. Slightly shortening the 12-month plan aims to retain support while limiting rebound risk.",
+  "casework在各起始时间下整体最低，且较早介入能减缓关系衰减；选择较长但受约束的12个月持续期以扩大支持覆盖，尽量降低其较高反弹带来的长期影响。": "Casework has the lowest overall isolation across start times. Early starts slow tie decay; the allowed 12 months expand coverage and aim to limit the long-term impact of rebound.",
+  "casework 的总体孤立率最低且越早介入越有利，duration 11 可在维持较长干预覆盖的同时控制关系衰减后的反弹风险。": "Casework yields the lowest overall isolation and benefits from earlier starts. Eleven months retain broad coverage while aiming to limit rebound after tie decay.",
+  "casework在较早启动时整体孤立率更低，延长干预可抵消关系衰减，但应通过较晚于已测最优窗口的启动检验反弹风险与覆盖收益的平衡。": "Earlier casework starts lower overall isolation; longer intervention can offset tie decay. A later start than the best tested window explores the balance between rebound risk and coverage.",
+  "关系衰减证据表明应在第4月左右尽早介入，casework的降孤立效果最强；将持续期设为10个月可在接近最佳时序覆盖的同时缩短暴露，降低其较明显的反弹风险。": "Tie-decay evidence favors starting around month 4, with the strongest isolation reduction from casework. Ten months retain near-optimal coverage while shortening exposure to limit rebound risk.",
+  "duration ≤ 12（资源帽）": "duration ≤ 12 (resource cap)",
+  "闭环 5 轮复现网格平台区（最优 0.0770 与网格 0.0774 差异在种子 SD 内），流程闭环成立且无夸大发现": "Five loop iterations reproduce the grid plateau: best 0.0770 versus grid 0.0774 differs within seed-level SD. This validates the workflow without claiming a new discovery.",
+  "重跑 pass 将 AGENTSOCIETY_LLM_MAX_RETRIES 6→10（仅基础设施参数，非协议变更，写入台账）": "The rerun raises AGENTSOCIETY_LLM_MAX_RETRIES from 6 to 10 (infrastructure only, not a protocol change; recorded in the ledger).",
+  "无基础设施可修；按预注册门槛重跑。若 casework_s2 复跑仍因干预窗内行为性静默超标，按预注册规则排除并在限制节报告该张力（门槛可能混同『故障静默』与『依赖性合法不行动』），另做包含该 run 的敏感性分析，不改门槛": "No infrastructure fix applies. Rerun under preregistered thresholds. If casework_s2 still exceeds the intervention-period behavioral-silence threshold, exclude it and report that the threshold may conflate failure silence with legitimate dependency-related inaction. Also run a sensitivity analysis including it; do not change the threshold."
+};
+// These labels clarify the study's withdrawal assumptions without changing
+// the saved experiment outputs or the underlying numerical observations.
+const REPORT_ZH = {
+  "干预期内孤立率几乎不随启动时机变化：本模型中干预即时起效，延迟的代价全部来自未被保护的等待月份": "在本次规则模拟中，服务期间的孤立率随启动月份变化较小。推迟服务主要延长了等待时间。",
+  "casework/timebank 延迟成本约每月 +0.15/+0.18pp（全时程孤立率）；platform 总效应弱故时机不敏感": "社工探访与互助结对对启动月份较敏感，志愿匹配组变化较小。",
+  "casework 撤出反弹 (+0.08~0.09) 不随时长 6→12 缓解，为依赖型支持；timebank 反弹 +0.02，为存量型": "服务期从 6 个月延至 12 个月，社工组反弹仍约为 8–9 个百分点。互助组反弹约 2 个百分点，受延续规则影响。",
+  "duration ≤ 12（资源帽）": "服务不超过 12 个月",
+  "闭环 5 轮复现网格平台区（最优 0.0770 与网格 0.0774 差异在种子 SD 内），流程闭环成立且无夸大发现": "五轮最低值为 7.70%，与网格参照值 7.74% 的差异小于种子间标准差。"
+};
+// reportText translates archived comments while retaining unrecognized text.
+// The Chinese column keeps original proposal rationales, substituting the
+// treatment names used in the paper for internal condition identifiers.
+function reportText(v){
+  if(LANG==='en') return REPORT_EN[v]||v;
+  return (REPORT_ZH[v]||v||'').replaceAll('casework','社工探访')
+    .replaceAll('个案工作','社工探访').replace('duration 11','服务 11 个月');
+}
+// renderMechanism fills the timing and design-loop sections independently.
+// A completed report can lack either experiment. Clear the missing section
+// so a previous run cannot supply its results by accident.
 function renderMechanism(m){
-  if(!m){ $('mechTiming').innerHTML='<p class="note">'+t('noMech')+'</p>'; $('mechLoop').innerHTML='<p class="note">'+t('noLoop')+'</p>'; const e=$('mechCost'); if(e)e.innerHTML='<p class="note">'+t('noCost')+'</p>'; return; }
+  if(!m?.timing) $('mechTiming').textContent = t('noMech');
+  if(!m?.harness_loop) $('mechLoop').textContent = t('noLoop');
+  if(!m) return;
   const tm=m.timing;
   if(tm){
+    // Display rule-layer proportions as percentages, matching the main table.
     const pc=v=>(v*100).toFixed(1)+'%';
-    const rows=tm.rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.window[0]+'–'+r.window[1]+'</td><td>'+pc(r.overall)+' ±'+(r.sd*100).toFixed(1)+'</td><td>'+pc(r.iv)+'</td><td>'+(r.rebound>=0?'+':'')+(r.rebound*100).toFixed(1)+'pp</td><td>'+r.post_window+'</td></tr>').join('');
-    const dc=Object.entries(tm.delay_cost).map(([k,v])=>'<tr><td>'+k+'</td><td>'+(v.slope_per_month>=0?'+':'')+(v.slope_per_month*100).toFixed(2)+t('ppPerMonth')+'</td></tr>').join('');
+    // A missing follow-up window has no rebound estimate. Multiplying null
+    // by one hundred would incorrectly report that estimate as zero.
+    const rows=tm.rows.map(r=>'<tr><td>'+escapeHtml(tCond(r.name.replace(/^start\d+_/,'')))+'</td><td>'+r.window[0]+'–'+r.window[1]+'</td><td>'+pc(r.overall)+' ±'+(r.sd*100).toFixed(1)+'</td><td>'+pc(r.iv)+'</td><td>'+(r.rebound==null?'—':(r.rebound>=0?'+':'')+(r.rebound*100).toFixed(1)+'pp')+'</td><td>'+(r.post_window??'—')+'</td></tr>').join('');
+    // Keep a third decimal for magnitudes below 0.005 percentage points
+    // so a very small negative change does not appear as minus zero.
+    const dc=Object.entries(tm.delay_cost).map(([k,v])=>'<tr><td>'+escapeHtml(tCond(k))+'</td><td>'+(v.slope_per_month>=0?'+':'')+(v.slope_per_month*100).toFixed(Math.abs(v.slope_per_month)<.00005?3:2)+t('ppPerMonth')+'</td></tr>').join('');
     $('mechTiming').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thCfg')+'</th><th>'+t('thWindow')+'</th><th>'+t('thIsoAll')+'</th><th>'+t('thIv')+'</th><th>'+t('thReb')+'</th><th>'+t('thPostM')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
       +'<p class="note">'+t('delayNote',{v:pc(tm.baseline_overall)})+'</p><table><tbody>'+dc+'</tbody></table>'
-      +'<ul class="note" style="padding-left:18px">'+tm.findings.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+      +'<ul class="note" style="padding-left:18px">'+tm.findings.map(f=>'<li>'+reportText(f)+'</li>').join('')+'</ul>';
   }
   const h=m.harness_loop;
   if(h){
-    const its=h.iterations.map(r=>'<tr><td>'+r.iter+'</td><td>'+r.condition+' start='+r.iv_start+' dur='+r.duration+'</td><td>'+(r.overall*100).toFixed(2)+'%</td><td class="note">'+(r.rationale||'')+'</td></tr>').join('');
+    const its=h.iterations.map(r=>'<tr><td>'+r.iter+'</td><td>'+escapeHtml(tCond(r.condition))+'<br>'+r.iv_start+'–'+(r.iv_start+r.duration-1)+t('windowUnit')+'</td><td>'+(r.overall*100).toFixed(2)+'%</td><td class="note">'+escapeHtml(reportText(r.rationale||''))+'</td></tr>').join('');
     $('mechLoop').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thRound')+'</th><th>'+t('thCand')+'</th><th>'+t('thIsoAll')+'</th><th>'+t('thWhy')+'</th></tr></thead><tbody>'+its+'</tbody></table></div>'
-      +'<p class="note">'+t('loopFoot',{m:h.designer_model,c:h.constraint})+h.finding+'</p>';
+      +'<p class="note">'+t('loopFoot',{m:h.designer_model,c:reportText(h.constraint)})+reportText(h.finding)+'</p>';
   }
   const co=m.cost, si=m.silence_diagnosis;
   const el=$('mechCost');
@@ -1226,23 +1546,184 @@ function renderMechanism(m){
     }
     if(si){
       html+='<p class="note"><b>'+t('rootCause')+'</b></p><ul class="note" style="padding-left:18px">'
-        +Object.entries(si.modes).map(([k,v])=>'<li><b>'+(k==='infra_gateway'?t('modeGateway'):t('modeSilence'))+'</b>（'+v.runs.join('、')+'）：'+v.mitigation+'</li>').join('')+'</ul>';
+        +Object.entries(si.modes).map(([k,v])=>'<li><b>'+(k==='infra_gateway'?t('modeGateway'):t('modeSilence'))+'</b>（'+v.runs.join('、')+'）：'+reportText(v.mitigation)+'</li>').join('')+'</ul>';
     }
     el.innerHTML=html||'<p class="note">'+t('noCost')+'</p>';
   }
 }
 
+// The report and plots have separate readiness states because text needs
+// only the API response, whereas canvases also need the plotting library.
+const reportSections = document.querySelectorAll('#tab-conclusions .conclusion-card');
+const plotSections = document.querySelectorAll('#tab-conclusions .chartbox');
+const reportTimeoutMs = 20000;
+// Keep at most one active request and the last successfully displayed report.
+// The display key includes the locale so translated tables redraw on demand.
+let reportBusy = false;
+let reportKey = '';
+let displayedRun = null;
+let chartDownload = null;
+
+// setReportState gives each section its own localized status under its title.
+// Omitting the message reveals the existing body. A retry action is offered
+// only for recoverable failures, never when the study has no data.
+function setReportState(sections, message, retry){
+  for(const section of sections){
+    section.querySelector('.report-state')?.remove();
+    section.setAttribute('aria-busy', String(message === 'loading'));
+    if(!message){
+      delete section.dataset.status;
+      continue;
+    }
+    section.dataset.status = message;
+    const status = document.createElement('div');
+    status.className = 'report-state';
+    if(section.classList.contains('intro')) status.setAttribute('role','status');
+    const label = document.createElement('span');
+    label.dataset.i18n = message;
+    label.textContent = t(message);
+    status.append(label);
+    if(retry){
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.i18n = 'retry';
+      button.textContent = t('retry');
+      button.onclick = retry;
+      status.append(button);
+    }
+    section.append(status);
+  }
+}
+
+// loadChartLibrary requests the renderer only when the report has plot data.
+// A failed download releases its script element and cached promise, allowing
+// a manual retry without reloading the rest of the study.
+function loadChartLibrary(){
+  if(window.Chart) return Promise.resolve();
+  if(chartDownload) return chartDownload;
+  chartDownload = new Promise((resolve, reject)=>{
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    // Limit the wait even if the CDN never sends a response. A later retry
+    // may find the library already available if that response eventually ran.
+    const timer = setTimeout(()=>{
+      script.remove();
+      reject(new Error('Chart download timed out'));
+    }, reportTimeoutMs);
+    script.onload = ()=>{
+      clearTimeout(timer);
+      if(window.Chart) resolve();
+      else reject(new Error('Chart renderer unavailable'));
+    };
+    script.onerror = ()=>{
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error('Chart download failed'));
+    };
+    document.head.append(script);
+  }).catch(error=>{
+    // Forget only failed downloads; a loaded renderer serves both plots and
+    // subsequent language changes without inserting another script element.
+    chartDownload = null;
+    throw error;
+  });
+  return chartDownload;
+}
+
+// loadConclusions coordinates tab entry, translation changes and periodic
+// refreshes. One request owns the report at a time. Polling keeps existing
+// content visible; the first request for a run shows progress in every section.
+// Tables render before chart loading so a slow CDN cannot hold them back.
+//
+// A run or locale change during a request triggers a fresh render after the
+// current request releases its slot. Hidden tabs defer plotting until the
+// next visit so responsive canvases can measure their parents.
 async function loadConclusions(){
-  const q = selectedRun ? ('?run='+encodeURIComponent(selectedRun)) : '';
-  const r = await fetch('/api/conclusions'+q);
-  if(!r.ok) return;
-  const raw = await r.text();
-  const fp = LANG + '|' + q + '|' + raw;
-  if(loadConclusions._fp === fp) return;
-  loadConclusions._fp = fp;
-  const c = JSON.parse(raw);
+  if(reportBusy || $('tab-conclusions').hidden) return;
+  const run = selectedRun;
+  const language = LANG;
+  const firstView = displayedRun !== run || !reportKey;
+  reportBusy = true;
+  if(firstView){
+    setReportState(reportSections, 'loading');
+    setReportState(plotSections, 'loading');
+  }
+  const controller = new AbortController();
+  // Abort a stalled report transfer so a manual retry can acquire the
+  // request slot even when the server never finishes sending the body.
+  const timer = setTimeout(()=>controller.abort(), reportTimeoutMs);
+  try{
+    const q = run ? '?run='+encodeURIComponent(run) : '';
+    const response = await fetch('/api/conclusions'+q, {signal:controller.signal});
+    if(!response.ok) throw new Error('Report HTTP '+response.status);
+    const raw = await response.text();
+    clearTimeout(timer);
+    if(run !== selectedRun || language !== LANG || $('tab-conclusions').hidden) return;
+    const key = language+'|'+q+'|'+raw;
+    if(reportKey === key) return;
+    const report = JSON.parse(raw);
+    renderConclusionData(report);
+    setReportState(reportSections);
+    const comparison = report.batch_comparison;
+    if(!comparison?.conditions || !comparison.trajectories?.isolation_rate){
+      setReportState(plotSections, 'noBatch');
+    }else{
+      try{
+        await loadChartLibrary();
+        if(run !== selectedRun || language !== LANG || $('tab-conclusions').hidden) return;
+        renderBatchTrajectory(comparison);
+        setReportState(plotSections);
+      }catch(error){
+        // The data are still readable. Cache this response to prevent every
+        // poll from retrying a failed script download or replacing the error.
+        console.warn('Unable to draw comparison plots', error);
+        setReportState(plotSections, 'loadError', retryReport);
+      }
+    }
+    displayedRun = run;
+    reportKey = key;
+  }catch(error){
+    // Retain an already rendered report on a transient background failure.
+    // With no report to retain, show a retry instead of an indefinite spinner.
+    console.warn('Unable to load study results', error);
+    if(firstView){
+      setReportState(reportSections, 'loadError', retryReport);
+      setReportState(plotSections, 'loadError', retryReport);
+    }
+  }finally{
+    clearTimeout(timer);
+    reportBusy = false;
+    if(run !== selectedRun || language !== LANG) loadConclusions();
+  }
+}
+
+// retryReport invalidates the rendered fingerprint on explicit retry.
+// The server may return identical JSON even after a previously unavailable
+// chart renderer has recovered, so the next request must redraw it.
+function retryReport(){
+  if(reportBusy) return;
+  reportKey = '';
+  loadConclusions();
+}
+
+// renderConclusionData populates the summary and statistical tables from one
+// response. Partial reports retain their mechanism and calibration sections
+// even when no formal batch has finished.
+function renderConclusionData(c){
   const comp = c.batch_comparison;
   const cal = c.calibration||{};
+  // Derive the summary from the same four means as the table. Incomplete
+  // snapshots must not carry a comparison from an earlier selection.
+  const {casework, none} = comp?.conditions || {};
+  const means = [casework?.iso_iv?.mean, none?.iso_iv?.mean,
+                 casework?.iso_post?.mean, none?.iso_post?.mean];
+  const finding = $('batchFinding');
+  finding.textContent = '';
+  if(means.every(Number.isFinite)){
+    // Proportions become percentages for the narrative and isolation columns.
+    const [during,base,after,reference] = means.map(value=>(100*value).toFixed(1)+'%');
+    finding.textContent = t('headlineResult', {during, base, after, reference});
+  }
   $('calib').innerHTML = Object.values(cal).length ? '<table><thead><tr><th>'+t('thMetric')+'</th><th>'+t('thSim')+'</th><th>'+t('thTarget')+'</th><th>'+t('thDiff')+'</th><th>'+t('thCheck')+'</th></tr></thead><tbody>'+Object.values(cal).map(v=>{
     const d=v.sim-v.target, ok=Math.abs(d)<=.10;
     return '<tr><td>'+v.label+'<div class="note">'+v.source+'</div></td><td>'+((v.sim||0)*100).toFixed(1)+'%</td><td>'+((v.target||0)*100).toFixed(0)+'%</td><td>'+(d>=0?'+':'')+(d*100).toFixed(1)+'pp</td><td class="'+(ok?'hit':'miss')+'">'+(ok?t('calibPass'):t('calibMiss'))+'</td></tr>';
@@ -1255,23 +1736,44 @@ async function loadConclusions(){
     $('qualityTable').innerHTML='<p class="note">'+t('noQuality')+'</p>';
     return;
   }
-  renderBatchTrajectory(comp);
   const conds=['none','casework','timebank','platform'];
-  const fmt=(v)=>v&&v.mean!=null?v.mean.toFixed(3)+' ± '+(v.sd==null?'—':v.sd.toFixed(3)):'—';
+  // Only isolation is a proportion. Keep loneliness on its original 0–1
+  // scale and apply each unit transformation to the SD as well as the mean.
+  const fmt = (v, scale, digits)=>{
+    if(!Number.isFinite(v?.mean)) return '—';
+    const sd = Number.isFinite(v.sd) ? (scale*v.sd).toFixed(digits) : '—';
+    return (scale*v.mean).toFixed(digits)+' ± '+sd;
+  };
   const seeds=(v)=>(v.seeds||[]).map(x=>x.seed).join(', ')||'—';
   const n=(v)=>v&&v.n!=null?v.n:0;
   const labels={none:tCond('none'),casework:tCond('casework'),timebank:tCond('timebank'),platform:tCond('platform')};
   const invalidCount=(comp.invalid_runs||[]).length, pendingCount=(comp.pending_runs||[]).length;
   $('batchEvidence').textContent=t('evidenceLine',{v:comp.valid_runs,i:invalidCount,p:pendingCount});
-  $('ivTable').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thCond')+'</th><th>'+t('thValidN')+'</th><th>'+t('thIsoIv')+'</th><th>'+t('thIsoPost')+'</th><th>'+t('thLonIv')+'</th><th>'+t('thLonPost')+'</th><th>'+t('thValidSeeds')+'</th></tr></thead><tbody>'+conds.map(k=>{const v=comp.conditions[k]||{};return '<tr><td>'+labels[k]+'</td><td>'+n(v.iso_iv)+'</td><td>'+fmt(v.iso_iv)+'</td><td>'+fmt(v.iso_post)+'</td><td>'+fmt(v.lon_iv)+'</td><td>'+fmt(v.lon_post)+'</td><td>'+seeds(v)+'</td></tr>';}).join('')+'</tbody></table></div><p class="note">'+t('ivFoot')+'</p>';
+  $('ivTable').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thCond')+'</th><th>'+t('thValidN')+'</th><th>'+t('thIsoIv')+'</th><th>'+t('thIsoPost')+'</th><th>'+t('thLonIv')+'</th><th>'+t('thLonPost')+'</th><th>'+t('thValidSeeds')+'</th></tr></thead><tbody>'+conds.map(k=>{const v=comp.conditions[k]||{};return '<tr><td>'+labels[k]+'</td><td>'+n(v.iso_iv)+'</td><td>'+fmt(v.iso_iv,100,1)+'</td><td>'+fmt(v.iso_post,100,1)+'</td><td>'+fmt(v.lon_iv,1,3)+'</td><td>'+fmt(v.lon_post,1,3)+'</td><td>'+seeds(v)+'</td></tr>';}).join('')+'</tbody></table></div><p class="note">'+t('ivFoot')+'</p>';
   const paired=comp.paired_contrasts_vs_none||{};
-  $('effectTable').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thCond')+'</th><th>'+t('thPairedN')+'</th><th>'+t('thRebound')+'</th><th>'+t('thRebVsNone')+'</th><th>'+t('thIvVsNone')+'</th><th>'+t('thPostVsNone')+'</th></tr></thead><tbody>'+conds.filter(k=>k!=='none').map(k=>{const v=comp.conditions[k]||{}, p=paired[k]||{};const rebound=v.iso_rebound?.mean;const fs=x=>x&&x.mean_difference!=null?(x.mean_difference>=0?'+':'')+x.mean_difference.toFixed(3):'—';const pn=p.iso_rebound?.n||0;return '<tr><td>'+labels[k]+'</td><td>'+pn+'</td><td>'+(rebound==null?'—':(rebound>=0?'+':'')+rebound.toFixed(3))+'</td><td>'+fs(p.iso_rebound)+'</td><td>'+fs(p.iso_iv)+'</td><td>'+fs(p.iso_post)+'</td></tr>';}).join('')+'</tbody></table></div><p class="note">'+t('effectFoot')+'</p>';
+  // Rebound and paired contrasts use percentage points, not relative
+  // percent changes. Preserve missing observations rather than reporting zero.
+  const points = value=>Number.isFinite(value)
+    ? (value>0?'+':'')+(100*value).toFixed(1) : '—';
+  const contrasts = conds.filter(k=>k!=='none').map(k=>{
+    const p = paired[k] || {};
+    const cells = [labels[k],p.iso_rebound?.n||0,points(comp.conditions[k]?.iso_rebound?.mean),
+      points(p.iso_rebound?.mean_difference),points(p.iso_iv?.mean_difference),points(p.iso_post?.mean_difference)];
+    return '<tr><td>'+cells.join('</td><td>')+'</td></tr>';
+  });
+  const headers = ['thCond','thPairedN','thRebound','thRebVsNone','thIvVsNone','thPostVsNone'];
+  $('effectTable').innerHTML = '<div class="table-scroll"><table><thead><tr><th>'+
+    headers.map(key=>t(key)).join('</th><th>')+'</th></tr></thead><tbody>'+
+    contrasts.join('')+'</tbody></table></div><p class="note">'+t('effectFoot')+'</p>';
   const byCond=conds.map(k=>{const v=comp.conditions[k]||{};return '<tr><td>'+labels[k]+'</td><td>'+(v.seeds||[]).length+'</td><td>'+((v.seeds||[]).map(x=>x.seed).join(', ')||'—')+'</td></tr>';}).join('');
   $('qualityTable').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thQItem')+'</th><th>'+t('thQVal')+'</th><th>'+t('thQExpl')+'</th></tr></thead><tbody><tr><td>'+t('qValid')+'</td><td>'+comp.valid_runs+'</td><td>'+t('qValidExpl')+'</td></tr><tr><td>'+t('qInvalid')+'</td><td>'+invalidCount+'</td><td>'+t('qInvalidExpl')+'</td></tr><tr><td>'+t('qPending')+'</td><td>'+pendingCount+'</td><td>'+t('qPendingExpl')+'</td></tr>'+byCond+'</tbody></table></div><p class="note">'+t('qFoot')+'</p>';
 }
 
 // ---- Q&A ----
 let qaCache = null;
+// loadQa lays out the bilingual project notes and paper links.
+// The cached response contains both languages, so locale changes can reuse
+// the answer text and rebuild only the displayed markup.
 async function loadQa(){
   try{
     if(!qaCache){
@@ -1280,12 +1782,20 @@ async function loadQa(){
       qaCache = await r.json();
     }
     const en = LANG === 'en';
-    $('qaPrinciple').textContent = qaCache.principle || t('qaPrinciple');
     $('qaList').innerHTML = (qaCache.items || []).map((item, i)=>`
       <article class="qa-item">
-        <p class="qa-q">${en && item.question_en ? item.question_en : item.question}</p>
-        <p class="qa-a">${en && item.answer_en ? item.answer_en : item.answer}</p>
-      </article>`).join('') || '<p class="note">–</p>';
+        <p class="qa-q">${escapeHtml(en && item.question_en ? item.question_en : item.question)}</p>
+        <p class="qa-a">${escapeHtml(en && item.answer_en ? item.answer_en : item.answer)}</p>
+      </article>`).join('') + `
+      <article class="qa-item">
+        <p class="qa-q">${t('resourcesTitle')}</p>
+        <div class="qa-a qa-resources">
+          <div><a href="https://github.com/tsinghua-fib-lab/AgentSociety" target="_blank" rel="noopener noreferrer">${t('originalRepoLink')}</a>
+          <a href="https://github.com/silasxbt/agentsociety" target="_blank" rel="noopener noreferrer">${t('repoLink')}</a></div>
+          <div><a href="/downloads/main_zh.pdf?v=20261215" download="main_zh.pdf">${t('paperZhLink')}</a>
+          <a href="/downloads/main_en.pdf" download="main_en.pdf">${t('paperEnLink')}</a></div>
+        </div>
+      </article>`;
   }catch(e){}
 }
 
@@ -1325,6 +1835,9 @@ async function loadPanelConfig(){
     renderCodexInfo(panelCfg.codex);
     if(!panelCfg.readonly) await refreshModels();
     if(panelCfg.readonly){
+      // The public dashboard describes the paper cohort in the diagram.
+      // Keep unrelated preset values available on request, outside that view.
+      document.querySelector('.preset-block').open = false;
       $('btnStart').hidden = true; $('btnStop').hidden = true;
       const banner = document.createElement('p');
       banner.className = 'note';
@@ -1335,11 +1848,18 @@ async function loadPanelConfig(){
   }catch(e){}
 }
 
+// initializePanel restores the requested section before configuration arrives.
+// The first live poll needs the server's read-only flag, but the paper and
+// questions can load immediately. The refresh interval lasts for this page.
 async function initializePanel(){
   applyLang();
+  window.addEventListener('hashchange', showStudySection);
+  showStudySection();
   await loadPanelConfig();
-  await poll();
-  setInterval(poll, 5000);
+  if(!$('tab-live').hidden) await poll();
+  setInterval(()=>{
+    if(!$('tab-live').hidden || !$('tab-conclusions').hidden) poll();
+  }, 5000);
 }
 initializePanel();
 </script>
