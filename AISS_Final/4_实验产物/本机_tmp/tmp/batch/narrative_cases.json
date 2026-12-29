@@ -1,0 +1,100 @@
+{
+  "selection_rules_version": "2026-09-04",
+  "cases": [
+    {
+      "type": "casework_withdrawal_rebound",
+      "evidence_level": "exploratory",
+      "selection_rule": "eligible casework run, intervention visit, replay at months 18/19/24, largest m18-to-m24 loneliness rebound >= .05",
+      "run": "casework_s1",
+      "agent_id": 18,
+      "months": {
+        "18": {
+          "step": 2592000,
+          "t": "2027-06-25T08:00:00",
+          "agent_id": 18,
+          "loneliness": 0.1938,
+          "active_ties": 7,
+          "months_no_emotional": 0,
+          "deep_isolation": 0,
+          "health": 0.187,
+          "events": "社工小王本月上门探访了一次"
+        },
+        "19": {
+          "step": 2592000,
+          "t": "2027-07-25T08:00:00",
+          "agent_id": 18,
+          "loneliness": 0.2294,
+          "active_ties": 7,
+          "months_no_emotional": 0,
+          "deep_isolation": 0,
+          "health": 0.187,
+          "events": ""
+        },
+        "24": {
+          "step": 2592000,
+          "t": "2027-12-22T08:00:00",
+          "agent_id": 18,
+          "loneliness": 0.5002,
+          "active_ties": 6,
+          "months_no_emotional": 1,
+          "deep_isolation": 0,
+          "health": 0.187,
+          "events": ""
+        }
+      },
+      "decision_quote": null,
+      "rebound": 0.3064
+    },
+    {
+      "type": "timebank_persistence",
+      "evidence_level": "exploratory_only_invalid_run",
+      "selection_rule": "first explicit timebank match in the only match-bearing run; report replay persistence, not causal proof",
+      "run": "timebank_s3",
+      "helper_id": 17,
+      "elder_id": 5,
+      "match": {
+        "month": 7,
+        "agent_id": -1,
+        "action": "timebank_match",
+        "helper": 17,
+        "elder": 5
+      },
+      "months": {
+        "18": {
+          "step": 2592000,
+          "t": "2027-06-25T08:00:00",
+          "agent_id": 5,
+          "loneliness": 0.5374,
+          "active_ties": 6,
+          "months_no_emotional": 1,
+          "deep_isolation": 0,
+          "health": 0.427,
+          "events": "患病（本月身体不适，需要买药或就医）；跌倒（行动不便，日常起居需要人搭把手）；互助伙伴冯奶奶（17号）本月来陪伴帮忙"
+        },
+        "19": {
+          "step": 2592000,
+          "t": "2027-07-25T08:00:00",
+          "agent_id": 5,
+          "loneliness": 0.474,
+          "active_ties": 6,
+          "months_no_emotional": 0,
+          "deep_isolation": 0,
+          "health": 0.427,
+          "events": ""
+        },
+        "24": {
+          "step": 2592000,
+          "t": "2027-12-22T08:00:00",
+          "agent_id": 5,
+          "loneliness": 0.5293,
+          "active_ties": 6,
+          "months_no_emotional": 3,
+          "deep_isolation": 0,
+          "health": 0.327,
+          "events": ""
+        }
+      },
+      "note": "Run exceeds the 10% decision-silence gate; no clean confirmatory timebank case is available."
+    }
+  ]
+}

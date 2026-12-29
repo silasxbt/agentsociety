@@ -1,0 +1,328 @@
+{"month": 0, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "今儿元旦，想去给朱婶拜个年，坐着说说家常。我一个人待着也闷，跟老邻居聊几句心里舒坦些。就是怕她家里有客人，耽误她忙活，我就坐一小会儿，身子也得悠着点。", "deep_talk": true}
+{"month": 0, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "新年了，我身子还行，想去看看刘叔，问问他最近吃得好睡得好不好。平常一个人惯了，也不好老打扰人家，怕赶上他有事，就坐一小会儿，说说家常，心里也热乎些。", "deep_talk": false}
+{"month": 0, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "新年了，我身子还算硬朗，想过去给谢老师拜个年，聊聊这阵子的家常，也问问她身体怎么样。就是怕一早过去打扰她，要是她忙，我坐一小会儿就回来，老朋友见见面心里也暖和。", "deep_talk": false}
+{"month": 0, "agent_id": 5, "action": "call_family", "target": "女儿韩3", "reason": "新年到了，想听听你的声音，问问你在外头吃住好不好。我怕一大早打扰你休息，就简单聊几句，你忙的话咱们回头再说。", "deep_talk": true}
+{"month": 0, "agent_id": 5, "action": "visit_neighbor", "target": "刘叔", "reason": "新年了，想去看看你，互相问个好。我一个人在家，有时候也觉得冷清，跟你说说家常心里松快些。就是怕赶上你家里有事，打扰你，你要忙我就不多坐。", "deep_talk": false}
+{"month": 0, "agent_id": 1, "action": "visit_neighbor", "target": "朱大爷", "reason": "新年了，想去跟老朱坐一会儿，说说家常。我一个人在家待久了也觉得冷清，可又怕打搅人家，咱就坐一小会儿，他要忙我就回来。身子也不算硬朗，不往远处跑了，见见熟人心里能舒坦些。", "deep_talk": false}
+{"month": 0, "agent_id": 4, "action": "call_family", "target": "女儿马1", "reason": "大过节的，一个人在屋里实在冷清，想听听你的声音，问问你最近过得怎么样。我也怕你忙，你有空陪我聊一会儿就好，不用特意赶过来。我这心里有些空落落的，跟你说说话能舒坦点。", "deep_talk": false}
+{"month": 0, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "元旦一个人在家怪冷清的，刚给闺女打了电话，她忙，也没说上几句话。我想来给你拜个年，坐坐聊聊家常，心里能舒坦些。就是怕你家里有事，耽误你，你要忙我就早点回去。", "deep_talk": false}
+{"month": 1, "agent_id": 1, "action": "seek_help", "target": "郭3", "help_type": "instrumental", "reason": "求助内容：这个月摔倒后行动不便，日常起居需要帮忙，希望住在附近的儿子过来看看，帮着安排吃饭和生活照料。\n求助原因：我本来不想麻烦孩子，可这一跤摔下来，吃饭起身都不方便，硬撑着怕再出事。老三住得近，想让他过来搭把手，也看看往后这些日子怎么照应，别叫他天天两头跑得太累。", "outcome": "no_such_tie"}
+{"month": 1, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "吴伯搬走了，少了个熟人，心里怪舍不得的。我想去看看谢老师，问问她最近身体怎么样，也说说家里的事。就是怕去得不巧耽误人家，坐一会儿就好，彼此有个照应我也踏实。", "deep_talk": true}
+{"month": 1, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "一个月没跟宋大爷说话了，都是邻居，心里也惦记他过得怎么样。我身子还行，想过去坐一小会儿，说说家常。他要是忙我就回来，可别耽误人家的事。", "deep_talk": true}
+{"month": 1, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "一个人待着，屋里连个说话的人都没有，心里怪空的。二闺女在外地，一个月没联系了，我想听听她的声音，问问她吃得好不好、工作累不累。也怕她忙，能说几句我就挺高兴，不让她惦记着非得回来。", "deep_talk": false}
+{"month": 1, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "老四啊，我这个月摔了一跤，现在走动不方便，吃饭起居也有点顾不过来。本来怕耽误你忙自己的事，可我一个人在家，真怕再摔着。你住得近，能不能过来帮我看看，把这阵子的饭和照应商量好，也看看要不要陪我去医院复查一下？有你帮着拿拿主意，我心里能踏实些。 具体需要：这个月跌倒后行动不便，日常起居需要帮助，请来看看，帮忙安排吃饭和日常照应，并商量是否需要去医院复查", "outcome": "success"}
+{"month": 1, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "有一个月没跟何婶好好聊聊了，心里有点惦记。一个人在家也闷，我想去坐坐，说说这阵子的家常。就是怕她正忙，打扰人家，要是她有事我就早点回来，自己身子也得悠着点。", "deep_talk": true}
+{"month": 1, "agent_id": 1, "action": "seek_help", "target": "赵师傅", "help_type": "instrumental", "reason": "求助内容：我这个月摔了一跤，现在行动不便，想请你方便时过来看看，帮我安排一下吃饭，再帮忙联系家里孩子商量照料的事。\n求助原因：本来不想麻烦邻居，可摔过以后一个人起身、吃饭都费劲，再硬撑着我也怕出事。赵师傅是熟人，想请他搭把手，等孩子联系上了就让孩子来安排，别老耽误人家的事。", "outcome": "success"}
+{"month": 1, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "一个人在家有点冷清，好久没见彭大爷了，想去坐坐聊聊天，又怕人家有事，坐一会儿就回来。", "deep_talk": false}
+{"month": 2, "agent_id": 2, "action": "seek_help", "target": "谢老师", "help_type": "instrumental", "reason": "这阵子身上不舒服，年纪大了一个人去看病心里没底，虽说怕麻烦谢老师，还是想请她帮我看看怎么就医，也好有个照应。", "outcome": "declined"}
+{"month": 2, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "好些日子没见刘叔了，心里有点惦记。上门又怕打扰人家，就坐一小会儿，问问他近来怎么样，也说说自己的日子。", "deep_talk": true}
+{"month": 2, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "跟陈婶都两个月没走动了，我一个人在家也闷得慌，挺想跟她说说心里话。就是怕她家里忙，我去了添乱，先看看她方不方便，能坐下聊一会儿就好。", "deep_talk": true}
+{"month": 2, "agent_id": 5, "action": "call_family", "target": "女儿韩2", "reason": "闺女，挺久没听见你的声音了，妈有点想你。上回摔了以后在家养着，一个人待久了，心里也空落落的。知道你有自己的事情，怕一早打电话耽误你上班，你方便就陪妈说几句，不方便咱就另找空。也想听听你最近身体怎么样，日子过得累不累。", "deep_talk": false}
+{"month": 2, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "好些日子没见朱婶了，我一个人在家也觉得冷清，挺惦记她的。想去坐坐，问问她最近身子怎么样，也说说我的近况。就是怕她正忙着，打扰人家，她要是不方便，我就改天再去，不勉强。", "deep_talk": true}
+{"month": 2, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "上回摔倒多亏老赵帮我，这个人情我记着，总得当面说声谢谢。一个人闷着也怪没意思的，想跟他聊两句家常，又怕耽误他做事，就在近处坐一小会儿，身子不舒服我就回来。", "deep_talk": false}
+{"month": 2, "agent_id": 2, "action": "seek_help", "target": "邓师傅", "help_type": "instrumental", "reason": "这阵子身上不舒服，得买药或者去看看医生。谢老师眼下忙，我也不好再催她。邓师傅，咱们有些日子没见了，一开口就麻烦你，我心里也过意不去，可我一个八十八岁的老太太，自己去看病实在有点没底。你要是方便，能不能帮我张罗一下，陪我去看看？", "outcome": "success"}
+{"month": 2, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "有一两个月没跟老三说话了，我也惦记她。今天跟陈婶聊过，心里松快些，就想再听听闺女的声音，问问她吃饭睡觉好不好。她要是上班忙，我就少说几句，省得耽误她。", "deep_talk": false}
+{"month": 2, "agent_id": 5, "action": "call_family", "target": "儿子韩4", "reason": "老四，上回我摔了，多亏你帮忙。我一个人在家，有时候心里空落落的，也惦记你。知道你平时忙，不想老给你添麻烦，你这阵子怎么样？哪天得空来家里坐一会儿，陪妈说说话就好，你先顾好自己的事。", "deep_talk": true}
+{"month": 3, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "上回我身体不舒服，多亏你帮我，这份情我记着呢。这阵子一个人在家，也想找个人说说话。我想去看看你，问问你身体怎么样，坐一会儿聊聊家常，就怕耽误你忙。", "deep_talk": false}
+{"month": 3, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "有两个月没见宋大爷了，也不知道他最近身子怎么样。我一个人在家，日子过着也有点冷清，想去坐坐，说说家常。就是怕赶上人家忙，给人添麻烦，坐一会儿就好。", "deep_talk": false}
+{"month": 3, "agent_id": 4, "action": "call_family", "target": "女儿马1", "reason": "有三个月没跟老大说话了，我心里挺惦记她，也想听听她最近过得咋样。知道她平时忙，怕耽误她的事，能说上几句我也高兴。", "deep_talk": true}
+{"month": 3, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "老四啊，我这个月又摔了，腿脚不方便，一个人在家吃饭起身都不大放心。上回已经麻烦过你，我也怕耽误你做事，可这回还是想跟你说一声。你能不能过来看看我，帮我把吃饭和日常照应安排一下，也看看要不要陪我去医院查查？有个人搭把手，我心里能踏实些。", "outcome": "success"}
+{"month": 3, "agent_id": 6, "action": "visit_neighbor", "target": "朱大爷", "reason": "有三个月没跟朱大爷说说话了，也不知道他近来身子怎么样。我一个人在家越待越觉得冷清，想去看看他，聊聊各自的近况。就是怕一大早打搅人家，要是他正忙，我就改个方便的时候，坐一会儿就好，也不让自己太累。", "deep_talk": false}
+{"month": 3, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "朱大爷搬走了，身边少了个说话的人，这阵子心里挺空的。孩子的电话又没打通，我也不想老麻烦他们。想去赵师傅那儿坐一小会儿，说说近况，听听他最近怎么样；他要忙我就早点回来，别耽误人家。", "deep_talk": false}
+{"month": 3, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "有两个月没见彭大爷了，想去看看他，坐一会儿聊聊天。又怕人家有事，打扰太久不好，要是他忙我就早点回来。", "deep_talk": false}
+{"month": 4, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "谢老师，好几个月没见了，我心里挺惦记你的。这阵子一个人在家，有时连个说知心话的人都没有，想来看看你身子好不好，也跟你聊聊家里的事。就是怕你忙，耽误你做事；你要方便，咱们就坐着说会儿话。", "deep_talk": false}
+{"month": 4, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "老二在外省，三个月没联系，我心里挺惦记她。今天五一，想着她兴许能歇歇，打个电话问问吃睡好不好，也听听她的声音。她要忙我就少说两句，别耽误她的事。", "deep_talk": true}
+{"month": 4, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "有两个月没见刘叔了，也不知道他近来身子怎么样。我一个人在家，日子久了心里空落落的，可又怕上门耽误人家的事。还是去看看吧，他要是得闲，就坐一会儿，说说近况，也想跟他说说一个人过日子的心里话。", "deep_talk": true}
+{"month": 4, "agent_id": 5, "action": "call_family", "target": "儿子韩1", "reason": "老大，好些日子没听见你的声音了，妈挺惦记你。我前阵子摔了跤，这个月没出什么新事，就是一个人在家有点闷。知道你也忙，怕耽误你工夫，你要是这会儿方便，陪妈说说话，也让我听听你最近过得怎么样。", "deep_talk": true}
+{"month": 4, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "好几个月没见何婶了，我心里挺惦记她。这阵子一个人在家，也没个人好好说说话，怪冷清的。我想去看看她，聊聊各自的近况；就怕她家里忙，我去了添乱，她要是不方便，我就改天再坐。", "deep_talk": true}
+{"month": 4, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "老二的电话没打通，心里还是有点空落落的。好些日子没跟人说心里话了，想去赵师傅那儿坐坐，问问他最近好不好，也说说我一个人住着有时觉得冷清。总去怕人家嫌烦，就少坐一会儿，他要忙我就回来。", "deep_talk": true}
+{"month": 4, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "有两个月没跟陈婶坐一块儿聊了，还挺惦记她。今儿跟老二通了电话，心里敞亮些，也想去看看老邻居。就是怕赶上她家有事，去了先问问，方便就坐会儿，说说近况，不让她忙着招待。", "deep_talk": true}
+{"month": 5, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "两个月没见宋大爷了，也不知道他最近身子怎么样。我自己一个人在家也觉得冷清，想去看看他，说几句家常。就是怕打扰人家，去坐一小会儿，他要忙我就回来。", "deep_talk": false}
+{"month": 5, "agent_id": 4, "action": "seek_help", "target": "女儿马3", "help_type": "instrumental", "reason": "这阵子身上不舒坦，买什么药我也拿不准，还是去看看放心些。老三在同城，我想问问她能不能抽空陪我去一趟。虽说怕耽误孩子的事，可自己硬撑着，回头严重了更让她们操心。", "outcome": "success"}
+{"month": 5, "agent_id": 5, "action": "call_family", "target": "女儿韩3", "reason": "好几个月没跟你说话了，妈心里挺惦记的。知道你在外头忙，也怕打电话耽误你的事，可还是想听听你的声音，问问你吃得好不好、身子怎么样。我这边也跟你说说，你别太挂心，咱娘俩有空说说心里话就好。", "deep_talk": true}
+{"month": 5, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "我跟朱婶有三个月没见了，怪惦记她的。一个人在家有时候冷冷清清，想去她那儿坐坐，问问她这阵子过得怎么样，也说说自己的心里话。就是怕赶上她忙，给她添麻烦，她要是不得空，我就改天再去。身子也得顾着，聊一会儿，累了就回来。", "deep_talk": false}
+{"month": 5, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "孩子的电话没打通，家里一个人待着，心里有点空落落的。上回跟赵师傅说说话，心里舒坦了些，这回想去看看他，问问他最近身体怎么样。我也怕老去打扰人家，就坐一小会儿，他要忙我就回来。", "deep_talk": false}
+{"month": 5, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "有两个月没见了，也不知道你身子怎么样。我一个人在家，最近连个说心里话的人都少，挺想儿子的，电话又没拨成。想着来看看你，你要是不忙，咱们坐着聊聊家里的事；你有啥烦心事也跟我说说。就是怕耽误你，有事你直说，我不多打扰。", "deep_talk": false}
+{"month": 6, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "这阵子一个人在家，连个说心里话的人都没有，心里怪空的。赵师傅以前帮过我，也聊得来，我想去看看他，问问他身体怎么样，也说说我这一个人过日子的滋味。就是怕耽误人家，我坐一小会儿，他要忙我就回来。", "deep_talk": true}
+{"month": 6, "agent_id": 2, "action": "seek_help", "target": "邓师傅", "help_type": "instrumental", "reason": "这几天身上不舒服，买药看病一个人有点弄不来。上回已经麻烦过邓师傅，再开口心里真有些过意不去，可我这个岁数也不敢硬撑。想问问他方不方便帮我买药，或者陪我去看看大夫，他要是没空我再想办法。", "outcome": "success"}
+{"month": 6, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "有两个月没见刘叔了，也不知道他最近身子怎么样。我一个人在家，有些话也没人说，心里怪冷清的。虽说怕上门打扰他，还是想去坐坐，问问他的近况，也跟他说说我的心里话。", "deep_talk": true}
+{"month": 6, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "两个月没跟陈婶坐坐了，我一个人在家也怪冷清的，想去看看她，聊聊这阵子的日子。就是怕赶上人家忙，坐一会儿看她方便再多聊，也不让她费心招待。", "deep_talk": false}
+{"month": 6, "agent_id": 5, "action": "call_family", "target": "女儿韩2", "reason": "老二有四个月没联系了，上回她忙，也没顾上多说几句，我心里还是惦记她。怕一早打电话耽误她的事，就先问问她方不方便，有空咱娘俩说说家常，忙的话我也不催。能听听她的声音，知道她过得好，我心里就踏实些。", "deep_talk": false}
+{"month": 6, "agent_id": 6, "action": "seek_help", "target": "朱婶", "help_type": "instrumental", "reason": "这阵子身上不舒服，还摔了一跤，走路不利索，自己去买药看病真有点撑不住。我没儿没女的，想来想去还是跟你最亲。知道你也有自己的事，老麻烦你我心里过意不去，可这回想请你搭把手，陪我看看医生，家里眼下缺的东西也帮我张罗一下。有个人照应，我心里能踏实些。", "outcome": "success"}
+{"month": 6, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "谢老师，好些日子没见了，我挺惦记你的。这阵子我身上不舒服，幸好邓师傅帮了忙，事情已经解决了。可一个人在家，有些心里话也没处说，儿子又在外地，我也想他。怕耽误你的事，你要是方便，我想坐会儿，跟你说说，也听听你最近过得怎么样。", "deep_talk": true}
+{"month": 6, "agent_id": 4, "action": "call_family", "target": "女儿马1", "reason": "好几个月没跟老大说话了，心里挺惦记她，想问问她最近身体好不好、日子忙不忙，也跟她说说我的近况。怕她正上班不方便，她忙的话我就少说几句，听听她的声音也好。", "deep_talk": false}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 10, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 15, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 6, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_link", "elder": 4, "family": "女儿马3"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 4, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 5, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 19, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 3, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_link", "elder": 20, "family": "女儿郑1"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 20, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_link", "elder": 1, "family": "女儿郭1"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 1, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 8, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 13, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_link", "elder": 18, "family": "女儿刘1"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 18, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_link", "elder": 17, "family": "儿子罗1"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 17, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 14, "worker": "社工小李"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 7, "worker": "社工小王"}
+{"month": 7, "agent_id": -1, "action": "casework_link", "elder": 2, "family": "儿子曹1"}
+{"month": 7, "agent_id": -1, "action": "casework_visit", "elder": 2, "worker": "社工小李"}
+{"month": 7, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "上回我身子不舒服，多亏邓师傅帮了忙，我心里一直记着。也有一个月没见了，想去看看他身子怎么样，当面道个谢，聊聊近况。他要是忙，我坐一小会儿就回来，可别耽误人家的事。", "deep_talk": false}
+{"month": 7, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "两个月没见宋大爷了，也不知道他身子骨怎么样。我自己在家也有些冷清，想过去坐一小会儿，说几句家常。他要是忙，我就早点回来，可别让人家还张罗着招待我。", "deep_talk": false}
+{"month": 7, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "老二在外省，三个月没听见她声音了，我心里惦记着。也怕她上班忙，耽误她的事，她要有空，我就想多聊聊近况，说说心里话，她忙我就少说几句。", "deep_talk": false}
+{"month": 7, "agent_id": 5, "action": "call_family", "target": "儿子韩4", "reason": "四个月没跟小儿子联系了，怪想他的。他住得近，可我也怕他忙，老叫他来让他为难。我先打个电话听听他的声音，说说心里话，要是他抽得出空，能来陪我坐坐就好了。", "deep_talk": true}
+{"month": 7, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "朱婶上回帮了我，我一直记着她的好。这两个月没跟人好好说说话，一个人待着心里怪闷的，想找她坐坐，聊聊近况。我这身子还不大利索，也怕去得不是时候耽误她做事，就量着身子来，能坐下说说心里话就好。", "deep_talk": false}
+{"month": 7, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "老赵，有阵子没见了，想过来看看你，最近身体还好吧？刚才想给老二打个电话也没打成，心里有点惦记。这个月小王来看过我，跟闺女也联系过，心里踏实些了。你要方便，我就坐一小会儿，咱们聊两句家常，也怕老来打扰你。", "deep_talk": false}
+{"month": 7, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "刚跟老二说了几句，她忙，我也不好一直占着她的工夫。这两个月没跟人好好说说心里话了，心里有点空落落的。陈婶也一个月没见了，我想去看看她，聊聊各自的近况。也怕赶上她有事，要是她不方便，我坐一会儿就回来。", "deep_talk": true}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 6, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 1, "family": "女儿郭1"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 1, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 10, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 8, "family": "儿子黄1"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 8, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 19, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 7, "family": "儿子何2"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 7, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 3, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 11, "family": "女儿梁2"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 11, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 9, "family": "女儿高1"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 9, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 4, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 5, "family": "儿子韩4"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 5, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 13, "family": "女儿冯2"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 13, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 14, "family": "儿子梁1"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 14, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_link", "elder": 18, "family": "女儿刘1"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 18, "worker": "社工小李"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 17, "worker": "社工小王"}
+{"month": 8, "agent_id": -1, "action": "casework_visit", "elder": 15, "worker": "社工小李"}
+{"month": 8, "agent_id": 1, "action": "visit_neighbor", "target": "赵师傅", "reason": "小李这月来看过我，闺女也联系过，可一个人待着，心里还是空落落的。跟赵师傅有一个月没见了，想去看看他身子怎么样，也说说自己的心里话。他要是忙，我就坐一小会儿，不好老打扰人家。", "deep_talk": true}
+{"month": 8, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "两个月没见谢老师了，心里有点惦记。上回我们聊得挺投缘，我想去看看她身子怎么样，也说说这阵子的家常。就是怕耽误她忙活，要是她不方便，我坐一小会儿就回来。", "deep_talk": false}
+{"month": 8, "agent_id": 3, "action": "seek_help", "target": "社工小王", "help_type": "instrumental", "reason": "这月身子不舒服，我本来想着自己忍忍，实在不愿意老麻烦别人。可我这岁数，一个人住，拖出毛病来更不好收拾。小王这月也来看过我，我就厚着脸皮求他帮着安排去看看，医生说清楚了，我心里也踏实些。\n具体诉求：帮我安排去社区看病，弄清身体不舒服的原因和是否需要用药", "outcome": "declined"}
+{"month": 8, "agent_id": 5, "action": "call_family", "target": "儿子韩1", "reason": "一晃四个月没跟老大说话了，也不知道他最近身体怎么样、忙不忙。我怕一早打电话耽误他，可总不联系心里又惦记，想听听他的声音，说说家里的事。他要是忙，我就少说几句。", "deep_talk": false}
+{"month": 8, "agent_id": 4, "action": "call_family", "target": "女儿马1", "reason": "有两个月没跟老大说话了，怪惦记她的。今天是周六，想着她兴许能空些，打个电话问问吃睡和工作怎么样，也说说我这边的近况。她要忙我就少说几句，别耽误她。", "deep_talk": true}
+{"month": 8, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "何婶都四个月没见了，我心里一直惦记她。这阵子一个人在屋里，连个说知心话的人都没有，实在闷得慌。我身子还不大好，不敢逞强，就想去她那儿坐坐，问问她过得怎么样，也说说自己的烦心事。老去打扰人家也怕她嫌烦，可我们这么多年的交情，见着面聊一聊，心里总能舒坦些。", "deep_talk": true}
+{"month": 8, "agent_id": 3, "action": "seek_help", "target": "宋大爷", "help_type": "instrumental", "reason": "本来不想麻烦邻居，你年纪也不小了，可我这阵子身子不舒服，一个人去看病心里没底。小王忙不过来，我就厚着脸皮问你一声，你要是方便，陪我去看看，我也能安心些。\n具体诉求：身体不舒服，社工小王这次忙不过来，想请你方便的时候陪我去社区看病，先让医生看看。", "outcome": "declined"}
+{"month": 8, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "好几个月没见彭大爷了，也不知道他最近身子怎么样，我心里有点惦记。想去看看，坐着说几句家常，彼此也有个照应；就怕赶上人家忙，坐一小会儿就回来，我自己也得歇着点。", "deep_talk": false}
+{"month": 8, "agent_id": 3, "action": "seek_help", "target": "刘叔", "help_type": "instrumental", "reason": "这阵子身上不舒服，小王和宋大爷都忙，我也不好再催他们。咱们有两个月没联系了，一开口就请你帮忙，我心里也过意不去，可我一个人又怕拖着拖出毛病。你要方便，帮我张罗去社区看看，我心里也能踏实些。\n具体诉求：身体不舒服，希望方便时帮忙安排去社区看病，或陪同去一趟。", "outcome": "success"}
+{"month": 9, "agent_id": -1, "action": "casework_link", "elder": 2, "family": "儿子曹1"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 2, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_link", "elder": 20, "family": "女儿郑1"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 20, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 10, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_link", "elder": 8, "family": "儿子黄2"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 8, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_link", "elder": 1, "family": "女儿郭1"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 1, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 6, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_link", "elder": 5, "family": "儿子韩4"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 5, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 14, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 19, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 17, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 13, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 4, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 18, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 15, "worker": "社工小李"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 7, "worker": "社工小王"}
+{"month": 9, "agent_id": -1, "action": "casework_visit", "elder": 3, "worker": "社工小李"}
+{"month": 9, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "两个月没见邓师傅了，也不知道他身子怎么样。我想去看看他，坐一会儿聊聊近况。他以前帮过我，我一直记着，也盼着老朋友互相有个照应。就是怕他忙，去了不多耽搁，他方便我就多说几句心里话。", "deep_talk": false}
+{"month": 9, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "两个月没见宋大爷了，也不知道他这阵子身体怎么样。我一个人在家也有些冷清，想去坐一小会儿，说几句家常。就是怕打搅他，他要是忙，我问候一声就回来，不给人添麻烦。", "deep_talk": true}
+{"month": 9, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "两个月没跟陈婶坐坐了，还挺想她的。我这阵子身子还过得去，想去看看她，坐着说说家常，也听听她最近怎么样。就是怕赶上她忙，耽误她做事，要是不方便我就少坐一会儿。", "deep_talk": false}
+{"month": 9, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "这阵子身上不舒服，我这岁数又摔过，自己出门心里不踏实。老四住得近，虽然怕耽误他上班，还是得跟孩子求个助，盼他帮我看看该买药还是陪我去医院，别拖严重了。\n求助事项：身体不适，请帮忙安排买药或陪同就医评估，也看看日常吃饭起身是否需要照应。", "outcome": "success"}
+{"month": 9, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "朱大爷搬走以后没了来往，我心里怪空落的。朱婶也有两个月没见了，上回我身子不好她还帮过我，我一直记着。想去看看她，坐着说说近况，也听听她过得怎么样。就是怕一早过去耽误她忙活，我这身子也不敢逞强，就量力走这一处，坐坐便歇着。", "deep_talk": true}
+{"month": 9, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "有两个月没跟老二说话了，她在外地，我心里总惦记她吃得好不好、累不累。怕她周一忙工作，就先问问她方便不方便，有空咱娘俩聊几句，忙的话我就少说点。", "deep_talk": true}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 15, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 10, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 8, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_link", "elder": 19, "family": "女儿郑1"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 19, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 1, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 6, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_link", "elder": 13, "family": "儿子冯1"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 13, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 14, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 5, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_link", "elder": 4, "family": "女儿马2"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 4, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 17, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 18, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_link", "elder": 7, "family": "女儿何1"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 7, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_link", "elder": 2, "family": "儿子曹1"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 2, "worker": "社工小李"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 3, "worker": "社工小王"}
+{"month": 10, "agent_id": -1, "action": "casework_visit", "elder": 20, "worker": "社工小李"}
+{"month": 10, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "两个月没见谢老师了，心里有点惦记，想去看看她最近身体怎么样，坐一会儿说说话。也怕待久了打扰人家，聊几句就回来。", "deep_talk": false}
+{"month": 10, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "有三个月没跟你说话了，妈心里怪惦记的。想问问你最近忙不忙，身子好不好，也跟你唠唠家常。知道你上班忙，怕耽误你工夫，你方便就多聊两句。", "deep_talk": false}
+{"month": 10, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "有两个月没见刘叔了，不知道他身子怎么样。前阵子我有难处，他还帮过我，我心里一直记着。想去看看他，坐坐说说家常，又怕耽误他忙事情，要是他不方便，我就早些回来。", "deep_talk": false}
+{"month": 10, "agent_id": 5, "action": "call_family", "target": "刘叔", "reason": "刘叔都十个月没联系了，也不知道他身子骨怎么样。我这腿脚不大方便，就先在家打个电话问候问候，听听他的声音、聊聊家常。隔了这么久才找他，心里还有点不好意思，也怕赶上他忙，能说几句我就挺高兴了。", "deep_talk": false}
+{"month": 10, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "两个月没见何婶了，我还挺惦记她的。上回坐着说说心里话，心里舒坦不少。这阵子一个人过日子，也想听听她过得怎么样。就是我这身子还得悠着点，怕走多了吃不消，也怕一坐久了耽误她做事，去坐坐聊聊就回来歇着。", "deep_talk": false}
+{"month": 10, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "有两个月没见彭大爷了，也不知道他最近身体怎么样。我想过去看看，坐着说几句话，自己一个人在家也怪冷清的。就是怕人家一早有事，去了要是不方便，我就打个招呼回来。", "deep_talk": true}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 5, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_link", "elder": 1, "family": "女儿郭1"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 1, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 10, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 6, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 4, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_link", "elder": 8, "family": "儿子黄1"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 8, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 19, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_link", "elder": 13, "family": "儿子冯1"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 13, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 14, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 18, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_link", "elder": 17, "family": "儿子罗1"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 17, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 15, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_link", "elder": 7, "family": "儿子何2"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 7, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 3, "worker": "社工小李"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 2, "worker": "社工小王"}
+{"month": 11, "agent_id": -1, "action": "casework_link", "elder": 12, "family": "儿子周1"}
+{"month": 11, "agent_id": -1, "action": "casework_visit", "elder": 12, "worker": "社工小李"}
+{"month": 11, "agent_id": 1, "action": "seek_help", "target": "小李", "help_type": "emotional", "reason": "小李这个月来看过我，我心里记着他的好。这阵子一个人在家，连个说心里话的人都少，想跟他说说这份空落落。两个儿子快一年没联系上了，我也惦记他们，想请他帮我核实一下联系方式。知道他忙，真有点不好意思，方便的时候帮我看看就行。\n我想请你方便时陪我谈一次心，说说独自在家的感受。", "outcome": "no_such_tie"}
+{"month": 11, "agent_id": 1, "action": "seek_help", "target": "小李", "help_type": "instrumental", "reason": "小李这个月来看过我，我心里记着他的好。这阵子一个人在家，连个说心里话的人都少，想跟他说说这份空落落。两个儿子快一年没联系上了，我也惦记他们，想请他帮我核实一下联系方式。知道他忙，真有点不好意思，方便的时候帮我看看就行。\n我想请你协助核实两个儿子的联系方式，方便时帮我看看。", "outcome": "no_such_tie"}
+{"month": 11, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "有两个月没见宋大爷了，不知道他身子怎么样。我一个人在家也冷清，想过去坐一会儿，说说家常，又怕赶上人家忙，打搅了他。他要是不方便，我就早些回来。", "deep_talk": true}
+{"month": 11, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "有两个月没见邓师傅了，想去看看他，问问最近身子怎么样。以前我不舒服的时候他帮过忙，这份情我记着呢。也怕人家有事，我就坐一小会儿，聊几句就回来。", "deep_talk": true}
+{"month": 11, "agent_id": 4, "action": "seek_help", "target": "女儿马1", "help_type": "instrumental", "reason": "求助事项：这月身体不舒服，想请她帮忙安排就医，方便的话陪着去，听医生的意见再买药。\n求助原因：这阵子身上不舒服，自己也拿不准该吃什么药。知道你平时上班忙，妈也怕给你添麻烦，可一直拖着我心里不踏实。你帮妈张罗一下看病，得空陪我去一趟，我就安心些。", "outcome": "declined"}
+{"month": 11, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "这月又摔了一跤，起身吃饭都不大方便。我知道你也忙，老找你心里过意不去，可我一个人实在怕再摔着。想请你来看看，帮我安排一下这几天吃饭和起身的照应，也陪我看看要不要去医院检查。", "outcome": "success"}
+{"month": 11, "agent_id": 6, "action": "seek_help", "target": "朱婶", "help_type": "instrumental", "reason": "这阵子身上不舒服，买药看病的事我一个人有点弄不动。朱婶前头帮过我，我心里一直记着，再开口也怕给她添麻烦，可我这岁数又摔过，实在不敢硬撑。想请她帮着张罗一下买药或看病，要是能陪我一趟，我心里就踏实些。", "outcome": "success"}
+{"month": 11, "agent_id": 4, "action": "seek_help", "target": "女儿马3", "help_type": "instrumental", "reason": "你大姐这会儿忙，我也不好一直催她。可我这身子不舒服，自己又拿不准该吃啥药，拖着心里也不踏实。上回你帮过我，这回还得麻烦你问问怎么看病，你要能陪我去一趟，我心里就安稳些。\n求助内容：最近身体不舒服，希望帮忙安排就医，方便时陪同，听过医生意见再买药。", "outcome": "success"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 19, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 5, "family": "儿子韩4"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 5, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 14, "family": "儿子梁1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 14, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 3, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 8, "family": "儿子黄1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 8, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 2, "family": "儿子曹1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 2, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 20, "family": "女儿郑1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 20, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 10, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 1, "family": "女儿郭1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 1, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 13, "family": "儿子冯3"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 13, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 6, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 4, "family": "女儿马3"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 4, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 17, "family": "儿子罗1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 17, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 15, "worker": "社工小李"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 18, "family": "女儿刘1"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 18, "worker": "社工小王"}
+{"month": 12, "agent_id": -1, "action": "casework_link", "elder": 7, "family": "儿子何2"}
+{"month": 12, "agent_id": -1, "action": "casework_visit", "elder": 7, "worker": "社工小李"}
+{"month": 12, "agent_id": 1, "action": "seek_help", "target": "小王", "help_type": "instrumental", "reason": "小王这个月来看过我，我心里是记着他的好。两个儿子一年没说上话了，快过年了，还是惦记他们。老让社工帮忙也怪不好意思的，就想请他下回来时顺手帮我核对一下电话，有个消息我心里也踏实些。", "outcome": "no_such_tie"}
+{"month": 12, "agent_id": 2, "action": "seek_help", "target": "邓师傅", "help_type": "instrumental", "reason": "这个月身上不舒服，买药看病我一个人实在有点犯难。邓师傅以前帮过我，再开口心里也过意不去，怕耽误他自己的事。可这身体不能硬撑着，还是请他帮我拿个主意，方便的话陪我去一趟，心里也踏实些。", "outcome": "success"}
+{"month": 12, "agent_id": 3, "action": "seek_help", "target": "刘叔", "help_type": "instrumental", "reason": "这个月身上又不大舒服，我一个人买药看病，心里还是有点没底。两个月没联系你，一开口就求人，真有些不好意思。上回你帮过我，这回要是方便，能不能帮我张罗去社区看看病？你要是忙，也别为难，我就是想早点把身体顾好。", "outcome": "declined"}
+{"month": 12, "agent_id": 4, "action": "call_family", "target": "女儿马1", "reason": "好几个月没跟老大说话了，我还是惦记她。上回她忙没帮上忙，我也知道孩子有孩子的难处。今天想问问她最近累不累，跟她说说家常，她要忙我就少说几句，听听声音也好。", "deep_talk": false}
+{"month": 12, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "这月又摔了，身子还弱，起身、吃饭都费劲，一个人在家心里不踏实。老四，你住得近，能不能来搭把手，帮我看看这几天吃饭和起身怎么照应，也陪我看看需不需要去医院检查？知道你也忙，我老找你心里过意不去，可这回不敢自己硬撑了。", "outcome": "success"}
+{"month": 12, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "两个月没见何婶了，我心里挺惦记她，也想找个熟人说说话。上个月身子不舒服，如今也不敢逞强，能走动就去她那儿坐一小会儿，聊聊各自的近况，累了就回来歇着。老是闷在家里也不是个滋味，就是怕赶上她忙，耽误人家的事。", "deep_talk": true}
+{"month": 12, "agent_id": 3, "action": "seek_help", "target": "社工小王", "help_type": "instrumental", "reason": "小王啊，我这阵子身上不舒服，得买药或者去社区看看。刘叔眼下不方便，我也不想催人家。本来不好意思再麻烦你，可我一个人心里没底，你方便帮我安排一下去社区看病吗？", "outcome": "declined"}
+{"month": 12, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "三个月没跟陈婶坐着聊聊了，怪想她的，也想看看她身子怎么样。我一个人在家闷着，找老邻居说说话心里能松快些。不过也怕赶上她忙，去了就看她方便不方便，自己身子也一般，不多折腾，坐一会儿就回来。", "deep_talk": true}
+{"month": 12, "agent_id": 5, "action": "call_family", "target": "女儿韩3", "reason": "好几个月没和闺女说话了，心里怪惦记的。我这身子不利索，小儿子已经帮了忙，可一个人在家还是有点冷清。怕她在外头忙，打过去也不想耽误太久，就想听听她的声音，聊聊家常，知道她过得好我就安心了。", "deep_talk": false}
+{"month": 12, "agent_id": 3, "action": "seek_help", "target": "宋大爷", "help_type": "instrumental", "reason": "宋大爷，我这阵子身上不舒服，想去社区瞧瞧，一个人去心里没底。刘叔和小王眼下都不方便，我也知道大家都有自己的事，实在不好意思再麻烦你。你要是腾得出空，能不能帮我安排一下，或者陪我去一趟？有你搭把手，我心里能踏实些。", "outcome": "success"}
+{"month": 13, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "好些日子没见谢老师了，怪惦记她的，不知道她身子怎么样。我这阵子还过得去，想去坐坐，问问她的近况，也聊聊家里的事。就是怕坐久了耽误她，要是她忙，我说几句就回来。", "deep_talk": true}
+{"month": 13, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "好几个月没见着刘叔了，惦记他身子怎么样。上回他忙没能帮上忙也不怪他，我有点怕打搅他，就去看看，说几句家常，坐一会儿就回来。", "deep_talk": false}
+{"month": 13, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "好几个月没跟二闺女好好说话了，怪惦记她在外头吃得好不好、工作累不累。怕她上班忙，我先打个电话问问，忙的话就改天再聊。", "deep_talk": false}
+{"month": 13, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "老四，妈这阵子身上不舒服，想请你帮我看看，是买药还是陪我去看个医生。我也怕你忙，老找你心里过意不去，可我一个人出去不踏实，还是跟你说一声，有你搭把手我就安心些。 具体需求：这月身体不舒服，需要帮忙买药或陪同就医评估，也请看看日常吃饭、起身是否需要照应。", "outcome": "success"}
+{"month": 13, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "两个月没跟朱婶坐着说话了，我心里挺惦记她。前阵子身子不舒服，多亏她帮衬，一直想当面再谢谢她。我也怕老去麻烦她，这回就是去看看她、聊聊家常，不给她添活儿。我这身子不敢逞强，慢慢走，坐一会儿就回来歇着。", "deep_talk": true}
+{"month": 13, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "好些日子没见彭大爷了，惦记他近来身体怎么样，也想找人说说话。又怕他有事打扰人家，就过去看看，方便的话坐一会儿。", "deep_talk": true}
+{"month": 14, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "有两个月没见邓师傅了，也不知道他身子怎么样。上回我不舒服，多亏他帮忙，我一直记着呢。想去看看他，聊聊近况；就是怕耽误他做事，先坐一小会儿，他要忙我就回来。", "deep_talk": true}
+{"month": 14, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "有两个月没见宋大爷了，也不知道他身子怎么样。我一个人在家，日子久了心里有点空，想去看看他，坐着说说话。他要是不忙，我也想跟他说说一个人过日子的心里话；要是有事，我就早点回来，别耽误人家。", "deep_talk": true}
+{"month": 14, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "两个月没跟闺女说话了，心里惦记她，也想谢谢她之前帮我看病。怕她上班忙，接通了就先问问她方不方便说话。", "deep_talk": false}
+{"month": 14, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "这阵子身上又不舒服，我一个人出去买药看病不踏实。知道孩子也忙，老找他心里有点过意不去，可身子要紧，还是请他帮我看看，该看病就陪我去一趟，有他搭把手我放心些。 求助内容：这月身体不舒服，需要帮忙买药或陪同就医看看，也请帮忙看看吃饭、起身需不需要照应。", "outcome": "success"}
+{"month": 14, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "有两个月没见何婶了，我还真惦记她，想去坐坐，问问她近来过得怎么样，也说说自己的心里话。一个人待着总有些闷，可我这身子也不敢逞强，就量力走这一趟，坐着聊聊，免得累着了还要人家照顾。", "deep_talk": false}
+{"month": 14, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "两个月没见陈婶了，心里惦记她，也想找她唠唠家常。怕赶上她忙，过去看看，要是不方便就不多打扰。", "deep_talk": true}
+{"month": 14, "agent_id": 5, "action": "call_family", "target": "女儿韩2", "reason": "这一个月也没跟孩子好好说说话，心里有点空落落的。老四已经帮我照应了，我也想听听闺女的声音，问问她最近累不累。怕她一早忙，要是没空，我就少说几句，不耽误她。", "deep_talk": true}
+{"month": 15, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "两个月没见刘叔了，也不知道他近来身子怎么样。我一个人在家，有时也觉得冷清，想去看看他，说说家常。就是怕他有事，打搅了人家，要是他忙，我坐一小会儿就回来。", "deep_talk": false}
+{"month": 15, "agent_id": 4, "action": "seek_help", "target": "女儿马3", "help_type": "instrumental", "reason": "这阵子身子不舒服，我一个人拿不准该吃什么药，拖着心里也不踏实。你上回帮我看病，我心里一直记着。知道你也有自己的事，老麻烦你我也过意不去，可这回还是想请你帮着安排看看医生，方便的话陪我去一趟。", "outcome": "success"}
+{"month": 15, "agent_id": 5, "action": "call_family", "target": "儿子韩1", "reason": "老大有七个月没联系了，我心里惦记他，也不知道他最近忙不忙、身体怎么样。我身子弱，去一趟不方便，就打个电话听听他的声音。他要是忙，我就少说几句，别耽误他的事。", "deep_talk": false}
+{"month": 15, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "两个月没见朱婶了，我心里挺惦记她。这阵子一个人在家，连个说知心话的人都没有，怪闷的，想去看看她过得怎么样，也跟她说说我的近况。她以前帮过我不少，我心里一直记着，又怕老去打扰她；这回就去坐坐，听听她说话，她要忙我就早点回来。我身子不算好，慢慢走，累了就歇歇，不逞强。", "deep_talk": true}
+{"month": 15, "agent_id": 1, "action": "join_activity", "activity": "社区室内坐式家常聊天（以坐着听和轻声交流为主，累了就提前回来）", "reason": "这两个月没跟人说说心里话了，给闺女打电话也没打通，心里空落落的。我身子不算好，也不好意思专门求人陪我，就想去社区坐坐，听听大家聊家常，能搭上几句话就好，累了就回来。", "new_tie": null}
+{"month": 15, "agent_id": 2, "action": "seek_help", "target": "邓师傅", "help_type": "instrumental", "reason": "这回摔了一跤，走动不方便，连日常起居都得有人搭把手。我一个人硬撑着也不成。邓师傅以前帮过我，我真不好意思总麻烦他，可眼下还是想问问他方不方便帮我照应一下，也帮我想想往后这阵子的生活怎么安排。", "outcome": "success"}
+{"month": 16, "agent_id": 2, "action": "call_family", "target": "儿子曹1", "reason": "好几个月没跟儿子说话了，我这心里怪惦记的。上个月摔了一跤，也想跟他说说现在的日子，听听他的声音。又怕赶上他忙，先打一个，能聊几句就好，别让他太挂心。", "deep_talk": false}
+{"month": 16, "agent_id": 1, "action": "join_activity", "activity": "社区室内坐式家常聊天；如现场有工作人员，向其当面询问核实子女联系方式的办法", "reason": "上个月去坐着听大家聊聊，心里好受些，这个月我也想去坐一会儿。我这身子不敢多折腾，就近坐坐就行。孩子们好久没联系上，我心里总惦记着，要是碰上社区的人，就厚着脸皮问问怎么核实联系方式，也盼着能听听孩子的近况。怕给人添麻烦，问清办法就好。", "new_tie": null}
+{"month": 16, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "两个月没见宋大爷了，也不知道他最近身子怎么样，我心里惦记。一个人在家久了，连个说心里话的人都没有，想去看看他，方便就坐一会儿聊聊。我也怕打搅他，要是他正忙，我就早点回来，不让人家为难。", "deep_talk": false}
+{"month": 16, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "有一个月没跟老三说话了，上回身子不舒服也是她帮的忙，我一直记着。想问问她最近累不累，也说说我这阵子的日子。就怕周一她忙，接上了先问问方不方便，不方便就少说几句。", "deep_talk": true}
+{"month": 16, "agent_id": 5, "action": "call_family", "target": "儿子韩4", "reason": "有两个月没跟老四联系了，怪想他的。我一个人在家也闷，想问问他最近身子好不好、忙不忙，跟他说说心里话。他要是忙，我就少说几句，免得耽误他的事。", "deep_talk": false}
+{"month": 16, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "有两个月没见何婶了，也不知道她这阵子过得怎么样。我一个人在家，有时候怪冷清的，想去跟她坐坐，说说心里话。我这身子骨也不能逞强，慢慢走，累了就歇歇，不让她为我忙前忙后。", "deep_talk": true}
+{"month": 16, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "有两个月没跟陈婶坐着说话了，怪惦记她的，也不知道她近来身子怎么样。我想去坐一小会儿，聊聊家常，自己一个人在家也闷得慌。就是怕她正忙，耽误人家做事，要是不方便我就早点回来，我自己身子也得悠着点。", "deep_talk": true}
+{"month": 17, "agent_id": 1, "action": "join_activity", "activity": "附近社区的室内坐式家常聊天", "reason": "一个人在屋里待久了，还是想听听人说话。上回去坐坐，心里松快了些，这个月也去坐一小会儿，跟大家问问身体、聊聊家常。我这身子走不了太多路，也怕给人添麻烦，累了就回来。要是碰上社工，我想当面问问怎么联系孩子，好久没听见他们的声音了，心里惦记。", "new_tie": null}
+{"month": 17, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "两个月没见刘叔了，也不知道他这阵子身子怎么样。我一个人在家，连个说心里话的人也没有，怪冷清的。想去看看他，他要是得空，我就坐会儿，跟他说说这独居的滋味；要是他忙，我就早点回来，省得耽误人家。", "deep_talk": false}
+{"month": 17, "agent_id": 2, "action": "seek_help", "target": "邓师傅", "help_type": "instrumental", "reason": "邓师傅，我这阵子身上不舒服，得买药或者去看看医生，一个人弄这些有点吃力。前头已经麻烦过你好几回了，我实在过意不去，可也怕自己硬撑着耽误了。你要是方便，能不能再帮我搭把手？要是忙，你就直说，别为我耽误自己的事。", "outcome": "declined"}
+{"month": 17, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "好几个月没跟老二说话了，她在外地，我总惦记她吃得好不好、工作累不累。怕她上班忙，接通了就先问问方便不方便，能聊几句我心里也踏实些。", "deep_talk": false}
+{"month": 17, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "两个月没跟朱婶说话了，我还挺惦记她的。一个人在家闷着，也想找她说说心里话。我这身子不算好，就慢慢走，累了歇歇，到她家坐着聊会儿。她以前帮过我不少，我心里一直记着，也怕老麻烦她，这回就是看看她，问问她最近过得怎么样。", "deep_talk": true}
+{"month": 17, "agent_id": 5, "action": "call_family", "target": "女儿韩3", "reason": "好些日子没听见闺女的声音了，我心里惦记她，也想找她说说心里话。她在外地忙，我怕耽误她的事，方便就陪我聊一会儿，不方便我就少说两句，让她安心忙。", "deep_talk": false}
+{"month": 17, "agent_id": 2, "action": "seek_help", "target": "谢老师", "help_type": "instrumental", "reason": "谢老师，好些时候没跟你说说话了，也惦记你身体怎么样。我这阵子身体不舒服，买药看病一个人有点犯难。邓师傅这回忙，我也不好催他，想问问你方不方便帮我安排一下，或陪我去一趟？总麻烦你们，我心里也过意不去，你要是抽不开身也直说。", "outcome": "success"}
+{"month": 17, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "好几个月没见你了，心里惦记着，想来看看你，坐着说说家常。我一个人在家也有点闷，不过身子不如从前，咱们就轻轻松松聊会儿，你要有事忙我就先回去，不给你添麻烦。", "deep_talk": true}
+{"month": 18, "agent_id": 2, "action": "visit_neighbor", "target": "谢老师", "reason": "上回身子不舒服，多亏谢老师帮忙，我一直记着。这阵子一个人待着，心里也空落落的，想去看看她，问问她身子怎么样，说说家里的事。她要是忙，我就少坐一会儿，可别耽误人家。", "deep_talk": true}
+{"month": 18, "agent_id": 1, "action": "join_activity", "activity": "附近社区室内坐式聊天（就近短时参加，以身体舒适为限）", "reason": "前两回去坐坐，心里舒坦些。我这身子不想跑远，就到附近坐一会儿。要是碰见小王或者小李，我想问问孩子的电话怎么才能联系上，半年没和闺女说话了，心里惦记；也怕人家忙，不好意思多占工夫，问清楚就好。", "new_tie": "活动认识的李姐"}
+{"month": 18, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "两个月没见宋大爷了，也不知道他身子怎么样，我想去看看他。我这阵子一个人在家，心里有些空落落的，也想跟他说说心里话。就是怕耽误他做事，他要是得空我就多坐一会儿，他要是忙我就早点回来。", "deep_talk": true}
+{"month": 18, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "两个月没跟何婶说话了，我还怪惦记她的，一个人在家也有些闷，想去看看她，听听她最近过得怎么样，也说说心里话。我这身子得悠着点，慢慢走，累了就歇歇，坐坐就好，可别让她为了招待我忙前忙后的。", "deep_talk": true}
+{"month": 18, "agent_id": 5, "action": "call_family", "target": "女儿韩2", "reason": "闺女，好久没跟你好好说说话了，我怪想你的，也惦记你身子好不好、平时累不累。我这身子还是弱，一个人待久了心里空落落的，想听听你的声音，说说家常和心里话。又怕你上班忙，耽误你的事，你要是得空咱们就多聊几句。", "deep_talk": false}
+{"month": 18, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "两个月没见了，惦记她的身体，也想找个人说说话排解独居的闷；我这阵子身体不算太好，走动不能太久，聊一会儿就回家歇着，免得彼此麻烦", "deep_talk": false}
+{"month": 18, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "有两个月没跟你说话了，妈心里惦记，想问问你最近过得咋样。我刚去陈婶那儿坐了一会儿，也有人说说话，你别挂心。知道你平时忙，怕耽误你工夫，方便就陪妈聊几句，忙的话咱改天再说。", "deep_talk": false}
+{"month": 19, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "谢老师搬走了，往后少了个说话的人，心里怪舍不得的。邓师傅也有几个月没见了，前头他帮过我不少，我一直记着。想去看看他，问问身子怎么样，坐着说几句家常；他要忙，我就早点回来，别耽误人家的事。", "deep_talk": false}
+{"month": 19, "agent_id": 3, "action": "seek_help", "target": "宋大爷", "help_type": "instrumental", "reason": "这阵子身子不舒服，我一个人去看病心里没底。上个月才跟宋大爷聊过，他以前也帮过我，开口总归容易些。真不想老麻烦他，可身子不能一直拖着，想问问他能不能帮我安排一下社区看病，方便的话陪我去一趟。", "outcome": "declined"}
+{"month": 19, "agent_id": 4, "action": "call_family", "target": "女儿马1", "reason": "好些个月没跟大闺女好好说话了，我心里惦记她。这一个月也没个人说心里话，怪冷清的。今天想给她打个电话，问问她身子和日子过得怎么样，也说说我这边的近况。就是怕她忙，嫌我唠叨，她要没空，我就少说几句。", "deep_talk": false}
+{"month": 19, "agent_id": 5, "action": "call_family", "target": "儿子韩4", "reason": "好几个月没跟小儿子说话了，挺惦记他的，也不知道他最近身体怎么样。我一个人在家，心里有些冷清，想听听他的声音，能说说心里话就更好了。又怕他忙，耽误他做事，他要是没空，我就少说几句。", "deep_talk": false}
+{"month": 19, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "两个月没跟朱婶说话了，我还挺惦记她，一个人在家也有点闷，想去看看她近来好不好，说说心里话。我这身子得悠着点，慢慢走，累了就歇歇，到了坐着聊，也不让她忙着招待我。以前她帮过我不少，总麻烦人家我也过意不去，这回就是去看看老邻居。", "deep_talk": false}
+{"month": 19, "agent_id": 1, "action": "join_activity", "activity": "附近社区的短时室内坐式聊天活动", "reason": "本来想找李姐说几句，也没找着。一个人在家总惦记孩子，心里空落落的，去社区坐一小会儿，听听大家聊家常，有合适的话也说两句。我这身子不大好，不敢多折腾，也不好总拉着别人听我诉苦。", "new_tie": "活动认识的李姐"}
+{"month": 19, "agent_id": 3, "action": "seek_help", "target": "刘叔", "help_type": "instrumental", "reason": "刘叔，我这阵子身上不舒服，想去社区看看，自己一个人去心里没底。刚问过宋大爷，他这回不方便，我也不好再催他。咱们有两个月没联系了，一找你就是求帮忙，我真有些不好意思，可你以前帮过我，我信得过你。你要是方便，能不能帮我安排一下，或者陪我去一趟？", "outcome": "declined"}
+{"month": 19, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "大闺女忙，我也不好拉着她一直说。这一个月没跟人好好说说心里话，一个人在家有些闷，也惦记陈婶最近身子怎么样。我想去她那儿坐坐，聊聊家里的事，听她说说近况。就是怕一早过去耽误她忙活，她要忙我就少坐会儿，我这身子也不能太累。", "deep_talk": true}
+{"month": 19, "agent_id": 3, "action": "seek_help", "target": "社工小李", "help_type": "instrumental", "reason": "小李啊，好些日子没联系了，一开口就求人，我这心里也过意不去。这月身子不舒服，宋大爷和刘叔都不方便，我一个人去看病心里实在没底。你要是能抽出空，帮我安排一下社区看病，或者陪我去一趟，我就踏实些。", "outcome": "success"}
+{"month": 20, "agent_id": 1, "action": "seek_help", "target": "小王", "help_type": "instrumental", "reason": "孩子们这么久没联系，我嘴上不说，心里还是惦记。以前电话总没打通，我也不知道怎么办。小王事情多，本来不好意思麻烦他，可这事自己弄不明白，还是想请他帮着问问，能跟孩子说几句家常，我就踏实些。\n具体求助内容：想请社工帮助核实女儿郭1和儿子郭2、郭3的联系方式，恢复与子女的联系。", "outcome": "no_such_tie"}
+{"month": 20, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "有三个月没跟刘叔走动了，也不知道他最近身子怎么样。我一个人在家，有时候连个说心里话的人都没有，想去看看他，方便就坐着聊聊。他要是有事，我就早点回来，别耽误人家。", "deep_talk": true}
+{"month": 20, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "有两个月没跟小女儿说话了，我心里惦记她，也想听听她最近过得怎么样。我一个人待着有时挺闷，可又怕她上班忙，耽误她的事，她有空就多说几句，忙的话报个平安也好。", "deep_talk": true}
+{"month": 20, "agent_id": 5, "action": "call_family", "target": "儿子韩1", "reason": "老大也有几个月没联系了，我心里惦记他，想问问他身体好不好，日子过得怎么样。我一个人在家，许久没人好好说说话，也想听听孩子的声音，聊聊心里的话。就是怕他上班忙，打扰了他，要是他没空，我就少说几句。", "deep_talk": false}
+{"month": 20, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "有两个月没见何婶了，我一个人在家也怪闷的，想去看看她，听听她近来怎么样，也说说心里话。我这身子走路得慢些，累了就歇歇；也怕打扰她，不让她忙着招待我，坐着说说话就好。", "deep_talk": false}
+{"month": 20, "agent_id": 1, "action": "join_activity", "activity": "附近社区短时室内坐式家常聊天", "reason": "小王没联系上，孩子们的事还挂在心里，可我也不好总折腾着找人。身子不算硬朗，就去附近社区坐一会儿，听大家说说家常，有合适的话也聊两句，心里能松快些，累了就回来歇着。", "new_tie": null}
+{"month": 20, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "儿子的电话没拨出去，心里有点惦记，也想找个人说说话。邓师傅以前帮过我，想去看看他近来身体怎么样；怕打扰他，就先坐一小会儿。", "deep_talk": true}
+{"month": 21, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "有三个月没跟宋大爷坐坐了，也不知道他最近身子怎么样。我想去看看他，自己一个人在家也冷清。就是怕人家正忙，去了要是不方便，我说几句话就回来，方便的话就坐一会儿聊聊家常。", "deep_talk": false}
+{"month": 21, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "老二在外地，四个月没联系了，我心里总惦记她吃得好不好、身体怎么样。知道她忙，也怕占她工夫，就打个电话问问，能多说几句心里话更好，她要忙我就少说两句。", "deep_talk": true}
+{"month": 21, "agent_id": 5, "action": "seek_help", "target": "儿子韩4", "help_type": "instrumental", "reason": "这阵子身子又不舒服了，我一个人在家，腿脚也不利索，自己去买药看病怕撑不住。老四住得近，虽然怕耽误他做事，还是得请他帮我看看，该买药就帮着买，该去医院就陪我去一趟，有个孩子在身边我也安心。", "outcome": "success"}
+{"month": 21, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "朱婶，两个月没跟你好好说话了，我挺惦记你的。这阵子一个人在家，心里有点闷，想来坐坐，听听你最近过得咋样，也跟你说说心里话。就是怕耽误你做事，你要忙我就少坐会儿，不用忙着招待我。我慢慢走，累了就歇歇。", "deep_talk": true}
+{"month": 21, "agent_id": 1, "action": "join_activity", "activity": "附近的短时室内坐式社区聊天活动", "reason": "好久没跟孩子们说话了，心里惦记着，又怕给人添麻烦。身子不大硬朗，想找个近处坐着聊会儿，要是碰见社工，再请教一下怎么联系孩子。", "new_tie": null}
+{"month": 21, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "好几个月没见彭大爷了，不知道他最近身子怎么样，我心里也惦记。一个人待着总觉得冷清，想过去坐坐，说说家常。他要是有事，我就不多打扰；我自己身子也不算好，坐一会儿就回来歇着。", "deep_talk": true}
+{"month": 21, "agent_id": 5, "action": "call_family", "target": "女儿韩2", "reason": "这阵子身上不舒服，老四已经帮了我，可一个人在家心里还是空落落的。我也好久没听二女儿的声音了，想问问她身体怎么样，跟她说说心里话。知道她事情多，怕耽误她，有空陪我聊几句我就知足了。", "deep_talk": false}
+{"month": 21, "agent_id": 2, "action": "call_family", "target": "儿子曹1", "reason": "五个月没跟儿子说上话了，我心里总惦记着他。刚才名字没对上，这回照着记录里的名字再试试，想问问他身体怎么样、日子过得好不好。他要是忙，我就少说几句，免得耽误他的事。", "deep_talk": false}
+{"month": 22, "agent_id": 1, "action": "seek_help", "target": "社工小李", "help_type": "instrumental", "reason": "孩子们这么久没说上话，我心里总惦记着。为这事找小李也有点不好意思，怕耽误人家正事，可自己又弄不明白，还是厚着脸皮问一回，能通个话我就踏实些。", "outcome": "declined"}
+{"month": 22, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "两个月没见邓师傅了，心里还挺惦记他的，也想找个人说说心里话。他以前照应过我，我也该去问问他身子怎么样。就是怕耽误他做事，先去看看，方便就坐一会儿，他要忙我就早点回来。", "deep_talk": false}
+{"month": 22, "agent_id": 3, "action": "visit_neighbor", "target": "刘叔", "reason": "两个月没见刘叔了，也不知道他近来身子怎么样。我一个人在家，有些话也没个人说，想去看看他，坐着聊聊。他要是正忙，我就少坐一会儿，省得打搅人家。", "deep_talk": true}
+{"month": 22, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "有三个月没见陈婶了，我心里怪惦记的。一个人在家也闷，想去坐坐，问问她身体怎么样，说说家常。我自己身子也一般，就近走动一下，累了就回来，不让她张罗招待。", "deep_talk": false}
+{"month": 22, "agent_id": 5, "action": "call_family", "target": "女儿韩3", "reason": "有阵子没听见三女儿的声音了，我一个人在家，心里也怪冷清的。想问问她身子好不好，日子过得怎么样，也跟她说说心里话。就怕她忙，耽误她做事，她要没空我就少说几句。", "deep_talk": true}
+{"month": 22, "agent_id": 6, "action": "visit_neighbor", "target": "何婶", "reason": "有两个月没见何婶了，我还挺惦记她的。一个人在家待着也闷，想去坐坐，问问她最近身子怎么样，也说说自己的心里话。我这身子不敢逞强，路上慢慢走，累了就歇歇，到了坐着聊，不让她忙着招待，省得给人添累。", "deep_talk": true}
+{"month": 22, "agent_id": 1, "action": "join_activity", "activity": "附近社区短时间室内坐着聊家常的活动", "reason": "孩子们很久没联系上，心里惦记着，小李这回也忙，我不好再催。一个人在家有些闷，想去坐坐，听听大家说话，身子不太好，聊一会儿就歇着。", "new_tie": null}
+{"month": 23, "agent_id": 2, "action": "call_family", "target": "儿子曹1", "reason": "这两个月没跟儿子说话，心里怪惦记的，一个人在屋里也有些闷。想听听他的声音，问问他身子好不好，跟他说说家里的事。他要是在忙，我就少说几句，等他方便再聊，别耽误他的正事。", "deep_talk": false}
+{"month": 23, "agent_id": 4, "action": "call_family", "target": "女儿马3", "reason": "有三个月没跟小女儿说话了，我一个人在家，有时也挺闷的，想听听她的声音，问问她吃饭睡觉怎么样。我也怕她上班忙，耽误她的事，她要是方便，就想跟她说说心里话。", "deep_talk": false}
+{"month": 23, "agent_id": 3, "action": "seek_help", "target": "社工小李", "help_type": "instrumental", "reason": "这阵子身上又不舒服，买药还是去看看医生，我自己也拿不准。一个人去心里没底。小李，上回已经麻烦过你，真有点不好意思再开口，可我也怕拖着不好，你要方便，能不能帮我安排一下社区看病，或者陪我去一趟？", "outcome": "declined"}
+{"month": 23, "agent_id": 5, "action": "call_family", "target": "儿子韩4", "reason": "有两个月没跟小儿子说话了，我挺惦记他的，也想听听他的声音。我这身子还是弱，自己待着有时候心里不踏实，想跟他说说心里话。他也有自己的事，怕耽误他，方便就多聊几句，忙的话我就不缠着他了。", "deep_talk": false}
+{"month": 23, "agent_id": 6, "action": "seek_help", "target": "朱婶", "help_type": "instrumental", "reason": "这阵子又生病又摔了一跤，我一个人行动不方便，怕耽误了病情。怪不好意思的，之前也麻烦过你，可我实在有些撑不住了，盼你帮我看看该不该去医院，能陪我去或者帮我买药，再帮着照应一下日常起居。", "outcome": "declined"}
+{"month": 23, "agent_id": 1, "action": "join_activity", "activity": "短时间的室内坐式家常聊天", "reason": "女儿的电话又没打成，好久没说话了，心里总惦记。一个人在屋里待着也空落落的，我这身子不敢多走，就去附近坐一会儿，听听大家说家常，也说说自己的近况，盼着心里能舒坦点。", "new_tie": null}
+{"month": 23, "agent_id": 4, "action": "visit_neighbor", "target": "陈婶", "reason": "一个月没跟人好好说说心里话了，小女儿刚才又忙，我也不好缠着她。陈婶跟我最说得来，我想去看看她最近身子怎么样，也说说我一个人在家的闷劲儿。就是怕她手头有事，去了添麻烦，她方便我就坐一会儿，不方便就改天。我自己身子也一般，不多折腾。", "deep_talk": false}
+{"month": 23, "agent_id": 3, "action": "seek_help", "target": "宋大爷", "help_type": "instrumental", "reason": "宋大爷，我这个月身上不舒服，得买药或去看看。小李这回忙，我也不好催他。我一个人去看病心里没底，想问问你方不方便帮我安排一下社区看病，或者陪我去一趟？又来麻烦你，真有点过意不去，你要是也忙就直说，别勉强。", "outcome": "declined"}
+{"month": 23, "agent_id": 6, "action": "seek_help", "target": "朋友何婶", "help_type": "instrumental", "reason": "何婶，我这月病了又摔了一跤，一个人实在有些撑不住。朱婶正忙，没能帮上，我也不好一直催她。咱俩虽说亲近，开口麻烦你我心里也过意不去，可又怕拖着把身体拖坏了。你要是方便，能不能帮我看看怎么去医院，陪我一趟，也帮我张罗一下眼前的吃饭起居？", "outcome": "no_such_tie"}
+{"month": 23, "agent_id": 3, "action": "seek_help", "target": "刘叔", "help_type": "instrumental", "reason": "我这阵子身上不舒服，自己去看病心里没底。已经问过小李和宋大爷，他们都不方便，实在不好意思再麻烦你，要是你有空，能不能帮我安排一下社区就医，或者陪我去看看？", "outcome": "success"}
+{"month": 23, "agent_id": 6, "action": "seek_help", "target": "何婶", "help_type": "instrumental", "reason": "何婶，我这个月病了又摔了一跤，一个人实在有点撑不住。朱婶这阵子忙，刚才又没联系上你，我心里也着急。知道你也有自己的事，开这个口真不好意思，还是想请你帮我看看，能不能陪我去看病，搭把手照应一下吃饭这些事，别让我一个人耽误了。", "outcome": "success"}
+{"month": 24, "agent_id": 1, "action": "seek_help", "target": "小李", "help_type": "instrumental", "reason": "李姐搬走了，少了个说话的人，天冷了我也惦记几个孩子。上回小李忙，没帮得上，我本来不好意思再开口，可这电话一直联系不上，心里总放不下。想请她有空帮我核实一下联系方式，不用特意跑一趟，能跟孩子说几句话就好。 求助事项：帮忙核实女儿郭1、儿子郭2和郭3的联系方式，想和孩子通个电话问问近况", "outcome": "no_such_tie"}
+{"month": 24, "agent_id": 2, "action": "visit_neighbor", "target": "邓师傅", "reason": "有两个月没见邓师傅了，也不知道他身体怎么样。我一个人在家，三个月没跟人说说心里话了，怪想找个熟人聊聊。他以前照应过我，我也惦记他。想去看看他，要是他得闲，就聊聊家里的事，也听听他有什么烦心事；要是他忙，我就短坐一会儿，不给他添麻烦。", "deep_talk": true}
+{"month": 24, "agent_id": 3, "action": "visit_neighbor", "target": "宋大爷", "reason": "有三个月没去宋大爷那儿坐坐了，也不知道他近来过得怎么样。我一个人在家，心里有些冷清，想去看看他，能坐下来聊聊心里话就好了。就是怕打搅人家，要是他忙，我就少坐一会儿。", "deep_talk": false}
+{"month": 24, "agent_id": 4, "action": "call_family", "target": "女儿马2", "reason": "二闺女在外地，三个月没说上话了，天冷了也不知道她吃睡好不好。我一个人待着，这两个月心里有些闷，想听听她的声音，也跟她说说心里话。就是怕她忙，耽误她的事，她要有空咱就多聊几句。", "deep_talk": false}
+{"month": 24, "agent_id": 5, "action": "call_family", "target": "女儿韩2", "reason": "好些日子没跟闺女说话了，心里惦记她，也想听听她的声音。怕她工作忙耽误她，就问问她身体和近况，有空的话说说心里话。", "deep_talk": false}
+{"month": 24, "agent_id": 6, "action": "visit_neighbor", "target": "朱婶", "reason": "好几个月没见朱婶了，怪惦记她的，我一个人在家也有点闷，想坐下来聊聊近况和心里话。上回摔了一跤，身子还不大好，我得量力而行，怕给她添麻烦，也不让她张罗招待。", "deep_talk": true}
+{"month": 24, "agent_id": 1, "action": "join_activity", "activity": "附近社区短时间的室内坐式家常聊天活动", "reason": "李姐搬走了，少了个说话的人，屋里一个人待着心里空落落的。孩子们也没联系上，我挺惦记，又不好总追着麻烦别人。去附近社区坐一小会儿，听听大家聊家常，也说说自己的心事，心里能松快点。我身体不算好，天又冷，就近坐坐，累了就回来。", "new_tie": "活动认识的陈伯"}
+{"month": 24, "agent_id": 4, "action": "visit_neighbor", "target": "彭大爷", "reason": "天冷了，好几个月没见你，也不知道你身子怎么样。我一个人待着，心里有些空落落的，想找你坐坐，说说心里话。就是怕打扰你，你要方便我就坐一会儿，我这身子也不敢多折腾。", "deep_talk": false}
