@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--network);outline-of
 }
 main{padding:0 20px 24px;font:13px/1.55 var(--study-body)}
 main>section:not(#tab-home){padding-top:22px}
-.section-title,#tab-conclusions .intro h3{
+.section-title{
   margin:0 0 14px;color:var(--ink);text-wrap:balance;
   font:600 clamp(23px,2.3vw,29px)/1.26 var(--study-serif);
 }
@@ -212,17 +212,57 @@ tr[data-run]{cursor:pointer}
 .conclusion-tiles .tile{padding:8px 10px}
 .conclusion-tiles .tile .v{font-size:20px;margin:0}
 .conclusion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-#tab-conclusions{
+#tab-conclusions,.detail-pair{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px 32px;align-items:start;
+  gap:16px clamp(20px,3vw,36px);align-items:start;
 }
-.conclusion-card,.chartbox{position:relative;min-width:0;padding-top:9px;border-top:1px solid var(--grid)}
-.conclusion-card h3,.chartbox h3{font:600 16px/1.45 var(--study-serif);margin:0 0 6px}
-.conclusion-card .note{font:12px/1.55 var(--study-body);color:var(--ink2);margin:5px 0}
-.conclusion-card.intro{grid-column:1/-1;border:0;padding-top:0}
-#tab-conclusions .intro h3{margin-bottom:9px}
-#batchFinding{font:600 16px/1.6 var(--study-serif);margin:0 0 4px;text-wrap:pretty}
-#batchEvidence{color:var(--network);font-variant-numeric:tabular-nums;margin-bottom:0}
+.conclusion-card,.chartbox,.ties{position:relative;min-width:0;padding-top:9px;border-top:1px solid var(--grid)}
+#tab-conclusions h3{display:flex;align-items:center;font:600 16px/1.45 var(--study-serif);margin:0 0 6px}
+.conclusion-card .note,.ties p{font:12px/1.55 var(--study-body);color:var(--ink2);margin:5px 0}
+.conclusion-card.intro,.ties,.appendices{grid-column:1/-1;min-width:0}
+.conclusion-card.intro{border:0;padding:0}
+.findings-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.findings-title h2{margin:0;text-wrap:pretty}
+.findings-title a{color:var(--network);font-size:12px;flex:none;text-underline-offset:4px}
+#batchFinding{font:500 15px/1.6 var(--study-body);margin:0;text-wrap:pretty}
+#batchEvidence{font-variant-numeric:tabular-nums;margin-bottom:0}
+#tab-conclusions .plot,#periodPlot{height:clamp(159px,24vh,198px)}
+#periodPlot table{height:100%;font-size:13px}
+#periodPlot th{font-size:12px;vertical-align:middle}
+#periodPlot :is(td,th){border:0;padding:0 0 0 8px}
+#periodPlot :is(th,td):first-child{padding:0;font-weight:500}
+#periodPlot .bar-scale{display:flex;justify-content:space-between;gap:4px;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#periodPlot .bar-cell{width:46%;padding-inline:14px 6px}
+.pair-bar{height:6px;background:var(--grid)}
+.pair-bar+.pair-bar{margin-top:3px}
+.pair-bar i{display:block;background:var(--series);height:100%}
+.pair-bar:first-child i{opacity:.48}
+.phase-key{display:inline-block;width:12px;height:6px;background:var(--network);vertical-align:middle;margin-right:5px}
+.phase-key.during{opacity:.48}
+.ties dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin:9px 0}
+.ties dt{color:var(--network);font-weight:600;margin-bottom:3px}
+.ties dd{margin:0;line-height:1.6;text-wrap:pretty}
+.ties p{margin:0}
+.appendices{border-bottom:1px solid var(--grid)}
+.appendices details{border-top:1px solid var(--grid)}
+.appendices summary{
+  display:flex;align-items:center;gap:16px;cursor:pointer;
+  min-height:42px;padding:7px 2px;list-style:none;
+}
+.appendices summary::-webkit-details-marker{display:none}
+.appendices summary strong{font:600 15px/1.45 var(--study-serif);flex:none}
+.appendices summary span{color:var(--ink2);font-size:12px}
+.appendices summary::after{
+  content:"";flex:none;width:6px;height:6px;margin:0 5px 3px auto;
+  border:solid var(--network);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)
+}
+.appendices details[open] summary::after{transform:rotate(225deg);margin-block:3px 0}
+.appendices summary:focus-visible{outline:2px solid var(--network);outline-offset:1px}
+.appendices summary:active,.appendices details[open] summary{color:var(--network)}
+@media(hover:hover) and (pointer:fine){.appendices summary:hover{color:var(--network)}}
+.detail-pair{padding:0 0 18px}
+.detail-pair p{margin:6px 0}
+.detail-pair>:nth-child(-n+2){border:0}
 .conclusion-scroll,.table-scroll{overflow-x:auto}
 .conclusion-scroll table{font-size:12px;line-height:1.45}
 .conclusion-scroll th{color:var(--ink2);font-weight:500;vertical-align:bottom}
@@ -242,19 +282,40 @@ tr[data-run]{cursor:pointer}
 #mechTiming>table td+td{color:var(--network)}
 #mechTiming .table-scroll tr:nth-child(3n) td{border-bottom-color:var(--axis)}
 #mechTiming .table-scroll td:first-child{color:var(--ink2)}
-@media(max-width:1000px){
-  #tab-conclusions{grid-template-columns:minmax(0,1fr);gap:16px}
+@media(max-width:1020px){
+  .detail-pair{grid-template-columns:minmax(0,1fr);gap:10px}
   #mechLoop td:last-child{width:62%}
-  .plot{height:195px}
+  #periodPlot .bar-cell{width:auto;min-width:70px}
+  #periodPlot table{font-size:12px}
+}
+@media(max-width:720px){
+  #tab-conclusions{grid-template-columns:minmax(0,1fr);gap:12px}
+  #tab-conclusions .intro{grid-row:1}
+  .ties{grid-row:2}
+  .periods{grid-row:3}
+  .ties dl{display:block;margin:6px 0}
+  .ties dl div+div{margin-top:5px}
+  .ties dt,.ties dd{display:inline}
+  .ties dt{margin-right:7px}
+  .ties dd{text-wrap:wrap}
+  .appendices summary{min-height:46px;gap:10px}
+  #tab-conclusions .plot{height:175px}
+  #periodPlot{height:142px}
+  #batchFinding{font-size:14px}
 }
 @media(max-width:580px){
   .conclusion-scroll :is(th,td){padding-right:9px}
   .conclusion-scroll .table-scroll table{min-width:440px}
-  #batchFinding{font-size:15px}
+  .appendices summary span{display:none}
+  .phase-key{width:8px;margin-right:3px}
+  #batchEvidence{text-wrap:pretty}
+  .findings-title{flex-wrap:wrap;gap:5px}
+  .findings-title h2{font-size:22px}
+  #periodPlot .bar-cell{padding-inline:9px 2px;min-width:40px}
 }
 .report-state{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink2);min-height:118px}
 .intro .report-state{justify-content:start;min-height:34px}
-.chartbox .report-state{position:absolute;inset:50px 0 0}
+.chartbox .report-state{position:absolute;inset:39px 0 0}
 .report-state button{color:var(--network);background:none;border:0;padding:8px;text-decoration:underline;text-underline-offset:4px}
 [data-status]>.conclusion-scroll,[data-status]>#batchEvidence,[data-status]>#batchFinding{display:none}
 /* Keep plot dimensions measurable while the chart library initializes. */
@@ -292,7 +353,6 @@ tr[data-run]{cursor:pointer}
 .info.tip-up .tip::before{top:auto;bottom:-5px;transform:translateX(-50%) rotate(225deg)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .info .tip{box-shadow:0 8px 24px rgba(0,0,0,.6)} }
 :root[data-theme="dark"] .info .tip{box-shadow:0 8px 24px rgba(0,0,0,.6)}
-.conclusion-card h3,.chartbox h3{display:flex;align-items:center;flex-wrap:wrap;gap:0}
 @media (hover:none){ .info .tip{transition:none} }
 :root{--bronze:#855721;--network:#456985}
 #tab-home{padding-top:clamp(28px,7vh,62px)}
@@ -565,41 +625,89 @@ tr[data-run]{cursor:pointer}
 
 <section id="tab-conclusions" hidden>
   <div class="conclusion-card intro">
-    <h3 data-i18n="conclTitle">研究结论</h3>
+    <div class="findings-title">
+      <h2 class="section-title" data-i18n="conclTitle"></h2>
+      <a href="/downloads/main_zh.pdf?v=20261215" target="_blank" rel="noopener" data-i18n="readStudy"></a>
+    </div>
     <p id="batchFinding"></p>
-    <p class="note" data-i18n="conclNote"></p>
-    <p class="note" id="batchEvidence">–</p>
+    <p class="note" id="batchEvidence"></p>
   </div>
-  <div class="chartbox"><h3 data-i18n="chBatchTraj">各组月度孤立率</h3><div class="plot"><canvas id="batchTraj"></canvas></div></div>
-  <div class="chartbox"><h3 data-i18n="chBatchScatter">干预期孤立率分布</h3><div class="plot"><canvas id="batchScatter"></canvas></div></div>
-  <div class="conclusion-card">
-    <h3 data-i18n="ivTitle">干预期与撤出后的组均值</h3>
-    <div class="conclusion-scroll" id="ivTable">–</div>
+
+  <div class="chartbox monthly">
+    <h3 data-i18n="chBatchTraj"></h3>
+    <div class="plot"><canvas id="batchTraj" role="img" aria-describedby="batchFinding"></canvas></div>
   </div>
-  <div class="conclusion-card">
-    <h3 data-i18n="effectTitle">孤立率反弹与配对差值</h3>
-    <div class="conclusion-scroll" id="effectTable">–</div>
+  <div class="conclusion-card periods">
+    <h3 data-i18n="periodTitle"></h3>
+    <div class="conclusion-scroll" id="periodPlot"></div>
   </div>
-  <div class="conclusion-card">
-    <h3 data-i18n="mechTitle">启动时机与延迟成本</h3>
-    <p class="note" data-i18n="mechNote">规则层独立模拟，20 个随机种子。不同启动月份均提供 12 个月服务，绝对水平不与主批次比较。</p>
-    <div class="conclusion-scroll" id="mechTiming">–</div>
-  </div>
-  <div class="conclusion-card">
-    <h3 data-i18n="loopTitle">服务方案的五轮迭代</h3>
-    <p class="note" data-i18n="loopNote">模型提出方案，规则层按预设标准评估。以下保留每轮提案和理由。</p>
-    <div class="conclusion-scroll" id="mechLoop">–</div>
-  </div>
-  <div class="conclusion-card compact">
-    <h3 data-i18n="qualityTitle">实验纳入与排除</h3>
-    <div class="conclusion-scroll" id="qualityTable">–</div>
-  </div>
-  <div class="conclusion-card compact">
-    <h3 data-i18n="calibTitle2">模型校准与研究边界</h3>
-    <p class="note" data-i18n="calibNote2"></p>
-    <p class="note" data-i18n="serviceLimits"></p>
-    <p class="note" data-i18n="comboLimits"></p>
-    <div class="conclusion-scroll" id="calib">–</div>
+
+  <section class="ties" aria-labelledby="tiesTitle">
+    <h3 id="tiesTitle" data-i18n="tiesTitle"></h3>
+    <dl>
+      <div><dt data-i18n="familyTitle"></dt><dd data-i18n="familyResult"></dd></div>
+      <div><dt data-i18n="peerTitle"></dt><dd data-i18n="peerResult"></dd></div>
+      <div><dt data-i18n="formerTitle"></dt><dd data-i18n="formerResult"></dd></div>
+    </dl>
+    <p data-i18n="studyLimit"></p>
+  </section>
+
+  <div class="appendices">
+    <details>
+      <summary><strong data-i18n="mainData"></strong><span data-i18n="mainDataItems"></span></summary>
+      <div class="detail-pair">
+        <div class="conclusion-card">
+          <h3 data-i18n="ivTitle"></h3>
+          <div class="conclusion-scroll" id="ivTable"></div>
+        </div>
+        <div class="conclusion-card">
+          <h3 data-i18n="effectTitle"></h3>
+          <div class="conclusion-scroll" id="effectTable"></div>
+        </div>
+        <div class="chartbox">
+          <h3 data-i18n="chBatchScatter"></h3>
+          <div class="plot"><canvas id="batchScatter" role="img"></canvas></div>
+        </div>
+        <div class="conclusion-card">
+          <h3 data-i18n="qualityTitle"></h3>
+          <div class="conclusion-scroll" id="qualityTable"></div>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><strong data-i18n="checksTitle"></strong><span data-i18n="checksItems"></span></summary>
+      <div class="detail-pair">
+        <div class="conclusion-card paper-only">
+          <h3 data-i18n="tieChecks"></h3>
+          <p data-i18n="linkCheck"></p>
+          <p data-i18n="pairCheck"></p>
+          <p data-i18n="clearCheck"></p>
+          <p class="note" data-i18n="comboLimits"></p>
+        </div>
+        <div class="conclusion-card">
+          <h3 data-i18n="calibTitle2"></h3>
+          <p data-i18n="calibNote2"></p>
+          <p data-i18n="serviceLimits"></p>
+          <p class="note" data-i18n="routeLimits"></p>
+          <div class="conclusion-scroll" id="calib"></div>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><strong data-i18n="suppTitle"></strong><span data-i18n="suppItems"></span></summary>
+      <div class="detail-pair">
+        <div class="conclusion-card">
+          <h3 data-i18n="mechTitle"></h3>
+          <p class="note" data-i18n="mechNote"></p>
+          <div class="conclusion-scroll" id="mechTiming"></div>
+        </div>
+        <div class="conclusion-card">
+          <h3 data-i18n="loopTitle"></h3>
+          <p class="note" data-i18n="loopNote"></p>
+          <div class="conclusion-scroll" id="mechLoop"></div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -760,9 +868,34 @@ const I18N = {
   personaStrong:['身子硬朗','strong health'], personaOk:['健康一般','average health'], personaWeak:['体弱','frail'],
   personaIsolated:['已深度孤立','deep isolation'],
   // ---- 结论页 ----
-  conclTitle:['研究结论','Research findings'],
-  conclTitleTip:['研究以 20 名模拟老人为一个网络，其中 6 人由大模型驱动。四种条件各计划运行 3 次，完整观察 24 个月。','Each network contains 20 simulated older adults, including six language-model agents. Three 24-month runs were planned for each of four conditions.'],
+  conclTitle:['服务撤出后，独居老人还能联系谁？','Who can older adults turn to after services end?'],
+  readStudy:['论文原文 ↗','Paper (Chinese) ↗'],
+  headlineResult:['探访期间，社工组月均孤立率为 {during}，不干预组为 {base}。撤出后，社工组回升至 {after}，与不干预组（{reference}）接近。','During visits, isolation averaged {during} versus {base} without intervention. After visits ended, it rose to {after}, close to the control group’s {reference}.'],
+  chBatchTraj:['月度孤立率','Monthly isolation'],
   chBatchTrajTip:['孤立率指当月没有情感接触的老人占比。粗线为组均值，细线为单次模拟。阴影标出第 7–18 月的服务期。','Isolation is the share of older adults with no emotional contact that month. Bold lines show group means; thin lines show individual runs. Shading marks months 7–18.'],
+  periodTitle:['干预期与撤出后的孤立率','Isolation during and after service'],
+  periodTitleTip:['浅色为第 7–18 月，深色为第 19–24 月。各组均按同一比例绘制，从零起算。判断支持是否延续，还需对照同期不干预组。','Light bars show months 7–18 and dark bars months 19–24 on a common scale starting at zero. Compare follow-up levels against the untreated group, not just the size of the rebound.'],
+  thAfter:['撤出后','After'],
+  tiesTitle:['撤出后的三类联系 · 规则层模拟','Contact after withdrawal · Rule-only simulations'],
+  tiesTitleTip:['论文图 4 的规则层对照使用 20 个随机种子，撤出后观察至第 30 月。焦点老人主动联系记录来自主批次，只观察至第 24 月。两者不能直接比较。','Figure 4 follows rule-only simulations with 20 seeds to month 30. Focal agents’ outreach in the main study was observed to month 24. The two sets of measures are not directly comparable.'],
+  familyTitle:['家庭联系','Family contact'],
+  familyResult:['社工帮助老人联系子女时，家庭情感接触比不干预组多。社工退出后，两组差异接近于零。','Social workers helped older adults reach their children. The extra family contact largely disappeared when this support ended.'],
+  peerTitle:['互助结对','Peer support'],
+  peerResult:['结对伙伴在项目结束后仍有往来。模型把结对延续概率设为零时，双方的接触明显减少。','Some peer contact continued. When the model set the probability of continued pairing to zero, contact fell substantially.'],
+  formerTitle:['向原服务者求助','Help from former providers'],
+  formerResult:['只要模型保留原有关系，老人遇事仍能向原社工或志愿者求助。求助记录不代表日常往来。','Older adults could still ask former social workers or volunteers for help if the model retained those ties. Requests do not imply routine contact.'],
+  studyLimit:['实地随访还需记录谁主动联系、求助是否得到回应，以及联系能否提供情感支持。模拟结果不能直接推断现实服务效果。','Field studies should track who initiates contact, who responds and whether they offer emotional support. Simulations cannot establish real-world effects.'],
+  mainData:['主实验数据','Main study data'],
+  mainDataItems:['组均值、配对差、随机种子与纳入标准','Means, paired differences, seeds and inclusion criteria'],
+  checksTitle:['机制检验与局限','Mechanisms and limitations'],
+  checksItems:['家庭联结、结对延续、旧关系清除与模型校准','Family links, peer continuation, tie removal and calibration'],
+  suppTitle:['补充实验','Supplementary experiments'],
+  suppItems:['启动时机与方案迭代','Start dates and design iterations'],
+  tieChecks:['关系去向与机制对照','What happened to existing ties?'],
+  linkCheck:['规则层模拟中，社工组每位老人每月比不干预组多 0.176 次家庭情感接触，撤出后只多 0.010 次（95% 区间 −0.051 至 +0.069）。关闭家庭联结后，干预期差异消失。','In rule-only simulations, family contacts per person per month exceeded baseline by 0.176 during visits and 0.010 afterwards (95% interval −0.051 to +0.069). Disabling family links removed the in-service difference.'],
+  pairCheck:['撤出后，结对伙伴每人每月提供 0.182 次情感接触。将结对延续概率设为零，这一数值降至 0.061 次。','After withdrawal, emotional contacts with peers averaged 0.182 per person per month, falling to 0.061 when the continuation probability was set to zero.'],
+  clearCheck:['与保留旧关系相比，撤出前清除旧服务关系后，社工组和志愿匹配组的孤立率分别高出 3.1 和 2.2 个百分点。这项对照不代表两组优于不干预组。','Removing former service ties before withdrawal raised isolation by 3.1 percentage points for visits and 2.2 for volunteer matching relative to retaining ties. This comparison does not establish an advantage over no intervention.'],
+  routeLimits:['主实验的旧接口可能限制了焦点老人的主动联系。修复后只用一个随机种子补测，不足以比较模型。','The original interface may have restricted outreach by focal agents. Only one seed was tested after repair, too few to compare models.'],
   chBatchScatterTip:['每个点代表一次有效模拟的干预期均值。同一种子下各组起始画像相同，横向错开仅为避免重叠。','Each point represents one valid run. Conditions with the same seed share initial profiles. Horizontal offsets separate overlapping points.'],
   ivTitleTip:['孤立率衡量当月是否有情感接触；孤独感是 0–1 分的模拟指标，随接触、健康等逐月更新。两项指标共享接触数据。','Isolation tracks the absence of emotional contact. The simulated loneliness score (0–1) also incorporates health and other factors. Both measures use contact data.'],
   effectTitleTip:['反弹指撤出后减去干预期的孤立率。配对差取相同随机种子的干预组减不干预组。评估支持能否延续，还要看撤出后的绝对水平。','Rebound is post-service isolation minus isolation during service. Paired contrasts subtract the same-seed baseline. Post-service levels matter as well as rebound.'],
@@ -770,9 +903,6 @@ const I18N = {
   loopTitleTip:['每轮由模型提出启动月份和时长，规则层计算孤立率，再把结果交给模型修订。这里保留原始提案理由，不能视为效果验证。','A model proposes timing and duration. A rule-based evaluator returns isolation rates for the next iteration. The original proposal rationales are not evidence of efficacy.'],
   qualityTitleTip:['有效实验需覆盖第 0–24 月，有决策记录，焦点老人静默率不超过 10%，调用错误率不超过 5%。主批次未记录推理强度。','Valid runs require months 0–24, decision records, focal silence at or below 10% and call errors at or below 5%. The main batch did not record reasoning effort.'],
   calibTitle2Tip:['校准考察模拟值与调查参照值的量级。末期截面与调查的年份、样本和测量口径不同，不能用来确认干预效果。','Calibration compares magnitudes with survey targets. Differences in year, sample and measurement prevent the endpoint check from validating service effects.'],
-  headlineResult:['社工探访期间，月均孤立率为 {during}，同期不干预组为 {base}。撤出后，两组分别为 {after} 和 {reference}。','During social work visits, average monthly isolation was {during}, versus {base} without intervention. After withdrawal, the respective rates were {after} and {reference}.'],
-  conclNote:['模拟中，服务结束后老人仍可向原服务者求助。互助结对能否延续取决于预设概率。研究未检验现实服务效果。','In the simulation, older adults could still seek help from former providers. Peer contact depended on a preset continuation probability. Real-world effectiveness was not tested.'],
-  chBatchTraj:['各组月度孤立率','Monthly isolation by condition'],
   chBatchScatter:['干预期孤立率分布','Isolation by seed during service'],
   ivTitle:['干预期与撤出后的组均值','Group means during and after service'],
   effectTitle:['孤立率反弹与配对差值','Rebound and paired differences'],
@@ -804,14 +934,14 @@ const I18N = {
   modeGateway:['网关故障风暴','Gateway failure storm'], modeSilence:['行为性静默','Behavioral silence'],
   thMetric:['指标','Metric'], thSim:['模拟','Simulated'], thTarget:['调查靶标','Survey target'], thDiff:['差值','Diff'], thCheck:['检查','Check'],
   calibPass:['✓ 通过','✓ pass'], calibMiss:['✗ 超出','✗ out of tolerance'],
-  noCalib:['本批次未提供单次模拟的校准表。','No run-level calibration table was supplied for this batch.'],
+  noCalib:['论文另对规则层做了校准。三年孤独持续率的估计误差从 43.1 降至 4.6 个百分点。主实验仍用原参数，这一结果不能验证主实验的干预效果。','In a separate rule-only calibration, the error in estimated three-year loneliness persistence fell from 43.1 to 4.6 percentage points. The main study used the original parameters, so this check does not validate its intervention effects.'],
   noMech:['机制扫描尚未运行。','Mechanism scan not run yet.'], noLoop:['闭环尚未运行。','Harness loop not run yet.'],
   noCost:['尚无成本/诊断数据。','No cost / diagnosis data yet.'],
   noBatch:['正式批次结果待生成。','Formal batch results pending.'],
   noEffect:['暂无可用于论文的配对证据。','No paired evidence available for the paper yet.'],
   noQuality:['暂无批次质量汇总。','No batch quality summary yet.'],
   evidenceSmoke:['正式批次汇总尚未生成；仅有规则层冒烟结果，不能作为正式批次结论。','Formal batch summary not generated; only rule-layer smoke results exist and must not be read as batch conclusions.'],
-  evidenceLine:['主实验 · {v} 次有效，{i} 次排除，{p} 次未完成　｜　第 7–18 月干预，第 19–24 月随访。','Main study · {v} included, {i} excluded, {p} incomplete. Service: months 7–18. Follow-up: months 19–24.'],
+  evidenceLine:['20 名模拟老人（6 名由大模型驱动）· {v} 次有效实验 · 第 7–18 月干预，第 19–24 月随访。孤立率为当月无情感接触的老人占比。','20 simulated older adults, 6 LLM agents · {v} valid runs · Service in months 7–18, follow-up in months 19–24. Isolation is the share with no emotional contact that month.'],
   pillValid:['有效','valid'], pillInvalid:['无效','invalid'],
   stepWord:['步','steps'], callsWord:['{n} 次调用','{n} calls'],
   thValidN:['n','n'], thIsoIv:['孤立率<br>干预期','Isolation<br>During'],
@@ -867,6 +997,8 @@ function applyLang(){
   document.documentElement.lang = LANG==='en' ? 'en' : 'zh-CN';
   $('studyPaper').href = LANG==='en' ? '/downloads/main_en.pdf' : '/downloads/main_zh.pdf?v=20261215';
   $('btnLang').textContent = LANG==='en' ? '中文' : 'EN';
+  $('batchTraj').setAttribute('aria-label', t('chBatchTraj'));
+  $('batchScatter').setAttribute('aria-label', t('chBatchScatter'));
   const rf = $('btnRefresh');
   if(rf){ rf.title = t('btnRefresh'); rf.setAttribute('aria-label', t('btnRefresh')); }
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
@@ -1419,15 +1551,55 @@ function showDetail(a){
 }
 
 // ---- 核心结论 ----
-// renderBatchTrajectory draws the intervention window and individual seed
-// observations with matching condition colors. The caller loads Chart.js
-// and reveals the plot elements before requesting a redraw.
+const studyGroups = ['none','casework','timebank','platform'];
+function studyColors(){
+  const theme = document.documentElement.dataset.theme;
+  const dark = theme ? theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  return dark ? {none:'#b9b8b1',casework:'#89b3d5',timebank:'#81b8a6',platform:'#e3ba7b'}
+              : {none:'#77756d',casework:'#456985',timebank:'#387c6a',platform:'#a46b28'};
+}
+
+// Use a single zero-based scale across both windows and all four groups.
+// Keep the percentages in a real table so they work without the chart library.
+function renderPeriodPlot(conditions){
+  const plot = $('periodPlot');
+  if(!conditions){
+    plot.textContent = t('noBatch');
+    return;
+  }
+  const colors = studyColors();
+  const rows = studyGroups.map(group=>{
+    const values = [conditions[group]?.iso_iv?.mean, conditions[group]?.iso_post?.mean];
+    return {group, values};
+  });
+  const max = Math.max(...rows.flatMap(row=>row.values).filter(Number.isFinite),0);
+  const scale = Math.max(.4, Math.ceil(max*10)/10);
+  const body = rows.map(({group,values})=>{
+    const bars = values.map(v=>{
+      const width = Number.isFinite(v) ? 100*v/scale : 0;
+      return '<div class="pair-bar"><i style="width:'+width+'%"></i></div>';
+    }).join('');
+    const labels = values.map(v=>'<td>'+(Number.isFinite(v)?(v*100).toFixed(1)+'%':'—')+'</td>').join('');
+    return '<tr><td>'+tCond(group)+'</td><td class="bar-cell" aria-hidden="true" style="--series:'+
+      colors[group]+'">'+bars+'</td>'+labels+'</tr>';
+  }).join('');
+  const axis = '<div class="bar-scale"><span>0</span><span>'+Math.round(scale*100)+'%</span></div>';
+  plot.innerHTML = '<table><thead><tr><th>'+t('thCond')+'</th><th class="bar-cell" aria-hidden="true">'+axis+'</th>'+
+    '<th><i class="phase-key during"></i>'+t('thIv')+'</th>'+
+    '<th><i class="phase-key"></i>'+t('thAfter')+'</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+
+// The run-level scatter plot is inside a collapsed disclosure. Chart.js needs
+// the final container size when the reader first opens it.
+$('batchScatter').closest('details').addEventListener('toggle', event=>{
+  if(event.currentTarget.open) charts.batchScatter?.resize();
+});
+
 function renderBatchTrajectory(comp){
   if(!comp?.trajectories || !window.Chart) return;
-  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
-  const colors=dark?{none:'#b9b8b1',casework:'#89b3d5',timebank:'#81b8a6',platform:'#e3ba7b'}:{none:'#77756d',casework:'#456985',timebank:'#387c6a',platform:'#a46b28'};
+  const colors = studyColors();
   const dashes={none:[],casework:[9,4],timebank:[3,3],platform:[11,3,2,3]};
-  const conds=['none','casework','timebank','platform'];
+  const conds=studyGroups;
   const datasets=conds.flatMap(c=>{
     const rows=comp.trajectories.isolation_rate?.[c]||[];
     if(!rows.length) return [];
@@ -1554,7 +1726,7 @@ function renderMechanism(m){
 
 // The report and plots have separate readiness states because text needs
 // only the API response, whereas canvases also need the plotting library.
-const reportSections = document.querySelectorAll('#tab-conclusions .conclusion-card');
+const reportSections = document.querySelectorAll('#tab-conclusions .conclusion-card:not(.paper-only)');
 const plotSections = document.querySelectorAll('#tab-conclusions .chartbox');
 const reportTimeoutMs = 20000;
 // Keep at most one active request and the last successfully displayed report.
@@ -1729,6 +1901,7 @@ function renderConclusionData(c){
     return '<tr><td>'+v.label+'<div class="note">'+v.source+'</div></td><td>'+((v.sim||0)*100).toFixed(1)+'%</td><td>'+((v.target||0)*100).toFixed(0)+'%</td><td>'+(d>=0?'+':'')+(d*100).toFixed(1)+'pp</td><td class="'+(ok?'hit':'miss')+'">'+(ok?t('calibPass'):t('calibMiss'))+'</td></tr>';
   }).join('')+'</tbody></table>' : '<p class="note">'+t('noCalib')+'</p>';
   renderMechanism(c.mechanism);
+  renderPeriodPlot(comp?.conditions);
   if(!comp || !comp.conditions){
     $('batchEvidence').textContent=t('evidenceSmoke');
     $('ivTable').innerHTML='<p class="note">'+t('noBatch')+'</p>';
@@ -1736,7 +1909,7 @@ function renderConclusionData(c){
     $('qualityTable').innerHTML='<p class="note">'+t('noQuality')+'</p>';
     return;
   }
-  const conds=['none','casework','timebank','platform'];
+  const conds=studyGroups;
   // Only isolation is a proportion. Keep loneliness on its original 0–1
   // scale and apply each unit transformation to the SD as well as the mean.
   const fmt = (v, scale, digits)=>{
@@ -1748,7 +1921,7 @@ function renderConclusionData(c){
   const n=(v)=>v&&v.n!=null?v.n:0;
   const labels={none:tCond('none'),casework:tCond('casework'),timebank:tCond('timebank'),platform:tCond('platform')};
   const invalidCount=(comp.invalid_runs||[]).length, pendingCount=(comp.pending_runs||[]).length;
-  $('batchEvidence').textContent=t('evidenceLine',{v:comp.valid_runs,i:invalidCount,p:pendingCount});
+  $('batchEvidence').textContent=t('evidenceLine',{v:comp.valid_runs});
   $('ivTable').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+t('thCond')+'</th><th>'+t('thValidN')+'</th><th>'+t('thIsoIv')+'</th><th>'+t('thIsoPost')+'</th><th>'+t('thLonIv')+'</th><th>'+t('thLonPost')+'</th><th>'+t('thValidSeeds')+'</th></tr></thead><tbody>'+conds.map(k=>{const v=comp.conditions[k]||{};return '<tr><td>'+labels[k]+'</td><td>'+n(v.iso_iv)+'</td><td>'+fmt(v.iso_iv,100,1)+'</td><td>'+fmt(v.iso_post,100,1)+'</td><td>'+fmt(v.lon_iv,1,3)+'</td><td>'+fmt(v.lon_post,1,3)+'</td><td>'+seeds(v)+'</td></tr>';}).join('')+'</tbody></table></div><p class="note">'+t('ivFoot')+'</p>';
   const paired=comp.paired_contrasts_vs_none||{};
   // Rebound and paired contrasts use percentage points, not relative
