@@ -1,0 +1,82 @@
+{
+  "principle": "中文回答控制在100字以内，通俗直接，不绕弯子。",
+  "items": [
+    {
+      "id": "study-overview",
+      "question": "服务结束后，谁还会联系老人？",
+      "answer": "我们模拟了 20 位独居老人两年的生活，比较社工探访、互助结对、志愿匹配和不干预四种情况。服务从第 7 个月持续到第 18 个月，随后半年追踪哪些人还会来往。",
+      "question_en": "Who stays in touch after services end?",
+      "answer_en": "We simulated two years for 20 older adults living alone. We compared social worker visits, peer pairing and volunteer matching with no intervention. Services ran in months 7–18. We tracked contact for six more months."
+    },
+    {
+      "id": "literature-data",
+      "question": "模拟老人的画像从哪来？",
+      "answer": "画像参考 CLHLS 2021 中 1,707 名独居老人的统计分布，样本偏高龄。子女距离取自 CHARLS 2015。模拟中 6 人由大模型决策，14 人按规则行动。",
+      "question_en": "Where do the profiles come from?",
+      "answer_en": "Profiles draw on 1,707 people living alone in CLHLS 2021. CHARLS 2015 supplied distances to children. The sample skews older. A language model makes decisions for six agents; the other 14 follow rules."
+    },
+    {
+      "id": "approach-goals",
+      "question": "模拟对社工有什么启发？",
+      "answer": "模拟中，社工探访期间每月没有情感接触的老人平均占 7.9%，撤出后升至 27.5%，接近同期不干预组的 27.2%。这提示社工随访时可以问：现在遇到困难，还能找谁？",
+      "question_en": "What could social workers ask at follow-up?",
+      "answer_en": "In the simulation, 7.9% of older adults had no emotional contact in an average month during visits. After visits ended, that rose to 27.5%, close to 27.2% without intervention. A follow-up question: Who can you still turn to?"
+    },
+    {
+      "id": "social-work",
+      "question": "三种服务分别怎么做？",
+      "answer": "社工优先探访高风险老人，帮他们联系子女；互助结对由身体较好的同辈提供帮助；老人遇到生活变故或连续两个月没有情感接触时，平台可安排志愿者。社工探访不涵盖完整个案管理。",
+      "question_en": "How do the three services work?",
+      "answer_en": "Social workers visit those at highest risk and help them contact their children. Healthier peers offer support. Life events or two months without emotional contact can trigger a volunteer match. Visits model only part of case management."
+    },
+    {
+      "id": "harness-loop",
+      "question": "系统怎样检查和改进方案？",
+      "answer": "系统检查数据，标记异常并保留记录。在独立的规则实验中，AI 根据上轮结果调整服务方案，系统再运行评估，共做了五轮。正式实验的规则保持不变，新方案需要单独验证。",
+      "question_en": "How are new proposals checked?",
+      "answer_en": "The system flags anomalies and logs each run. In a separate rule-based experiment, AI proposed service plans and revised them after evaluation over five rounds. The main study kept its rules fixed. New plans need independent checks."
+    },
+    {
+      "id": "scientific-validity",
+      "question": "怎样核查模拟结果？",
+      "answer": "我们参照调查和文献，检查数据完整性、决策记录与调用错误。主实验 12 次中有 11 次达标，志愿匹配组仅 2 次有效。结果只能描述模拟中的差异，不能证明现实效果。",
+      "question_en": "Which runs count toward the results?",
+      "answer_en": "We checked survey and published evidence, data completeness and decision logs. Eleven of 12 planned runs qualified, including only two for volunteer matching. With two or three runs per group, comparisons are descriptive, not evidence of real-world effects."
+    },
+    {
+      "id": "timing",
+      "question": "推迟服务会有什么变化？",
+      "answer": "纯规则模拟用 20 个随机种子比较服务时机。每晚启动一个月，社工探访和互助结对组的两年平均孤立率分别高约 0.15 和 0.18 个百分点。大模型模拟尚未验证。",
+      "question_en": "What happens if services start later?",
+      "answer_en": "In rule-only tests with 20 seeds per scenario, each month of delay corresponded to a rise in two-year mean isolation: 0.15 percentage points for visits and 0.18 for peer pairing. Language model trials have yet to check this."
+    },
+    {
+      "id": "reasoning-depth",
+      "question": "模型用了多高的推理强度？",
+      "answer": "面板可以设置推理强度，但主实验脚本没有读取这项设置，也没记录实际强度。因此不能确认模型统一使用了中等强度。要判断强度是否影响结果，需另做低、中强度对照。",
+      "question_en": "What reasoning effort did the model use?",
+      "answer_en": "The main runs neither read the panel setting nor recorded reasoning effort. We cannot confirm a uniform medium setting. Testing its effect would require separate low- and medium-effort runs."
+    },
+    {
+      "id": "why-5-6-sol",
+      "question": "换个模型，结果会不同吗？",
+      "answer": "主实验用 gpt-5.6-sol。路由修复后，gpt-6-astra 用单个种子跑完四组，调用无报错。缺少同路由 Sol 对照，不能判断模型影响。Claude 不可用。",
+      "question_en": "Did changing models affect the results?",
+      "answer_en": "The main runs used gpt-5.6-sol. After a routing fix, gpt-6-astra ran all four conditions with one seed and no call errors. Without Sol on the same route, we cannot isolate model effects. Claude was unavailable."
+    },
+    {
+      "id": "fixed-vs-emergent",
+      "question": "哪些行为是事先设定的？",
+      "answer": "我们预设了画像分布、服务时间和关系疏远速度。老人向谁求助、为什么没有行动，要看决策记录。服务结束后，互助搭档继续来往的概率由规则设定，不能把它当作自发维系的证据。",
+      "question_en": "Which behaviors were set in advance?",
+      "answer_en": "We set profile distributions, service timing, tie decay and the probability of continued peer contact. Decision logs show whom agents asked for help and why they sometimes took no action. Continued peer contact reflects a rule, not necessarily spontaneous ties."
+    },
+    {
+      "id": "inherit-vs-drop",
+      "question": "在原平台上改了什么？",
+      "answer": "沿用 AgentSociety² 的智能体、路由、并行运行、技能和回放，未采用旧版城市与经济模拟。新增老人支持网络，结合大模型和规则模拟老人的行动，降低运行成本。",
+      "question_en": "What changed from AgentSociety?",
+      "answer_en": "We kept AgentSociety² agents, tool routing, Ray parallelism, skills and trace replay. We omitted the older city and economy modules and added an elder support network. Mixing model and rule-based decisions keeps costs down."
+    }
+  ]
+}
